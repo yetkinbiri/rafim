@@ -1,4 +1,4 @@
-const V='raf-6',P='raf-afis-1';
+const V='raf-7',P='raf-afis-1';
 const CORE=['./','kitap.csv?v=6','film.csv?v=6','dizi.csv?v=6','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('raf-')&&n!==V&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(caches.open(name).then(async c=>{
     const hit=await c.match(r);if(hit)return hit;
     const x=await fetch(r);
-    if(x.ok||x.type==='opaque'){e.waitUntil(c.put(r,x.clone()).then(async()=>{if(img){const k=await c.keys();if(k.length>300)await c.delete(k[0])}}).catch(()=>{}))}
+    if(x.ok||x.type==='opaque'){e.waitUntil(c.put(r,x.clone()).then(async()=>{if(img){const k=await c.keys();if(k.length>1200)await c.delete(k[0])}}).catch(()=>{}))}
     return x;
   }));
 });
