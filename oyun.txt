@@ -243,3 +243,33 @@ Okan Demiriş:IV. Murat;Karyağdı Hatun;Yusuf ile Züleyha
 Selman Ada:Ali Baba ve 40;Aşk-ı Memnu;Mavi Nokta
 Bujor Hoinic:Güldestan;Troya
 Tevfik Akbaşlı:Atatürk ve Harbiyeli;Lale Çılgınlığı
+=Doğa yürüyüşü
+Muğla ve Antalya:Likya Yolu
+Muğla ve Aydın:Karia Yolu
+Antalya ve Isparta:St. Paul Yolu
+Afyonkarahisar, Eskişehir ve Kütahya:Frig Yolu
+Çorum:Hitit Yolu
+İzmir:Efes-Mimas Yolu
+Çanakkale:Troya Kültür Rotası
+Viyana'dan İstanbul'a:Sultanlar Yolu
+Rize ve Artvin:Kaçkar Dağları
+Aksaray:Ihlara Vadisi
+Nevşehir:Güvercinlik Vadisi;Kızılçukur Vadisi;Güllüdere Vadisi;Aşk Vadisi
+Antalya:Göynük Kanyonu;Köprülü Kanyon;Tahtalı Dağı
+Muğla:Saklıkent Kanyonu;Kelebekler Vadisi
+Kastamonu:Valla Kanyonu;Horma Kanyonu
+Niğde:Aladağlar
+Bolu:Yedigöller
+Bursa:Uludağ
+Balıkesir:Kaz Dağları;Şahinderesi Kanyonu
+İstanbul:Belgrad Ormanı
+İspanya:Camino de Santiago
+Peru:İnka Yolu
+Nepal:Everest Ana Kampı;Annapurna Turu
+Fransa, İtalya ve İsviçre:Mont Blanc Turu
+İtalya:Cinque Terre
+İskoçya:West Highland Way
+ABD:Appalachian Trail;Pacific Crest Trail
+Şili:Torres del Paine W Rotası
+İzlanda:Laugavegur
+Tanzanya:Kilimanjaro
