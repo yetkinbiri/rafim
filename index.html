@@ -851,11 +851,11 @@ function gezGorunum(){
 }
 function gezProfil(){
   const var_=Object.values(gezi).some(x=>x.g||x.f);
-  const sm=gezL('f').filter(p=>p.tip==='semt'),semt=`<h2 style="margin-top:20px">Favori semtlerim${adet(sm)}</h2><div class="chips">${sm.map(p=>`<button type="button" data-gy="${gyV({s:'yer',id:p.id})}">${esc(p.ad)}</button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',tip:'semt',fav:1})}">+ Semt ekle</button></div>`;
+  const fvB=(t,b,e)=>{const L=gezL('f').filter(p=>p.tip===t);return `<h2 style="margin-top:20px">${b}${adet(L)}</h2><div class="chips">${L.map(p=>`<button type="button" data-gy="${gyV({s:'yer',id:p.id})}">${esc(p.ad)}</button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',tip:t,fav:1})}">+ ${e}</button></div>`},semt=fvB('ilce','Favori ilçelerim','İlçe ekle')+fvB('semt','Favori semtlerim','Semt ekle');
   if(!var_)return '<section><h2>Gezdiklerim ve tattıklarım</h2><div class="chips"><button class="art" data-gez="gez">+ Gittiğin yerler</button><button class="art" data-gez="tat">+ Tattıkların</button></div>'+semt+'</section>';
   if(!Y){yerYukle();return ''}
   const n=gezSay(gidilen()),F=gezL('f'),f=g=>F.filter(p=>grp(p.tip)===g),blok=(b,L)=>L.length?`<h2 style="margin-top:20px">${b}${adet(L)}</h2>${cip(L.slice(0,20))}`:'';
-  return `<section><h2>Gezdiklerim ve tattıklarım</h2><div class="tur"><button data-gez="gez"><b>${say(n.ulke)}</b>ülke</button><button data-gez="gez"><b>${say(n.il)} <small>/ 81</small></b>il</button><button data-gez="tat"><b>${say(n.yemek)}</b>yemek ve içecek</button><button data-gez="tat"><b>${say(n.restoran+n.kafe+n.bar)}</b>mekân</button></div>${semt}${blok('Favori yerlerim',f('gez').filter(p=>p.tip!=='semt'))}${blok('Favori lezzetlerim',f('tat').filter(p=>p.tip==='yemek'))}${blok('Favori mekânlarım',f('tat').filter(p=>p.tip!=='yemek'))}${(FT=>FT.length?`<h2 style="margin-top:20px">Fotoğraflarım</h2><div class="fot">${FT.slice(0,20).map(([id,f])=>`<button type="button" data-ft="${esc(f)}" data-gy="${gyV({s:'yer',id})}" aria-label="${esc(yer(id)?.ad||'Fotoğraf')}"></button>`).join('')}</div>`:'')(Object.entries(gezi).flatMap(([id,x])=>(x.ft||[]).map(f=>[id,f])).sort((a,b)=>a[1]<b[1]?1:-1))}</section>`;
+  return `<section><h2>Gezdiklerim ve tattıklarım</h2><div class="tur"><button data-gez="gez"><b>${say(n.ulke)}</b>ülke</button><button data-gez="gez"><b>${say(n.il)} <small>/ 81</small></b>il</button><button data-gez="tat"><b>${say(n.yemek)}</b>yemek ve içecek</button><button data-gez="tat"><b>${say(n.restoran+n.kafe+n.bar)}</b>mekân</button></div>${semt}${blok('Favori yerlerim',f('gez').filter(p=>p.tip!=='semt'&&p.tip!=='ilce'))}${blok('Favori lezzetlerim',f('tat').filter(p=>p.tip==='yemek'))}${blok('Favori mekânlarım',f('tat').filter(p=>p.tip!=='yemek'))}${(FT=>FT.length?`<h2 style="margin-top:20px">Fotoğraflarım</h2><div class="fot">${FT.slice(0,20).map(([id,f])=>`<button type="button" data-ft="${esc(f)}" data-gy="${gyV({s:'yer',id})}" aria-label="${esc(yer(id)?.ad||'Fotoğraf')}"></button>`).join('')}</div>`:'')(Object.entries(gezi).flatMap(([id,x])=>(x.ft||[]).map(f=>[id,f])).sort((a,b)=>a[1]<b[1]?1:-1))}</section>`;
 }
 /* ---- Tattım ---- */
 function tatOzet(){
@@ -906,12 +906,12 @@ function gyCiz(){
   if(o.s==='yer')return yerCiz(o,l,S);
   const q=$('gys').value.trim();o.q=q;
   if(o.tip==='semt')mahYukle();
-  const tat=o.b==='tat'||grp(o.tip)==='tat',bas=o.fav?'Favori semtlerim':o.il?Y.d.iller[o.il][0]+' lezzetleri':o.kat?Y.d.kat[o.kat]:o.s==='liste'?GT[o.tip][1]:tat?'Ne tattın, nereye gittin?':'Nereye gittin?';
-  $('gyt').textContent=bas;$('gys').placeholder=o.tip==='semt'?'Semt veya mahalle adı':MEK.includes(o.tip)?'Mekân adı ve şehir':o.s==='liste'?bas+' içinde ara':tat?'Yemek ya da mekân adı':'Yer adı yaz';$('gys').setAttribute('aria-label',$('gys').placeholder);
+  const tat=o.b==='tat'||grp(o.tip)==='tat',bas=o.fav?(o.tip==='ilce'?'Favori ilçelerim':'Favori semtlerim'):o.il?Y.d.iller[o.il][0]+' lezzetleri':o.kat?Y.d.kat[o.kat]:o.s==='liste'?GT[o.tip][1]:tat?'Ne tattın, nereye gittin?':'Nereye gittin?';
+  $('gyt').textContent=bas;$('gys').placeholder=o.fav&&o.tip==='ilce'?'İlçe veya il adı':o.tip==='semt'?'Semt veya mahalle adı':MEK.includes(o.tip)?'Mekân adı ve şehir':o.s==='liste'?bas+' içinde ara':tat?'Yemek ya da mekân adı':'Yer adı yaz';$('gys').setAttribute('aria-label',$('gys').placeholder);
   let L,h='';
   const uy=p=>(!o.il||p.il===o.il)&&(!o.kat||p.kat===o.kat);
   if(norm(q)){L=yerAra(q,o.tip,o.b).filter(uy);if(o.tip==='semt')L=[...L,...mahAra(q,new Set(L.map(p=>p.id)))]}
-  else if(o.s==='liste'){L=yerler().filter(p=>p.tip===o.tip&&uy(p));if(o.tip!=='deniz')L.sort(o.tip==='sehir'?(a,b)=>a.ust.localeCompare(b.ust,'tr')||trS(a,b):(a,b)=>(a.ul!=='TR')-(b.ul!=='TR')||trS(a,b));if(o.tip==='semt')L.sort((a,b)=>!!gezi[b.id]?.f-!!gezi[a.id]?.f||S.has(b.ic)-S.has(a.ic)||(a.il!=='34')-(b.il!=='34')||trS(a,b));if(o.fav)h='<p class="meta">Sevdiğin semtin yanındaki yuvarlağa dokun, profilinde görünsün.</p>';if(o.tip==='ulke')L.sort((a,b)=>(b.id==='u:TR')-(a.id==='u:TR')||trS(a,b))}
+  else if(o.s==='liste'){L=yerler().filter(p=>p.tip===o.tip&&uy(p));if(o.tip!=='deniz')L.sort(o.tip==='sehir'?(a,b)=>a.ust.localeCompare(b.ust,'tr')||trS(a,b):(a,b)=>(a.ul!=='TR')-(b.ul!=='TR')||trS(a,b));if(o.tip==='semt'||o.fav)L.sort((a,b)=>!!gezi[b.id]?.f-!!gezi[a.id]?.f||S.has(b.ic||b.id)-S.has(a.ic||a.id)||(a.il!=='34')-(b.il!=='34')||trS(a,b));if(o.fav)h=`<p class="meta">Sevdiğin ${o.tip==='ilce'?'ilçenin':'semtin'} yanındaki yuvarlağa dokun, profilinde görünsün.</p>`;if(o.tip==='ulke')L.sort((a,b)=>(b.id==='u:TR')-(a.id==='u:TR')||trS(a,b))}
   else if(o.b==='tat'){L=yerler().filter(p=>p.tip==='yemek'&&p.ul==='TR'&&!p.il);h='<p class="meta">Yazmaya başla ya da en bilinenleri buradan işaretle.</p>'}
   else{L=yerler().filter(p=>p.tip==='il').sort(trS);h='<p class="meta">Yazmaya başla ya da illeri buradan işaretle.</p>'}
   h+=L.slice(0,o.n).map(p=>satir(p,S,true,o.fav)).join('');
@@ -925,7 +925,7 @@ function gyCiz(){
     else if(o.fd==='hata')h+='<p class="meta" style="margin-top:16px">Mekân araması şu an yanıt vermiyor. Aşağıdan kendin ekleyebilirsin.</p>';
     else{const R=o.R.filter(x=>!Object.values(gezi).some(g=>g.o===x.o));h+=`<h3>Bulunan mekânlar</h3>${R.map(x=>`<div class="yer"><button type="button" class="ac" data-fs="${esc(x.o)}"><b>${esc(x.ad)}</b><span class="meta">${esc([GT[x.tip][0],x.ic?Y.M.get(x.ic)?.ad:x.sh,x.il?Y.d.iller[x.il][0]:x.ul&&Y.d.ul[x.ul][0]].filter((a,i,A)=>a&&A.indexOf(a)===i).join(' · '))}</span></button><button type="button" class="tik" data-fs="${esc(x.o)}" data-hiz="1" aria-label="${esc(x.ad)}, gittim"></button></div>`).join('')||'<p class="meta">Başka mekân bulunamadı. Şehir adını da ekleyip dene ya da aşağıdan kendin ekle.</p>'}<p class="meta" style="margin-top:8px">© OpenStreetMap katkıcıları</p>`}
   }
-  if(norm(q)&&!L.some(p=>p.n===' '+norm(q)))h+=`<div class="lab" style="margin-top:20px">Listede yok mu? “${esc(q)}” adını ekle<div class="chips">${(o.tip&&tat?[o.tip]:tat?TATT:o.tip==='semt'?['semt']:['sehir','semt','tarih','koy','deniz']).map(t=>`<button type="button" class="art" data-gn="${t}">+ ${GT[t][0]}</button>`).join('')}</div></div>`;
+  if(norm(q)&&!(o.fav&&o.tip==='ilce')&&!L.some(p=>p.n===' '+norm(q)))h+=`<div class="lab" style="margin-top:20px">Listede yok mu? “${esc(q)}” adını ekle<div class="chips">${(o.tip&&tat?[o.tip]:tat?TATT:o.tip==='semt'?['semt']:['sehir','semt','tarih','koy','deniz']).map(t=>`<button type="button" class="art" data-gn="${t}">+ ${GT[t][0]}</button>`).join('')}</div></div>`;
   l.innerHTML=h;
 }
 function yerCiz(o,l,S){
