@@ -231,6 +231,7 @@ const PC=LS.get('raf-afis2',{}),miss=new Set(),wait=new Map();
 const pkey=x=>x.k+'|'+norm(x.t)+'|'+norm(x.b||'')+'|'+(x.y||'');
 const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 const clean=u=>String(u||'').replace(/\?utm_.*$/,'');
+const sig=t=>t&&/^https:/.test(t.source)?clean(t.source):'';
 const okImg=t=>t&&/^https:/.test(t.source)&&t.height>=t.width*.95;
 const year=s=>(String(s||'').match(/\b(1[4-9]\d\d|20\d\d)\b/)||[])[0]||'';
 const nap=t=>new Promise(r=>setTimeout(r,t));
@@ -239,15 +240,15 @@ const gate=n=>{let a=0;const Q=[],next=()=>{if(a<n&&Q.length){a++;const [f,ok,no
 const gW=gate(1),gT=gate(3),gO=gate(3);
 const wiki=(l,p)=>gW(async()=>{
   const u=`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,piprop:'thumbnail',pithumbsize:330,pilimit:50,pilicense:'any',prop:'pageimages|description|langlinks|pageprops',ppprop:'wikibase_item',lllang:'en',lllimit:'max',...p});
-  for(let i=0;;i++)try{return await js(u)}catch(e){if(i>1)throw e;await nap(1500*(i+1))}
+  for(let i=0;;i++)try{return await js(u)}catch(e){if(i>2)throw e;await nap((/429/.test(e.message)?6000:1500)*(i+1))}
 });
 /* tek tek sormak yerine adları biriktirip tek istekte sorar */
-const batch=l=>{let Q=[],T;return t=>new Promise((ok,no)=>{Q.push([t,ok,no]);clearTimeout(T);T=setTimeout(async()=>{
+const batch=(l,ek={},N=50)=>{let Q=[],T;return t=>new Promise((ok,no)=>{Q.push([t,ok,no]);clearTimeout(T);T=setTimeout(async()=>{
   const A=Q;Q=[];const names=[...new Set(A.map(x=>x[0]))];
-  for(let i=0;i<names.length;i+=50){
-    const part=names.slice(i,i+50),mine=A.filter(x=>part.includes(x[0]));
+  for(let i=0;i<names.length;i+=N){
+    const part=names.slice(i,i+N),mine=A.filter(x=>part.includes(x[0]));
     try{
-      const q=(await wiki(l,{titles:part.join('|')})).query||{},M={};
+      const q=(await wiki(l,{titles:part.join('|'),...ek})).query||{},M={};
       for(const p of q.pages||[])if(!p.missing&&!p.invalid)M[p.title]=p;
       const to=t=>{for(const m of [q.normalized,q.redirects])for(const r of m||[])if(r.from===t)t=r.to;return t};
       mine.forEach(([t,ok])=>ok(M[to(t)]));
@@ -256,7 +257,7 @@ const batch=l=>{let Q=[],T;return t=>new Promise((ok,no)=>{Q.push([t,ok,no]);cle
 },60)})};
 const bellek=f=>{const M=new Map();return t=>{if(!M.has(t)){if(M.size>4000)M.clear();const p=f(t);M.set(t,p);p.catch(()=>M.delete(t))}return M.get(t)}};
 const en=bellek(batch('en')),tr=bellek(batch('tr'));
-const RX={kitap:/roman|kitap|kitab|öykü|hikâye|hikaye|novel|book|play|oyun|şiir|eser|fabl|masal/i,film:/film/i,dizi:/dizi|series|sitcom|televizyon/i};
+const RX={kitap:/roman|kitap|kitab|öykü|hikâye|hikaye|novel|book|play|oyun|şiir|eser|fabl|masal/i,film:/film|documentar|belgesel/i,dizi:/dizi|series|sitcom|televizyon/i};
 const EK={kitap:['roman','kitap'],film:['film'],dizi:['dizi']};
 const base=t=>t.replace(/\s*[-–(,]?\s*\d*\.?\s*(cilt|kitap|özet kitap)\b.*$/i,'').replace(/[[\]{}<>#|]/g,' ').trim()||t;
 /* İngilizce sayfa: bilinen başlık ya da ad ve yıldan tahmin */
@@ -292,6 +293,53 @@ async function wikis(x,deep){
   for(const p of x.k==='kitap'?[t,e]:[e,t])if(okImg(p?.thumbnail))R.push({src:clean(p.thumbnail.source),yr});
   const ilk=r=>/first.?edition|ilk.?bask/i.test(r.src);
   return {R:R.sort((a,b)=>ilk(b)-ilk(a)),yr};
+}
+/* ikinci tur: Vikipedi bilgi kutusu ve giriş cümlesi */
+const YZ={prop:'revisions',rvprop:'content',rvslots:'main',rvsection:0},yaz={en:bellek(batch('en',YZ,20)),tr:bellek(batch('tr',YZ,20))};
+const RS={prop:'imageinfo',iiprop:'url|size',iiurlwidth:330},res={en:bellek(batch('en',RS)),tr:bellek(batch('tr',RS))};
+const sade=s=>String(s||'').replace(/<!--[\s\S]*?-->/g,'').replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/&nbsp;/g,' ').replace(/'{2,}/g,'');
+const TRT={d:/dram/,k:/komedi|güldürü/,g:/gerilim/,a:/aksiyon/,h:/korku/,m:/macera/,r:/romantik|aşk film/,f:/fantastik/,b:/bilim\s?-?kurgu/,n:/animasyon|anime/,p:/polisiye|suç/,t:/tarih[iî]|dönem film/,s:/savaş/,y:/biyografi/,l:/aile film/,z:/müzikal/,w:/western|kovboy/,o:/belgesel/};
+async function kunye(l,p,k){
+  const ham=(await yaz[l](p.title))?.revisions?.[0]?.slots?.main?.content||'',s=sade(ham);
+  const al=ad=>(s.match(new RegExp('\\|\\s*(?:'+ad+')\\s*=[ \\t]*((?:(?!\\n\\s*(?:\\||\\}\\}))[\\s\\S])*)','i'))||[])[1]?.trim()||'';
+  const r=al('runtime|süre|süresi|gösterim süresi').replace(/,/g,'.');let m,dk=0;
+  if(m=r.match(/\{\{\s*(?:duration|süre)[^}]*\}\}/i))dk=(+(m[0].match(/h\s*=\s*(\d+)/)||[])[1]||0)*60+(+(m[0].match(/m\s*=\s*(\d+)/)||[])[1]||0);
+  else if(m=r.match(/(\d+)\s*(?:hours?|hrs?|h|saat|sa)\b\.?\s*(?:(?:and|ve)\s*)?(\d+)?/i))dk=m[1]*60+(+m[2]||0);
+  else if(m=r.match(/(\d+)(?:\.\d+)?\s*(?:\'|′|min|dk|dakika|m\b|$)/i)||r.match(/^\D{0,12}(\d{1,3})\b/))dk=+m[1];
+  const by=al('directors?|yönetmen(?:ler|i)?').replace(/<br\s*\/?>|\n|\*/gi,'|').replace(/\{\{\s*(?:ubl|ubil|unbulleted list|plain ?list|hlist|liste|düz ?liste)\s*\|?/gi,'').replace(/\{\{[^|}]*\|?|\}\}|<[^>]*>/g,'|').split('|').map(a=>a.replace(/\([^)]*\)/g,'').trim()).filter(a=>/^\p{Lu}/u.test(a)&&a.length<50&&!/=/.test(a)).slice(0,3).join(', ');
+  const i=s.search(l==='en'?/\b(is|was|are) (an?|the)\b/:/(film|dizi|belgesel|animasyon)[a-zçğıöşü]*(dir|dır|dur|dür|tir|tır)\b/i),giris=i<0?'':low(l==='en'?s.slice(i,i+260).split(/\b(?:films?|series|documentary|sitcom)\b/).slice(0,2).join(' film ')+(/^.{0,160}documentary/i.test(s.slice(i,i+200))?' documentary film':''):s.slice(Math.max(0,i-160),i+20)+' '+al('tür|türü')).replace(/\s+/g,' ');
+  const gt=!giris?[]:l==='tr'?Object.keys(TRT).filter(c=>TRT[c].test(giris)):Object.entries(turK(k)).filter(([,[,r]])=>r.test(giris)).map(([c])=>c);
+  const f=al('image|resim|poster|afiş|görüntü|film_afişi').replace(/^\s*(?:file|image|dosya|resim)\s*:/i,'').split(/[|\n\]]/)[0].trim();
+  const bas=new Set(ham.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g,'').slice(0,6000).split(l==='en'?/\s(?:is|was|are) (?:an?|the)\s/:/filmi?dir|filmdir|dizisidir|belgesel/)[0].split(/'{2,}|[(){}\[\]|=\n"“”]/).map(norm).filter(Boolean));
+  const kutu=k==='dizi'?/(television|tv|dizi|televizyon)/i.test((ham.match(/\{\{[^|{}\n]*(?:infobox|bilgi kutusu)[^|{}\n]*/i)||[''])[0]):/film|sinema/i.test((ham.match(/\{\{[^|{}\n]*(?:infobox|bilgi kutusu)[^|{}\n]*/i)||[''])[0]);
+  return {s,bas,kutu,dk:dk>0&&dk<900?dk:0,by,gt,f:/\.(jpe?g|png|webp|gif|tiff?)$/i.test(f)?f:'',l};
+}
+const ortak=(a,b)=>{const B=new Set(norm(b).split(' ').filter(w=>w.length>2));return norm(a).split(' ').some(w=>B.has(w))};
+async function derin(x){
+  const T=norm(x.t),y=+x.y||0,d={img:'',dk:0,gt:[],by:'',w:'',yr:''};
+  const uyar=(K,p,kesin)=>{ /* yıl, yönetmen ve ad tutmalı */
+    if(!K.s||/compan|studio|production house/i.test(p.description||''))return false;const yy=+year(p.description);
+    if(y&&(yy?Math.abs(yy-y)>1:![y-1,y,y+1].some(n=>K.s.includes(n))))return false;
+    if(x.k==='film'&&x.b&&K.by&&!ortak(x.b,K.by))return false;
+    return kesin||norm(p.title.replace(/\s*\([^)]*\)$/,''))===T||K.bas.has(T);
+  };
+  const ara=async l=>{const P=((await wiki(l,{generator:'search',gsrsearch:`${base(x.t)} ${x.y||''} ${x.k==='film'?'film':l==='en'?'TV series':'dizi'}`,gsrlimit:8})).query?.pages||[]).sort((a,b)=>a.index-b.index);
+    for(const p of P){const K=await kunye(l,p,x.k);if((K.kutu||RX[x.k].test(p.description||''))&&uyar(K,p))return [p,K]}};
+  const dogru=async l=>{const f=l==='en'?en:tr,t=base(x.t);for(const p of await Promise.all((x.k==='film'?[...(x.y?[`${t} (${x.y} film)`,`${t} (film, ${x.y})`]:[]),`${t} (film)`,t]:[`${t} (TV series)`,`${t} (dizi)`,t]).map(f))){if(!p)continue;const K=await kunye(l,p,x.k);if(K.kutu&&uyar(K,p))return [p,K]}};
+  let E=await enPage(x),e=E&&[E,await kunye('en',E,x.k)];if(e&&!uyar(e[1],E,true))e=null;
+  let t=await trPage(x);t=t&&[t,await kunye('tr',t,x.k)];if(t&&!uyar(t[1],t[0],true))t=null;
+  e=e||await dogru('en');t=t||await dogru('tr');
+  if(!e&&t){const n=t[0].langlinks?.[0]?.title,p=n&&await en(n);if(p)e=[p,await kunye('en',p,x.k)]}
+  if(!e)e=await ara('en');if(!e&&!t)t=await ara('tr');
+  if(e&&!t&&(!e[1].dk||!okImg(e[0].thumbnail)))t=await ara('tr');
+  for(const [p,K] of [e,t].filter(Boolean)){
+    if(x.k==='film')d.dk=d.dk||K.dk;d.by=d.by||K.by;if(!d.gt.length)d.gt=K.gt;d.yr=d.yr||year(p.description);
+    if(!d.img&&okImg(p.thumbnail))d.img=clean(p.thumbnail.source);
+    if(!d.img&&K.f){const i=(await res[K.l](`File:${K.f}`))?.imageinfo?.[0];if(i?.thumburl&&i.height>i.width*.6)d.img=clean(i.thumburl)}
+  }
+  if(!d.img&&x.k==='dizi'&&e){const r=await tvm({k:'dizi',t:e[0].title.replace(/\s*\([^)]*\)$/,''),y:x.y});if(r)d.img=r.src}
+  if(!d.img)d.img=sig((e||t)?.[0].thumbnail);
+  if(e)d.w=e[0].title;return d;
 }
 /* {src,yr} döner; bağlantı hatasında kalıcı saklamaz, sonra yeniden denenir */
 async function poster(x,deep){
@@ -510,11 +558,52 @@ function profil(done,n){
   ${eks.length?`<section><h2>Bilgisi eksik olanlar${adet(eks)}</h2><p class="meta">Bunlar toplama katılmıyor. Dokunup süresini veya sayfa sayısını yazabilirsin.</p><ul class="list">${eks.slice(0,8).map(x=>`<li style="grid-template-columns:minmax(0,1fr)">${head(x,x.kind==='film'?'süresi yok':'sayfa sayısı yok')}</li>`).join('')}</ul>${eks.length>8?'<button class="next" data-tum="eksik" style="width:100%;margin-top:12px">Tümünü gör</button>':''}</section>`:''}`;
 }
 /* süresi veya sayfası olmayan kayıtları arkada tamamlar */
+/* Vikipedi'de sayfası ya da süresi olmayanlar: ad|yıl|dakika|yönetmen|tür|İngilizce sayfa */
+const ELLE=new Map(),elle=()=>{if(!ELLE.size)`The Godfather Trilogy: 1901-1980|1992|583|Francis Ford Coppola|dp
+Go Fish|2019|75|Sean Patrick O'Reilly|nm
+Given|2016|72|Jess Bianchi|o
+Biz Size Döneriz|2017|102|Doğa Can Anafarta|k
+Ekşisporter|2016|90|Kamil Aydın|k
+Ekisporter|2016|90|Kamil Aydın|k
+Martıların Efendisi|2017|120|Mehmet Ada Öztekin|d
+Into the Mind|2013|83|Eric Crosland, Dave Mossop|o
+Ekümenopolis: Ucu Olmayan Şehir|2011|93|İmre Azem|o
+Eski Açık Sarı Desene|2003|90|Ömer Ali Kazma|o
+CMYLMZ: Soru & Cevap|2010|117|Murat Dündar|k
+CMYLMZ|2008|174||k
+Bir Tat Bir Doku|1999|235|Ömer Faruk Sorak|k
+Cem Yılmaz: Diamond Elite Platinum Plus|2021|94|Cem Yılmaz|k
+A History of God|2001|100|Danny Alpert|o
+On the Way to School|2008|81|Orhan Eskiköy, Özgür Doğan|o
+Ashes and Snow|2005|62|Gregory Colbert|o
+El empleo|2008|7|Santiago Bou Grasso|n
+Tek Kişilik Dev Kadro 2|2011|98||k
+Mr. and Mrs. Smith|2007|43|Doug Liman|a
+Ölümlü Dünya|2018|107|Ali Atay|ak
+Hedefim Sensin|2018|113|Kıvanç Baruönü|k
+İkinci Şans|2016|99|Özcan Deniz|r
+Kardeşim Benim|2016|120|Mert Baykal|kd
+As Dreamers Do|2014|90|Logan Sekulow|yd
+Zurich|2015|89|Sacha Polak|d
+Bu İşte Bir Yalnızlık Var|2013|122|Ketche|r
+Yaşamak Güzel Şey|2017|101|Müfit Can Saçıntı|kd
+Yedi Bela Hüsnü|1983|84|Natuk Baytan|k
+İffet|1982|95|Kartal Tibet|d
+Ailecek Şaşkınız|2018|113|Selçuk Aydemir|k
+Kolpaçino 3. Devre|2016|93|Şafak Sezer|k
+Kahpe Bizans|1999|97|Gani Müjde|kt
+Çiçero|2019|126|Serdar Akar|dy
+Sezercik Aslan Parçası|1972|98|Memduh Ün|d
+The Art of Travel|2008|100|Thomas Whelan|d
+Have Dreams, Will Travel|2007|86|Brad Isaacs|dr
+Taş Devri|1960|||nk|The Flintstones`.split('\n').forEach(s=>{const [t,yr,dk,by,gt,w]=s.split('|');ELLE.set(norm(t),{yr,dk:+dk,by,gt:[...gt],w})});return ELLE};
 let bakiyor=false;
 async function eksik(){
   if(bakiyor||!navigator.onLine)return;bakiyor=true;let son=0;
-  const lazim=x=>!x.bk&&(!x.img||!x.gt?.length||x.kind==='film'&&!x.dk||x.kind==='kitap'&&!x.p2);
-  const Q=items.filter(lazim).sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>x.id);let i=0;
+  const lazim=x=>(x.bk|0)<2&&(!x.img||!x.gt?.length||x.kind==='film'&&!x.dk||x.kind==='kitap'&&!x.p2);
+  let e=0;for(const x of items){const E=x.kind!=='kitap'&&elle().get(norm(x.title));if(!E||(x.kind==='dizi')!==!E.dk||x.yr&&Math.abs(x.yr-E.yr)>1)continue;for(const k of ['dk','by','gt','w'])if(E[k]&&E[k].length!==0&&!(Array.isArray(x[k])?x[k].length:x[k])){x[k]=E[k];e++}}
+  if(e)try{keep()}catch(e){}
+  const Q=items.filter(lazim).sort((a,b)=>(b.status==='bitti')-(a.status==='bitti')||(b.at||0)-(a.at||0)).map(x=>x.id);let i=0;
   for(;i<Q.length;i+=24){
     bilgi(Q.length>30?`Afiş ve bilgiler tamamlanıyor: ${i} / ${Q.length}`:'');
     let iyi=0;
@@ -524,9 +613,10 @@ async function eksik(){
       if(x.kind==='film'&&!x.dk)d.dk=await go(()=>sure(c));
       if(x.kind==='kitap'&&!x.p2)d.p2=await go(()=>sayfa(c));
       if(!x.gt?.length)d.gt=await go(()=>turBul(c));
+      if(x.kind!=='kitap'&&(!x.img&&!d.img||x.kind==='film'&&!x.dk&&!d.dk||!x.gt?.length&&!d.gt?.length||!x.by)){const D=await go(()=>derin(c));if(D)for(const k in D)if(!(d[k]?.length||d[k]>0))d[k]=D[k]}
       const y=byId(id);if(!y)return;
       for(const k in d)if(d[k]&&(d[k].length!==0)&&!(Array.isArray(y[k])?y[k].length:y[k])){y[k]=d[k];iyi++}
-      if(!hata)y.bk=1;
+      if(!hata)y.bk=2;
     }));
     if(!navigator.onLine)break;
     try{keep()}catch(e){break}
