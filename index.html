@@ -501,8 +501,8 @@ async function eksik(){
     if(v&&y){if(y.kind==='film'&&!y.dk){y.dk=v;c++}else if(y.kind==='kitap'&&!y.p2){y.p2=v;c++}}
   }
   for(const x of [...items]){
-    if(x.gt)continue;
-    try{const g=await turBul(asCat(x)),y=byId(x.id);if(y&&!y.gt){y.gt=g;c++}}catch(e){}
+    if(x.gt?.length||bakildi.has('t'+x.id))continue;
+    try{const g=await turBul(asCat(x)),y=byId(x.id);bakildi.add('t'+x.id);if(y&&g.length&&!y.gt?.length){y.gt=g;c++}}catch(e){}
   }
   bakiyor=false;if(c){try{keep()}catch(e){}if(!$('dlg').open)render()}
 }
@@ -518,7 +518,7 @@ async function loadCat(){
   try{
     await Promise.all(['dizi','film','kitap'].map(async k=>{
       if(CAT[k])return;
-      const r=await fetch(k+'.csv');if(!r.ok)throw 0;
+      const r=await fetch(k+'.csv?v=6');if(!r.ok)throw 0;
       const L=(await r.text()).split('\n').slice(1),A=[];
       for(let i=0;i<L.length;i++){
         if(L[i]){const [t,b,y,w,g]=L[i].split('|');A.push({k,t,b,y,w:k==='kitap'?'':w==='='?t:w||'',pg:k==='kitap'?+w||0:0,g:g||'',n:' '+norm(t),m:' '+norm(b)})}
