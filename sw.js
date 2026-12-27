@@ -1,10 +1,11 @@
-const V='raf-3',P='raf-afis-1';
+const V='raf-4',P='raf-afis-1';
 const CORE=['./','kitap.csv','film.csv','dizi.csv','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('raf-')&&n!==V&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
   if(r.mode==='navigate'){e.respondWith(fetch(r).then(x=>{if(x.ok){const c=x.clone();e.waitUntil(caches.open(V).then(k=>k.put('./',c)))}return x}).catch(()=>caches.match('./')));return}
+  if(u.origin!==location.origin&&r.mode==='cors'&&r.destination==='image')return; /* renk okuma */
   const img=r.destination==='image'&&u.origin!==location.origin,font=/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if(u.origin!==location.origin&&!img&&!font)return;
   const name=img?P:V;
