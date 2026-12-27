@@ -197,32 +197,47 @@ const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const day=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?new Date(s+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}):'';
 /* afiş: film Vikipedi, dizi TVmaze, kitap Vikipedi sonra Open Library */
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
-const PC=LS.get('raf-afis',{}),miss=new Set(),wait=new Map();
+const PC=LS.get('raf-afis2',{}),miss=new Set(),wait=new Map();
 const pkey=x=>x.k+'|'+norm(x.t)+'|'+norm(x.b||'')+'|'+(x.y||'');
 const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
 const clean=u=>String(u||'').replace(/\?utm_.*$/,'');
 const okImg=t=>t&&/^https:/.test(t.source)&&t.height>=t.width*.95;
 const year=s=>(String(s||'').match(/\b(1[4-9]\d\d|20\d\d)\b/)||[])[0]||'';
-const wiki=(l,p)=>js(`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',piprop:'thumbnail',pithumbsize:330,pilimit:50,pilicense:'any',...p}));
-let enQ=[],enT;
-const en=t=>new Promise((ok,no)=>{enQ.push([t,ok,no]);clearTimeout(enT);enT=setTimeout(async()=>{
-  const Q=enQ.splice(0,50);
-  try{
-    const q=(await wiki('en',{titles:[...new Set(Q.map(x=>x[0]))].join('|'),redirects:1,prop:'pageimages|description'})).query||{},M={};
-    for(const p of q.pages||[])M[p.title]=p;
-    const to=t=>{for(const m of [q.normalized,q.redirects])for(const r of m||[])if(r.from===t)t=r.to;return t};
-    Q.forEach(([t,ok])=>ok(M[to(t)]));
-  }catch(e){Q.forEach(x=>x[2](e))}
-},80)});
+const nap=t=>new Promise(r=>setTimeout(r,t));
+/* aynı siteye aynı anda en çok n istek */
+const gate=n=>{let a=0;const Q=[],next=()=>{if(a<n&&Q.length){a++;const [f,ok,no]=Q.shift();f().then(ok,no).finally(()=>{a--;next()})}};return f=>new Promise((ok,no)=>{Q.push([f,ok,no]);next()})};
+const gW=gate(1),gT=gate(3),gO=gate(3);
+const wiki=(l,p)=>gW(async()=>{
+  const u=`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,piprop:'thumbnail',pithumbsize:330,pilimit:50,pilicense:'any',prop:'pageimages|description|langlinks',lllang:'en',lllimit:'max',...p});
+  for(let i=0;;i++)try{return await js(u)}catch(e){if(i>1)throw e;await nap(1500*(i+1))}
+});
+/* tek tek sormak yerine adları biriktirip tek istekte sorar */
+const batch=l=>{let Q=[],T;return t=>new Promise((ok,no)=>{Q.push([t,ok,no]);clearTimeout(T);T=setTimeout(async()=>{
+  const A=Q;Q=[];const names=[...new Set(A.map(x=>x[0]))];
+  for(let i=0;i<names.length;i+=50){
+    const part=names.slice(i,i+50),mine=A.filter(x=>part.includes(x[0]));
+    try{
+      const q=(await wiki(l,{titles:part.join('|')})).query||{},M={};
+      for(const p of q.pages||[])if(!p.missing&&!p.invalid)M[p.title]=p;
+      const to=t=>{for(const m of [q.normalized,q.redirects])for(const r of m||[])if(r.from===t)t=r.to;return t};
+      mine.forEach(([t,ok])=>ok(M[to(t)]));
+    }catch(e){mine.forEach(x=>x[2](e))}
+  }
+},60)})};
+const en=batch('en'),tr=batch('tr');
 const RX={kitap:/roman|kitap|kitab|öykü|hikâye|hikaye|novel|book|play|oyun|şiir|eser|fabl|masal/i,film:/film/i,dizi:/dizi|series|sitcom|televizyon/i};
-async function trPage(x){
-  const pages=(await wiki('tr',{generator:'search',gsrsearch:`${x.t} ${x.k==='kitap'?x.b||'kitap':x.k}`,gsrlimit:7,prop:'pageimages|langlinks|description',lllang:'en',lllimit:50})).query?.pages||[];
-  const T=norm(x.t),c=pages.sort((a,b)=>a.index-b.index).filter(p=>norm(p.title.replace(/\s*\([^)]*\)$/,''))===T);
-  const y=p=>!x.y||!year(p.description)||Math.abs(year(p.description)-x.y)<2;
-  return c.find(p=>RX[x.k].test(p.title.slice(x.t.length)+' '+(p.description||''))&&y(p))||c.find(p=>!p.description&&!/\(/.test(p.title));
+const EK={kitap:['roman','kitap'],film:['film'],dizi:['dizi']};
+const base=t=>t.replace(/\s*[-–(,]?\s*\d*\.?\s*(cilt|kitap|özet kitap)\b.*$/i,'').replace(/[[\]{}<>#|]/g,' ').trim()||t;
+async function trPage(x,deep){
+  const t=base(x.t),T=norm(t);
+  const fit=p=>p&&(!x.y||!year(p.description)||Math.abs(year(p.description)-x.y)<2)&&(RX[x.k].test(p.title.slice(t.length)+' '+(p.description||''))||!p.description&&!/\(/.test(p.title));
+  const P=await Promise.all([...EK[x.k].map(e=>`${t} (${e})`),t].map(tr)),p=P.find(fit);
+  if(p||!deep)return p;
+  const S=(await wiki('tr',{generator:'search',gsrsearch:`${t} ${x.k==='film'?'film '+(x.b||''):x.k==='kitap'?x.b||'kitap':'dizi'}`,gsrlimit:7})).query?.pages||[];
+  return S.sort((a,b)=>a.index-b.index).find(p=>fit(p)&&norm(p.title.replace(/\s*\([^)]*\)$/,''))===T);
 }
 async function tvm(x){
-  const L=await js('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(x.t)),T=norm(x.t);
+  const L=await gT(()=>js('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(x.t))),T=norm(x.t);
   const c=L.map(r=>r.show).filter(s=>s.image?.medium&&norm(s.name)===T);
   const s=x.y?c.find(s=>Math.abs(year(s.premiered)-x.y)<2):c[0];
   return s&&{src:s.image.medium,yr:year(s.premiered)};
@@ -230,38 +245,37 @@ async function tvm(x){
 const oy=d=>d.first_publish_year>1900?d.first_publish_year:9999; /* 1900, bilinmeyen yıl için kullanılıyor */
 async function olib(x){
   const a=norm(x.b).split(' ').pop();if(!a||a==='kolektif')return [];
-  const D=(await js('https://openlibrary.org/search.json?'+new URLSearchParams({title:x.t,author:a,limit:10,fields:'title,first_publish_year,cover_i'}))).docs||[];
+  const D=(await gO(()=>js('https://openlibrary.org/search.json?'+new URLSearchParams({title:base(x.t),author:a,limit:10,fields:'title,first_publish_year,cover_i'})))).docs||[];
   return D.filter(d=>d.cover_i>0).sort((a,b)=>(norm(b.title)===norm(x.t))-(norm(a.title)===norm(x.t))||oy(a)-oy(b)).map(d=>({src:`https://covers.openlibrary.org/b/id/${d.cover_i|0}-M.jpg`,yr:oy(d)<9999?year(d.first_publish_year):''}));
 }
-async function wikis(x){
-  const R=[];let e=x.w&&await en(x.w),t;
-  if(!e||!okImg(e.thumbnail)){t=await trPage(x);const l=t?.langlinks?.[0]?.title;if(l&&!e)e=await en(l)}
-  const yr=year(e?.description)||year(t?.description);
-  for(const p of [e,t])if(okImg(p?.thumbnail))R.push({src:clean(p.thumbnail.source),yr});
-  return {R,yr};
+async function wikis(x,deep){
+  let e=x.w&&await en(x.w),t;
+  if(!e||!okImg(e.thumbnail)){t=await trPage(x,deep);const l=t?.langlinks?.[0]?.title;if(l&&!e)e=await en(l)}
+  const yr=year(e?.description)||year(t?.description),R=[];
+  for(const p of x.k==='kitap'?[t,e]:[e,t])if(okImg(p?.thumbnail))R.push({src:clean(p.thumbnail.source),yr});
+  const ilk=r=>/first.?edition|ilk.?bask/i.test(r.src);
+  return {R:R.sort((a,b)=>ilk(b)-ilk(a)),yr};
 }
-/* {src,yr} döner; bağlantı hatasında null verir ve sonra yeniden denenir */
-async function poster(x){
-  const k=pkey(x);if(PC[k])return PC[k];if(miss.has(k))return null;if(wait.has(k))return wait.get(k);
+/* {src,yr} döner; bağlantı hatasında kalıcı saklamaz, sonra yeniden denenir */
+async function poster(x,deep){
+  const k=pkey(x),m=k+(deep?'+':'');if(PC[k])return PC[k];if(miss.has(m))return null;if(wait.has(m))return wait.get(m);
   const p=(async()=>{
     let r=null,yr='',bad=false;const go=async f=>{try{return await f()}catch(e){bad=true}};
     if(x.k==='dizi')r=await go(()=>tvm(x));
-    if(!r){const w=await go(()=>wikis(x));yr=w?.yr||'';r=w?.R[0]}
-    if(!r&&x.k==='kitap')r=(await go(()=>olib(x)))?.[0];
-    if(r){PC[k]={src:r.src,yr:r.yr||yr};const K=Object.keys(PC);if(K.length>1500)delete PC[K[0]];try{LS.set('raf-afis',PC)}catch(e){}return PC[k]}
-    if(!bad)miss.add(k);return yr?{src:'',yr}:null;
+    if(!r){const w=await go(()=>wikis(x,deep));yr=w?.yr||'';r=w?.R[0]}
+    if(!r&&x.k==='kitap'){r=(await go(()=>olib(x)))?.[0];if(r)r={src:r.src,yr}}
+    if(r){const v={src:r.src,yr:r.yr||yr};if(!bad){PC[k]=v;const K=Object.keys(PC);if(K.length>1500)delete PC[K[0]];try{LS.set('raf-afis2',PC)}catch(e){}}return v}
+    if(!bad)miss.add(m);return yr?{src:'',yr}:null;
   })();
-  wait.set(k,p);try{return await p}finally{wait.delete(k)}
+  wait.set(m,p);try{return await p}finally{wait.delete(m)}
 }
 const asCat=x=>({k:kindOf(x),t:x.title,b:x.by,y:x.yr,w:x.w});
 const po=(k,c,src,cls='')=>`<span class="po ${cls}">${mot(k,c)}${/^https:/.test(src||'')?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`:''}</span>`;
 document.addEventListener('error',e=>{if(e.target.matches?.('.po img'))e.target.remove()},true);
 const setImg=(el,src)=>{if(!el||!src||el.querySelector('img'))return;const i=new Image();i.alt='';i.decoding='async';i.src=src;el.append(i)};
-/* görünen satırlara aynı anda en çok dört istekle afiş koyar */
-let run=0;
+/* görünen satırlara afiş koyar; ilk üç sonuç için daha derin arar */
 async function fill(rows){
-  const me=++run,Q=[...rows];
-  await Promise.all([1,2,3,4].map(async()=>{while(Q.length&&me===run){const [el,x,cb]=Q.shift();if(!el.isConnected)continue;const r=await poster(x);if(r){if(el.isConnected)setImg(el.querySelector('.po'),r.src);cb?.(r)}}}));
+  await Promise.all(rows.map(async([el,x,cb],i)=>{let r=await poster(x);if(!r?.src&&i<3&&el.isConnected)r=await poster(x,true)||r;if(r){if(el.isConnected)setImg(el.querySelector('.po'),r.src);cb?.(r)}}));
 }
 let items=[],loaded=false,col_=null,fk='',tab='raf',step='ara',pref='',ed=null,saving=false,timer,undoItem;
 const seg=(el,opts,val)=>{$(el).innerHTML=opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${t}</button>`).join('')};
@@ -356,7 +370,7 @@ function suggest(){
   else{hits=[];const K=pref?[pref]:Object.keys(KIND);for(let i=0;i<60&&hits.length<15;i++)for(const k of K){const x=CAT[k]?.[i];if(x&&hits.length<15&&!same(x))hits.push(x)}}
   $('cs').textContent=catState==='hata'?'Katalog açılamadı; adını yazıp elle ekleyebilirsin.':catState!=='ok'&&!hits.length?'Katalog açılıyor…':norm(q)?(hits.length?'':'Katalogda bulunamadı.'):'Çok bilinenlerden';
   $('sug').innerHTML=hits.map((x,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><button type="button" class="open" data-i="${i}">${po(x.k,THR[hash(x.t)%8],PC[pkey(x)]?.src)}<span><strong>${esc(x.t)}</strong><span class="meta">${esc([KIND[x.k],x.b,x.y||PC[pkey(x)]?.yr].filter(Boolean).join(' · '))}</span></span>${same(x)?'<span class="tag">Ekli</span>':''}</button></li>`).join('');
-  clearTimeout(posT);const H=hits;posT=setTimeout(()=>{if(H!==hits)return;fill([...$('sug').querySelectorAll('.open')].map((el,i)=>[el,H[i],r=>{if(r.yr&&!H[i].y&&el.isConnected)el.querySelector('.meta').textContent=[KIND[H[i].k],H[i].b,r.yr].filter(Boolean).join(' · ')}]))},norm(q)?260:0);
+  clearTimeout(posT);const H=hits;posT=setTimeout(()=>{if(H!==hits)return;fill([...$('sug').querySelectorAll('.open')].map((el,i)=>[el,H[i],r=>{if(r.yr&&!H[i].y&&el.isConnected)el.querySelector('.meta').textContent=[KIND[H[i].k],H[i].b,r.yr].filter(Boolean).join(' · ')}]))},norm(q)?380:0);
   $('man').hidden=!q;$('man').textContent=`“${q}” adını elle ekle`;
 }
 function show(s){step=s;$('ara').hidden=s!=='ara';$('form').hidden=s!=='kart';if(!$('dlg').open)$('dlg').showModal()}
@@ -387,11 +401,11 @@ function openForm(x,man){
 async function look(){
   const me=ed,x={k:ed.kind,t:$('title').value.trim(),b:$('by').value.trim(),y:ed.cy,w:ed.w};
   $('altw').hidden=true;$('alts').innerHTML='';if(!x.t)return;
-  const r=await poster(x);if(ed!==me)return;
+  const r=await poster(x,true);if(ed!==me)return;
   if(r){if(!ed.img&&r.src)ed.img=r.src;ed.yr=ed.yr||r.yr||'';card()}
   const A=[],add=l=>{for(const a of l||[])if(a?.src&&!A.some(b=>b.src===a.src))A.push(a)};
   if(ed.img)add([{src:ed.img,yr:ed.yr}]);if(r)add([r]);
-  await Promise.all([wikis(x).then(w=>add(w.R)).catch(()=>{}),x.k==='kitap'?olib(x).then(add).catch(()=>{}):0,x.k==='dizi'?tvm(x).then(t=>add([t])).catch(()=>{}):0]);
+  await Promise.all([wikis(x,true).then(w=>add(w.R)).catch(()=>{}),x.k==='kitap'?olib(x).then(add).catch(()=>{}):0,x.k==='dizi'?tvm(x).then(t=>add([t])).catch(()=>{}):0]);
   if(ed!==me||A.length<2)return;
   me.A=A.slice(0,10);alts();
 }
