@@ -1,4 +1,4 @@
-const V='raf-4',P='raf-afis-1';
+const V='raf-5',P='raf-afis-1';
 const CORE=['./','kitap.csv','film.csv','dizi.csv','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('raf-')&&n!==V&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
