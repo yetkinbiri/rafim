@@ -99,6 +99,9 @@ h1{font-size:clamp(28px,7.6vw,50px);overflow-wrap:anywhere}
 .tik svg{position:absolute;width:19px;height:19px;fill:none;stroke:var(--on);stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.tik[aria-pressed=true]::before{border:2px solid var(--act);background:var(--act)}.tik[aria-pressed=true] svg{visibility:visible}
 #gyl h3{font-size:20px;margin:20px 0 2px}#gyl>.three,#gyl .iki2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:3px;margin-top:14px}#gyl .duyg{margin-top:12px}#gyl .lab,#gyl label{margin-top:18px}
 .on{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.on button{font:400 20px/1 'Young Serif',Georgia,serif;padding:0;min-height:48px;border:1.5px dashed var(--mute);background:var(--field);border-radius:12px}.on [aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--on);box-shadow:0 0 0 2px var(--act)}
+#puan{width:100%;text-align:start;background:var(--field);border:2px solid var(--act);border-radius:16px;padding:16px 18px;margin:4px 0 12px;display:block;line-height:1.35}#puan b{font:400 clamp(30px,9vw,42px)/1.1 'Young Serif',Georgia,serif;display:block}#puan .bar{margin:12px 0 7px}#puan .us{display:flex;justify-content:space-between;gap:10px;font-weight:700;color:var(--act)}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-bottom:2px dashed var(--line);align-items:baseline}.pt:last-child{border:0}.pt>b{font:400 19px/1.2 'Young Serif',Georgia,serif;white-space:nowrap}.pt .meta,.pt .bar{grid-column:1/-1;margin:0}
+.roz{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:2px dashed var(--line)}.roz:last-child{border:0}.roz .mk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--mute);color:var(--mute);opacity:.6}.roz.ok .mk{background:var(--act);color:var(--on);border:2px dashed var(--on);box-shadow:0 0 0 2px var(--act);opacity:1}.roz svg{width:24px;height:24px}.roz strong{display:block;font-weight:600;line-height:1.25}
 #gys{min-height:54px;font-size:17px;border:2px solid var(--act);border-radius:27px;padding-inline:20px}
 .arab{width:100%;min-height:54px;text-align:start;color:var(--mute);background:var(--field);border:2px solid var(--act);border-radius:27px;padding:0 20px;font-size:17px}
 #warn{background:#b3261e;color:#fff;padding:10px 16px;text-align:center;margin:0}
@@ -570,7 +573,7 @@ function profil(done,n){
   const dk=F.reduce((a,x)=>a+(x.dk|0),0),sf=K.reduce((a,x)=>a+(x.p2|0),0)+yarim.reduce((a,x)=>a+(x.p1|0),0);
   const P=done.filter(x=>x.puan>0),ort=P.length?(P.reduce((a,x)=>a+x.puan,0)/P.length).toLocaleString('tr-TR',{maximumFractionDigits:1}):'–';
   const eks=[...F.filter(x=>!x.dk),...K.filter(x=>!x.p2)],top=P.filter(x=>!x.yok).sort((a,b)=>b.puan-a.puan||(b.at||0)-(a.at||0)).slice(0,10);
-  return `<div class="stat"><div class="big mavi"><div><span>Film izleyerek geçen süre</span><b>${saat(dk)}</b><span>${say(F.length)} film</span></div><svg aria-hidden="true"><use href="#m-film"/></svg></div>
+  return `${puanKart()}<div class="stat"><div class="big mavi"><div><span>Film izleyerek geçen süre</span><b>${saat(dk)}</b><span>${say(F.length)} film</span></div><svg aria-hidden="true"><use href="#m-film"/></svg></div>
   <div class="big"><div><span>Okuduğum sayfa</span><b>${say(sf)}</b><span>${say(K.length)} kitap bitti${yarim.length?`, ${yarim.length} kitap sürüyor`:''}</span></div><svg aria-hidden="true"><use href="#m-kitap"/></svg></div>
   <div class="duo"><div><b>${say(n('dizi'))}</b>dizi bitti</div><div><b>${ort}</b>ortalama puanım</div></div></div>
   ${gezProfil()}
@@ -863,8 +866,9 @@ function yerAra(q,tip,b){
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
-  $('gyk').textContent=gyY.length>1?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=o.s==='yer';
+  $('gyk').textContent=gyY.length>1?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=o.s==='yer'||o.s==='puan';
   if(!Y){$('gyt').textContent='Gezdim';l.innerHTML=`<p class="meta">${yerDurum==='hata'?'Liste açılamadı. İnternetini kontrol edip tekrar dene.':'Liste açılıyor…'}</p>`;return}
+  if(o.s==='puan'){$('gyt').textContent='Puanım';return puanCiz(l)}
   const S=gidilen();
   if(o.s==='yer')return yerCiz(o,l,S);
   const q=$('gys').value.trim();o.q=q;
@@ -938,6 +942,39 @@ $('gys').oninput=()=>{clearTimeout(gyT);gyT=setTimeout(()=>{const o=gyY[gyY.leng
 $('gys').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('gys').blur()}};
 $('dlg').addEventListener('cancel',gyNot);
 $('view').addEventListener('click',e=>{const p=e.target.closest('[data-y],[data-z]');if(p)gyAc(p.dataset.z?{s:'liste',tip:'yemek',il:p.dataset.z}:{s:'yer',id:p.dataset.y})});
+/* ---- Puanlar: her şey kayıtlardan hesaplanır, ayrıca saklanmaz ---- */
+const PU={film:5,dizi:15,kitap:30,sayfa:20,ulke:100,il:30,ilce:10,sehir:25,tarih:15,koy:15,deniz:10,yemek:5,mekan:8,kendi:2,oy:1,not:3};
+const SEV=[[0,'İlk İlmek'],[250,'Çırak'],[1000,'Kalfa'],[3000,'Usta'],[7000,'Nakkaş'],[15000,'Baş Nakkaş']];
+const ROZ=[['film','film',100,'100 film',100],['film','film',500,'500 film',300],['film','film',1000,'1000 film',500],['dizi','dizi',50,'50 dizi',150],['kitap','kitap',10,'10 kitap',100],['kitap','kitap',50,'50 kitap',400],['kitap','kitap',100,'100 kitap',800],
+['film','il',10,'10 il gezdin',100],['film','il',40,'40 il gezdin',400],['film','il',81,'81 ilin hepsi',1500],['dizi','ulke',5,'5 ülke',200],['dizi','ulke',20,'20 ülke',800],['kitap','tarih',10,'10 tarihi yer',100],['kitap','koy',10,'10 koy ve plaj',100],
+['dizi','yemek',50,'50 lezzet',100],['dizi','yemek',200,'200 lezzet',500],['film','yil',20,'20 ilin lezzeti',200],['film','yil',81,'81 ilin lezzeti',1000],['kitap','mekan',25,'25 mekân',100]];
+function puanlar(){
+  const n={film:0,dizi:0,kitap:0,mekan:0,yil:0},r={izle:0,oku:0,gez:0,tat:0,yorum:0,rozet:0};let sf=0,oy=0,nt=0;
+  const yorum=x=>{if(x.puan>0||x.p>0)oy++;if(String(x.note||x.n||'').trim().length>=20)nt++};
+  for(const x of items){if(x.status!=='bitti'){if(x.status==='devam')yorum(x);continue}n[kindOf(x)]++;if(x.kind==='kitap')sf+=Math.min(1500,x.p2|0);yorum(x)}
+  r.izle=n.film*PU.film+n.dizi*PU.dizi;r.oku=n.kitap*PU.kitap+Math.floor(sf/PU.sayfa);
+  const S=Y?gidilen():new Set(),yi=new Set();for(const k in GT)n[k]=0;
+  for(const id of S){const p=yer(id);if(!p)continue;const m=MEK.includes(p.tip);n[p.tip]++;if(m)n.mekan++;if(p.tip==='yemek'&&p.il)yi.add(p.il);r[grp(p.tip)]+=m?PU.mekan:id[0]==='x'?PU.kendi:PU[p.tip]}
+  n.yil=yi.size;for(const id in gezi)if(S.has(id))yorum(gezi[id]);
+  r.yorum=oy*PU.oy+nt*PU.not;
+  const roz=ROZ.map(([ik,k,h,ad,p])=>({ik,ad,p,h,v:Math.min(n[k],h),ok:n[k]>=h}));r.rozet=roz.reduce((a,x)=>a+(x.ok?x.p:0),0);
+  const top=Object.values(r).reduce((a,b)=>a+b,0);let s=SEV.length-1;while(SEV[s][0]>top)s--;
+  return {r,n,roz,top,s,sf,oy,nt,hazir:!!Y||!Object.keys(gezi).length};
+}
+const sevBar=P=>{const a=SEV[P.s][0],b=SEV[P.s+1];return `<div class="bar"><i style="width:${b?Math.max(2,(P.top-a)/(b[0]-a)*100):100}%"></i></div><span class="meta">${b?`${b[1]} için ${say(b[0]-P.top)} puan kaldı`:'En yüksek seviyedesin'}</span>`};
+function puanKart(){
+  const P=puanlar();if(!P.hazir)yerYukle();
+  return `<button id="puan" data-gy="${gyV({s:'puan'})}"><span class="us"><span>${SEV[P.s][1]}</span><span>${P.roz.filter(x=>x.ok).length} rozet</span></span><b>${P.hazir?say(P.top):'…'} puan</b>${P.hazir?sevBar(P):''}</button>`;
+}
+function puanCiz(l){
+  const P=puanlar(),{r,n}=P,sat=(b,p,m)=>`<div class="pt"><span>${b}</span><b>${say(p)}</b><span class="meta">${m}</span></div>`;
+  l.innerHTML=`<div style="margin-top:16px"><strong>${SEV[P.s][1]}</strong><div style="font:400 40px/1.1 'Young Serif',Georgia,serif;margin:2px 0 10px">${say(P.top)} puan</div>${sevBar(P)}</div>
+  <h3>Puanların</h3>${sat('İzleme',r.izle,`${say(n.film)} film, ${say(n.dizi)} dizi`)}${sat('Okuma',r.oku,`${say(n.kitap)} kitap, ${say(P.sf)} sayfa`)}${sat('Gezi',r.gez,`${say(n.ulke)} ülke, ${say(n.il)} il, ${say(n.ilce)} ilçe`)}${sat('Lezzet',r.tat,`${say(n.yemek)} lezzet, ${say(n.mekan)} mekân`)}${sat('Yorum',r.yorum,`${say(P.oy)} puanlama, ${say(P.nt)} not`)}${sat('Rozet',r.rozet,`${P.roz.filter(x=>x.ok).length} / ${P.roz.length} rozet`)}
+  <h3>Rozetler</h3>${[...P.roz].sort((a,b)=>b.ok-a.ok||b.v/b.h-a.v/a.h).map(x=>`<div class="roz${x.ok?' ok':''}"><span class="mk"><svg aria-hidden="true"><use href="#m-${x.ik}"/></svg></span><span><strong>${x.ad}</strong><span class="meta">${x.ok?'Kazandın':`${say(x.v)} / ${say(x.h)}`}</span></span><b>+${say(x.p)}</b></div>`).join('')}
+  <h3>Nasıl puan kazanılır?</h3>${[['İzlediğin film',PU.film],['Bitirdiğin dizi',PU.dizi],['Bitirdiğin kitap',PU.kitap],['Kitapta her 20 sayfa',1],['Yeni ülke',PU.ulke],['Yeni il',PU.il],['Yeni ilçe',PU.ilce],['Yurt dışı şehir',PU.sehir],['Tarihi yer, koy veya plaj',PU.koy],['Deniz veya göl',PU.deniz],['Yemek veya içecek',PU.yemek],['Restoran, kafe, bar',PU.mekan],['10 üzerinden puan vermek',PU.oy],['En az 20 harflik not yazmak',PU.not]].map(([a,p])=>`<div class="pt"><span>${a}</span><b>+${p}</b></div>`).join('')}
+  <p class="meta" style="margin-top:12px">İzleyeceklerin ve gitmek istediklerin puan kazandırmaz. Listede olmayıp kendin eklediğin yer ve yemekler ${PU.kendi} puandır.</p>
+  <h3>Seviyeler</h3>${SEV.map(([b,a],i)=>`<div class="pt"><span>${a}${i===P.s?' <span class="meta" style="display:inline">(sen)</span>':''}</span><b>${say(b)}</b></div>`).join('')}`;
+}
 $('t-raf').onclick=()=>go('raf');$('t-gez').onclick=()=>{go('gez');yerYukle()};$('t-tat').onclick=()=>{go('tat');yerYukle()};$('t-ben').onclick=()=>{go('ben');eksik()};
 $('add').onclick=()=>tab==='gez'||tab==='tat'?gyAc({s:'ara',b:tab},true):openSearch();
 $('etk').onclick=()=>{$('dlg').close();render()};
@@ -1000,8 +1037,8 @@ $('form').onsubmit=async e=>{
   if(!title){$('more').open=true;say('Adını yazman gerekiyor.');$('title').focus();return}
   const old=byId(ed.id),now=Date.now(),num=i=>Math.max(0,parseInt($(i).value)||0),st=ed.status;
   const x={...old,id:ed.id||'k'+now.toString(36)+Math.random().toString(36).slice(2,7),kind:ed.kind,status:st,puan:st==='bitti'?ed.puan:0,fav:st==='liste'?0:ed.fav,yok:st==='liste'?0:ed.yok,gt:ed.gt||undefined,title,by:$('by').value.trim(),yr:ed.yr||'',img:ed.img||'',w:ed.w||'',p1:num('p1'),p2:num('p2'),dk:num('dk'),bk:0,note:$('note').value.trim(),at:old&&old.status===st?old.at||now:now};
-  saving=true;$('save').disabled=true;
-  try{await put(x);$('dlg').close();fk=fk&&fk!==x.kind?'':fk;if(!old||tab!=='ben')go('raf');toast(old?'Kaydedildi':st==='liste'?'Listeye eklendi':'Rafa eklendi');eksik()}catch(err){say(fail(err))}
+  saving=true;$('save').disabled=true;const once=puanlar().top;
+  try{await put(x);const kaz=puanlar().top-once;$('dlg').close();fk=fk&&fk!==x.kind?'':fk;if(!old||tab!=='ben')go('raf');toast((old?'Kaydedildi':st==='liste'?'Listeye eklendi':'Rafa eklendi')+(kaz>0?`, +${say(kaz)} puan`:''));eksik()}catch(err){say(fail(err))}
   saving=false;$('save').disabled=false;
 };
 $('del').onclick=async()=>{
