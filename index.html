@@ -126,7 +126,7 @@ section h2{margin:24px 0 10px}
 .empty{text-align:center;padding:26px 8px}.empty p{margin:8px auto 18px;max-width:300px;color:var(--mute)}
 .empty .main{min-height:54px;padding:0 26px;border-radius:27px;font-size:17px}
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--weave),var(--field);border-top:2px dashed var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav div{display:grid;grid-template-columns:1fr 1fr 84px 1fr;max-width:520px;margin:auto;align-items:center}
+nav div{display:grid;grid-template-columns:1fr 1fr 78px 1fr 1fr;max-width:520px;margin:auto;align-items:center}
 nav button{min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;font-weight:600;color:var(--mute);border-radius:0;padding:0 4px}
 nav button[aria-current]{color:var(--act);font-weight:700}
 nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -147,12 +147,13 @@ nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stro
     <input id="yf" type="file" accept=".json,application/json,text/plain" hidden>
     <p>Afiş, süre ve sayfa bilgileri aradığın anda Vikipedi, Wikidata, TVmaze (CC BY-SA) ve Open Library'den gelir; aradığın adlar bu sitelere gönderilir. Hakları sahiplerine aittir.</p>
     <p>Katalog: Wikidata ve Movie Scene Map (CC0), BeyazPerde Movie Reviews (turkish-nlp-suite, CC BY-SA 4.0; adlar, yönetmenler ve türler alındı), Türk dizileri listesi (birtohum), Turkish Books Dataset (mseroglu).</p>
-    <p>Haritalar: Natural Earth ve Turkey-Maps-GeoJSON (alpers, Apache 2.0). İlçeler: CommonDataForDevelopment (CC BY 4.0).</p>
+    <p>Haritalar: Natural Earth ve Turkey-Maps-GeoJSON (alpers, Apache 2.0). İlçeler: CommonDataForDevelopment (CC BY 4.0). Mekân araması: © OpenStreetMap katkıcıları (ODbL), Nominatim ve Photon; yazdığın mekân adı, düğmeye bastığında bu servislere gönderilir.</p>
   </div></details>
 <nav aria-label="Gezinme"><div>
   <button id="t-raf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v14H4zM8 7h4v11H8zM13.500 6.500l3.800-1 3.200 12-3.800 1zM3 21h18"/></svg>Rafım</button>
   <button id="t-gez"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500C7.500 16.500 5 13 5 9.500a7 7 0 0 1 14 0c0 3.500-2.500 7-7 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg>Gezdim</button>
   <button id="add" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button>
+  <button id="t-tat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4 3v4.500a3 3 0 0 0 6 0V3M7 10.500V21M17 21v-7M17 14c-2.500 0-3.500-2-3.500-5s1.500-6 3.500-6z"/></svg>Tattım</button>
   <button id="t-ben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>Profilim</button>
 </div></nav>
 
@@ -435,12 +436,12 @@ const adet=L=>L.length>9?` <span class="meta" style="display:inline">${say(L.len
 let nB=40;
 const tile=x=>`<button class="tile" data-id="${esc(x.id)}">${po(kindOf(x),thr(x.id),x.img)}<b>${esc(x.title)}</b></button>`;
 function render(){
-  const ben=tab==='ben',gz=tab==='gez';
-  seg('fk',KS,fk);$('fk').hidden=ben||gz;$('ayar').hidden=!ben;
-  for(const [i,on] of [['t-raf',!ben&&!gz],['t-gez',gz],['t-ben',ben]])on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');
-  $('h1').textContent=ben?'Profilim':gz?'Gezdim':'Rafım';
+  const ben=tab==='ben',gz=tab==='gez',tt=tab==='tat';
+  seg('fk',KS,fk);$('fk').hidden=ben||gz||tt;$('ayar').hidden=!ben;
+  for(const [i,on] of [['t-raf',!ben&&!gz&&!tt],['t-gez',gz],['t-tat',tt],['t-ben',ben]])on?$(i).setAttribute('aria-current','page'):$(i).removeAttribute('aria-current');
+  $('h1').textContent=ben?'Profilim':gz?'Gezdim':tt?'Tattım':'Rafım';
   if(!loaded)return;
-  if(gz){$('sw').hidden=$('find').hidden=true;$('sum').textContent=gezOzet();$('view').innerHTML=gezGorunum();return}
+  if(gz||tt){$('sw').hidden=$('find').hidden=true;$('sum').textContent=gz?gezOzet():tatOzet();$('view').innerHTML=gz?gezGorunum():tatGorunum();return}
   const done=items.filter(x=>x.status==='bitti'),n=k=>done.filter(x=>x.kind===k).length;
   $('sum').textContent=!items.length?'Okudukların ve izlediklerin':ben?'Bugüne kadar biriktirdiklerin':`${n('kitap')} kitap, ${n('dizi')} dizi\n${n('film')} film bitti`;
   const sira=(a,b)=>(a.status==='liste')-(b.status==='liste')||(b.at||0)-(a.at||0);
@@ -758,30 +759,32 @@ const byId=id=>items.find(x=>x.id===id);
 /* ---- Gezdim: yerler, harita, işaretler ---- */
 let gezi=LS.get('raf-gezi',{}),Y=null,yerDurum='',hr=LS.get('raf-harita','tr'),gyY=[],gyT;
 if(!gezi||typeof gezi!=='object'||Array.isArray(gezi))gezi={};
-const GT={ulke:['Ülke','Ülkeler'],il:['İl','İller'],ilce:['İlçe','İlçeler'],sehir:['Yurt dışı şehir','Yurt dışı şehirler'],tarih:['Tarihi yer','Tarihi yerler'],koy:['Koy ve plaj','Koylar ve plajlar'],deniz:['Deniz ve göl','Denizler ve göller']};
-const temizGezi=(id,x)=>{if(!x||typeof x!=='object'||id.length>120||!/^([uicstkd]:|x:)/.test(id))return;const y={};for(const k of ['g','l','f'])if(+x[k]>0)y[k]=+x[k];if(+x.p>0)y.p=Math.min(10,+x.p|0);if(x.n)y.n=String(x.n).slice(0,2000);if(id[0]==='x'){if(!x.ad||!GT[x.tip])return;y.ad=String(x.ad).slice(0,80);y.tip=x.tip;if(x.ul)y.ul=String(x.ul).slice(0,2);if(x.il)y.il=String(x.il).slice(0,2)}return y};
+const GT={ulke:['Ülke','Ülkeler'],il:['İl','İller'],ilce:['İlçe','İlçeler'],sehir:['Yurt dışı şehir','Yurt dışı şehirler'],tarih:['Tarihi yer','Tarihi yerler'],koy:['Koy ve plaj','Koylar ve plajlar'],deniz:['Deniz ve göl','Denizler ve göller'],yemek:['Yemek','Yemekler ve içecekler'],restoran:['Restoran','Restoranlar'],kafe:['Kafe ve tatlıcı','Kafeler ve tatlıcılar'],bar:['Bar ve gece kulübü','Barlar ve gece kulüpleri']};
+const MEK=['restoran','kafe','bar'],TATT=['yemek',...MEK],grp=t=>TATT.includes(t)?'tat':'gez';
+const temizGezi=(id,x)=>{if(!x||typeof x!=='object'||id.length>120||!/^[uicstkdxy]:/.test(id))return;const y={};for(const k of ['g','l','f'])if(+x[k]>0)y[k]=+x[k];if(+x.p>0)y.p=Math.min(10,+x.p|0);if(x.n)y.n=String(x.n).slice(0,2000);if(id[0]==='x'){if(!x.ad||!GT[x.tip])return;y.ad=String(x.ad).slice(0,80);y.tip=x.tip;if(x.ul)y.ul=String(x.ul).slice(0,2);if(x.il)y.il=String(x.il).slice(0,2);if(x.ic)y.ic=String(x.ic).slice(0,80);if(x.sh)y.sh=String(x.sh).slice(0,80);if(x.o)y.o=String(x.o).slice(0,30)}return y};
 const gezKaydet=()=>{try{LS.set('raf-gezi',gezi);return true}catch(e){toast(fail(e))}};
 async function yerYukle(){
   if(yerDurum==='ok'||yerDurum==='yük')return;yerDurum='yük';
   try{
-    const r=await fetch('yerler.json?v=1');if(!r.ok)throw 0;const d=await r.json(),L=[],M=new Map();
+    const r=await fetch('yerler.json?v=2');if(!r.ok)throw 0;const d=await r.json(),L=[],M=new Map();
     const ek=(id,tip,ad,ust,il,ul,x)=>{const p={id,tip,ad,ust,il,ul,...x};p.n=' '+norm(ad);p.m=' '+norm(ust);L.push(p);M.set(id,p)};
     for(const k in d.ul)ek('u:'+k,'ulke',d.ul[k][0],d.ul[k][2],'',k);
     for(const k in d.iller)ek('i:'+k,'il',d.iller[k][0],'Türkiye',k,'TR');
     for(const k in d.ilce)for(const c of d.ilce[k])ek(`c:${k}:${c}`,'ilce',c,d.iller[k][0],k,'TR');
     for(const k in d.sehir)for(const s of d.sehir[k].split(','))ek(`s:${k}:${s}`,'sehir',s,d.ul[k][0],'',k);
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
+    for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
-  if(tab==='gez'||tab==='ben')if(!$('dlg').open)render();if(gyY.length)gyCiz();
+  if(tab!=='raf')if(!$('dlg').open)render();if(gyY.length)gyCiz();
 }
-const kendi=()=>Object.entries(gezi).filter(([id])=>id[0]==='x').map(([id,x])=>({id,tip:x.tip,ad:x.ad,ust:x.il?Y?.M.get('i:'+x.il)?.ad||'':x.ul?Y?.M.get('u:'+x.ul)?.ad||'':'Kendi eklediğin',il:x.il||'',ul:x.ul||'',n:' '+norm(x.ad),m:''}));
+const kendi=()=>Object.entries(gezi).filter(([id])=>id[0]==='x').map(([id,x])=>({id,tip:x.tip,ad:x.ad,ust:[...new Set([x.ic?Y?.M.get(x.ic)?.ad:x.sh,x.il?Y?.M.get('i:'+x.il)?.ad:x.ul&&Y?.M.get('u:'+x.ul)?.ad])].filter(Boolean).join(', ')||'Kendi eklediğin',il:x.il||'',ul:x.ul||'',ic:x.ic,n:' '+norm(x.ad),m:''}));
 const yer=id=>Y?.M.get(id)||kendi().find(p=>p.id===id);
 const yerler=()=>[...(Y?.L||[]),...kendi()];
 /* gidilenler: bir ilçe, koy ya da şehir işaretlenince ili ve ülkesi de sayılır */
 function gidilen(){
   const S=new Set();
-  for(const id in gezi)if(gezi[id].g){S.add(id);const p=yer(id);if(!p)continue;if(p.ic)S.add(p.ic);if(p.il)S.add('i:'+p.il);if(p.ul)S.add('u:'+p.ul)}
+  for(const id in gezi)if(gezi[id].g){S.add(id);const p=yer(id);if(!p||p.tip==='yemek')continue;if(p.ic)S.add(p.ic);if(p.il)S.add('i:'+p.il);if(p.ul)S.add('u:'+p.ul)}
   return S;
 }
 const gezSay=S=>{const n={};for(const k in GT)n[k]=0;for(const id of S){const p=yer(id);if(p)n[p.tip]++}return n};
@@ -801,29 +804,62 @@ const gezL=k=>Object.keys(gezi).filter(id=>gezi[id][k]).sort((a,b)=>gezi[b][k]-g
 function gezGorunum(){
   if(!Y)return `<div class="empty"><p>${yerDurum==='hata'?'Harita açılamadı. İnternetini kontrol edip tekrar dene.':'Harita açılıyor…'}</p>${yerDurum==='hata'?'<button class="main" data-gez>Tekrar dene</button>':''}</div>`;
   const S=gidilen(),n=gezSay(S),T={};for(const p of yerler())T[p.tip]=(T[p.tip]||0)+1;
-  const ist=gezL('l').filter(p=>!S.has(p.id)),fav=gezL('f');
-  return `<button class="arab" data-gy="${gyV({s:'ara'})}">Şehir, ilçe, koy veya tarihi yer ara</button>
+  const ist=gezL('l').filter(p=>!S.has(p.id)&&grp(p.tip)==='gez'),fav=gezL('f').filter(p=>grp(p.tip)==='gez');
+  return `<button class="arab" data-gy="${gyV({s:'ara',b:'gez'})}">Şehir, ilçe, koy veya tarihi yer ara</button>
   <div class="seg" style="margin-top:12px">${[['tr','Türkiye'],['av','Avrupa'],['du','Dünya']].map(([v,t])=>`<button data-hr="${v}" aria-pressed="${hr===v}">${t}</button>`).join('')}</div>
   <div id="harita">${harita(S)}</div>
   <div class="lej"><span><i></i>Gittim</span><span><i></i>Gitmek istiyorum</span></div>
   <p class="meta" style="margin:6px 2px 0">Haritada bir yere dokun ya da aşağıdan toplu işaretle.</p>
-  <section><h2>İşaretle</h2><div class="tur">${Object.entries(GT).map(([k,[,b]])=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='il'||k==='ilce'?` <small>/ ${say(T[k])}</small>`:''}</b>${b}${k==='il'||k==='ilce'?`<div class="bar"><i style="width:${n[k]/T[k]*100}%"></i></div>`:''}</button>`).join('')}</div></section>
+  <section><h2>İşaretle</h2><div class="tur">${Object.entries(GT).filter(([k])=>grp(k)==='gez').map(([k,[,b]])=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='il'||k==='ilce'?` <small>/ ${say(T[k])}</small>`:''}</b>${b}${k==='il'||k==='ilce'?`<div class="bar"><i style="width:${n[k]/T[k]*100}%"></i></div>`:''}</button>`).join('')}</div></section>
   <section><h2>Gitmek istediklerim${adet(ist)}</h2>${ist.length?cip(ist.slice(0,30)):'<p class="meta">Bir yerin sayfasını açıp “Gitmek istiyorum”a dokun, burada birikir.</p>'}</section>
   ${fav.length?`<section><h2>Favori yerlerim${adet(fav)}</h2>${cip(fav.slice(0,30))}</section>`:''}`;
 }
 function gezProfil(){
-  if(!Object.values(gezi).some(x=>x.g||x.f))return '<section><h2>Gezdiklerim</h2><div class="chips"><button class="art" data-gez>+ Gittiğin yerleri işaretle</button></div></section>';
+  const var_=Object.values(gezi).some(x=>x.g||x.f);
+  if(!var_)return '<section><h2>Gezdiklerim ve tattıklarım</h2><div class="chips"><button class="art" data-gez="gez">+ Gittiğin yerler</button><button class="art" data-gez="tat">+ Tattıkların</button></div></section>';
   if(!Y){yerYukle();return ''}
-  const n=gezSay(gidilen()),fav=gezL('f');
-  return `<section><h2>Gezdiklerim</h2><div class="tur"><button data-gez><b>${say(n.ulke)}</b>ülke</button><button data-gez><b>${say(n.il)} <small>/ 81</small></b>il</button></div>${fav.length?`<h2 style="margin-top:20px">Favori yerlerim${adet(fav)}</h2>${cip(fav.slice(0,20))}`:''}</section>`;
+  const n=gezSay(gidilen()),F=gezL('f'),f=g=>F.filter(p=>grp(p.tip)===g),blok=(b,L)=>L.length?`<h2 style="margin-top:20px">${b}${adet(L)}</h2>${cip(L.slice(0,20))}`:'';
+  return `<section><h2>Gezdiklerim ve tattıklarım</h2><div class="tur"><button data-gez="gez"><b>${say(n.ulke)}</b>ülke</button><button data-gez="gez"><b>${say(n.il)} <small>/ 81</small></b>il</button><button data-gez="tat"><b>${say(n.yemek)}</b>yemek ve içecek</button><button data-gez="tat"><b>${say(n.restoran+n.kafe+n.bar)}</b>mekân</button></div>${blok('Favori yerlerim',f('gez'))}${blok('Favori lezzetlerim',f('tat').filter(p=>p.tip==='yemek'))}${blok('Favori mekânlarım',f('tat').filter(p=>p.tip!=='yemek'))}</section>`;
+}
+/* ---- Tattım ---- */
+function tatOzet(){
+  if(!Y)return yerDurum==='hata'?'Liste açılamadı':'Liste açılıyor…';
+  const n=gezSay(gidilen()),m=n.restoran+n.kafe+n.bar;return n.yemek||m?`${n.yemek} lezzet\n${m} mekân`:'Yediklerin ve\ngittiğin mekânlar';
+}
+function tatGorunum(){
+  if(!Y)return gezGorunum();
+  const S=gidilen(),n=gezSay(S),A=yerler(),ye=A.filter(p=>p.tip==='yemek'),il={},kt={};
+  for(const p of ye){if(p.kat){(kt[p.kat]=kt[p.kat]||[0,0])[1]++;if(S.has(p.id))kt[p.kat][0]++}if(p.il&&S.has(p.id))il[p.il]=(il[p.il]||0)+1}
+  const L=k=>gezL(k).filter(p=>grp(p.tip)==='tat'),ist=L('l').filter(p=>!S.has(p.id)),fav=L('f'),top=Object.keys(gezi).filter(id=>gezi[id].p).map(yer).filter(p=>p&&grp(p.tip)==='tat').sort((a,b)=>gezi[b.id].p-gezi[a.id].p||trS(a,b)).slice(0,8);
+  return `<button class="arab" data-gy="${gyV({s:'ara',b:'tat'})}">Yemek, restoran veya kulüp ara</button>
+  <section><h2>İşaretle</h2><div class="tur">${TATT.map(k=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='yemek'?` <small>/ ${say(ye.length)}</small>`:''}</b>${GT[k][1]}</button>`).join('')}</div></section>
+  <section><h2>Lezzet haritam</h2><p class="meta" style="margin:0 2px">Bir ile dokun, oranın lezzetlerini gör. ${Object.keys(il).length} ilin lezzetini tattın.</p><div id="harita"><svg viewBox="0 0 1000 440" role="img" aria-label="Türkiye lezzet haritası">${Object.entries(Y.d.iller).map(([k,[a,d]])=>`<path d="${d}" class="${il[k]?'g':''}" data-z="${k}"><title>${a}</title></path>`).join('')}</svg></div></section>
+  <section><h2>Türüne göre</h2><div class="chips">${Object.entries(Y.d.kat).map(([c,a])=>`<button data-gy="${gyV({s:'liste',tip:'yemek',kat:c})}">${a} ${kt[c][0]}/${kt[c][1]}</button>`).join('')}</div></section>
+  <section><h2>Denemek istediklerim${adet(ist)}</h2>${ist.length?cip(ist.slice(0,30)):'<p class="meta">Bir yemeğin ya da mekânın sayfasını açıp “Denemek istiyorum”a dokun, burada birikir.</p>'}</section>
+  ${fav.length?`<section><h2>Favorilerim${adet(fav)}</h2>${cip(fav.slice(0,30))}</section>`:''}
+  ${top.length?`<section><h2>En yüksek puan verdiklerim</h2>${top.map(p=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([p.tip!=='yemek'&&GT[p.tip][0],p.ust].filter(Boolean).join(' · '))}</span></button><span class="stars">${gezi[p.id].p}/10</span></div>`).join('')}</section>`:''}`;
+}
+/* mekân arama: yalnızca düğmeye basınca OpenStreetMap'e sorar */
+const OSMT={restaurant:'restoran',fast_food:'restoran',food_court:'restoran',cafe:'kafe',ice_cream:'kafe',pastry:'kafe',confectionery:'kafe',bakery:'kafe',coffee:'kafe',bar:'bar',pub:'bar',nightclub:'bar',biergarten:'bar'};
+function mekYer(cc,V){ /* adres parçalarından il, ilçe, ülke */
+  const r={ul:cc},N=V.filter(Boolean).map(norm),es=(p,n)=>n===p||n.startsWith(p+' ');if(!Y.d.ul[cc])delete r.ul;
+  if(cc==='TR'){for(const k in Y.d.iller)if(N.some(n=>es(norm(Y.d.iller[k][0]),n))){r.il=k;break}if(r.il){const c=Y.d.ilce[r.il].filter(c=>c!=='Merkez').find(c=>N.includes(norm(c)));if(c)r.ic=`c:${r.il}:${c}`}}
+  else if(Y.d.sehir[cc]){const s=Y.d.sehir[cc].split(',').find(s=>N.includes(norm(s)));if(s)r.ic=`s:${cc}:${s}`}
+  if(!r.ic){const s=V.find(Boolean);if(s)r.sh=String(s)}return r;
+}
+async function mekAra(q){
+  const al=async(u,f)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal,referrerPolicy:'origin'});if(!r.ok)throw Error(r.status);return f(await r.json())}finally{clearTimeout(t)}};
+  const son=L=>{const G=new Set();return L.filter(x=>x.ad&&x.tip&&!G.has(x.o)&&G.add(x.o)).slice(0,15)};
+  try{return son(await al('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'jsonv2',addressdetails:1,'accept-language':'tr',limit:20,layer:'poi'}),d=>d.map(x=>{const a=x.address||{};return {ad:x.name,tip:OSMT[x.type],o:String(x.osm_type||'')[0]+x.osm_id,...mekYer(String(a.country_code||'').toUpperCase(),[a.town,a.city,a.district,a.county,a.municipality,a.city_district,a.suburb,a.village,a.province,a.state])}})))}
+  catch(e){return son(await al('https://photon.komoot.io/api/?'+new URLSearchParams({q,limit:20}),d=>d.features.map(({properties:a})=>({ad:a.name,tip:OSMT[a.osm_value],o:String(a.osm_type||'').toLowerCase()+a.osm_id,...mekYer(String(a.countrycode||'').toUpperCase(),[a.city,a.district,a.county,a.locality,a.state])}))))}
 }
 /* yer penceresi: ara, liste ya da tek yer; gyY geri yığını */
 function gyAc(o,odak){gyY.push({...o,n:60,k:0});if(!o.q)$('gys').value='';show('gy');yerYukle();gyCiz();$('gyl').scrollTop=0;if(odak)$('gys').focus()}
-const satir=(p,S,ust=true)=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([ust&&p.ust,gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&'Gitmek istiyorum'].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" data-tik="${esc(p.id)}" aria-pressed="${S.has(p.id)}" aria-label="${esc(p.ad)}, gittim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
+const satir=(p,S,ust=true)=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([ust&&p.ust,gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&(grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum')].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" data-tik="${esc(p.id)}" aria-pressed="${S.has(p.id)}" aria-label="${esc(p.ad)}, ${p.tip==='yemek'?'tattım':'gittim'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
 const trS=(a,b)=>a.ad.localeCompare(b.ad,'tr');
-function yerAra(q,tip){
-  const W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),F=W.join(''),O={ulke:0,il:1,sehir:2,ilce:3,koy:4,tarih:4,deniz:4};
-  return yerler().filter(p=>(!tip||p.tip===tip)&&W.every(w=>p.n.includes(w)||p.m.includes(w))).map(p=>[(p.n===F?0:p.n.startsWith(F)?10:p.n.includes(F)?20:W.every(w=>p.n.includes(w))?25:40)+O[p.tip],p]).sort((a,b)=>a[0]-b[0]||trS(a[1],b[1])).map(r=>r[1]);
+function yerAra(q,tip,b){
+  const W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),F=W.join(''),O={ulke:0,il:1,sehir:2,ilce:3,koy:4,tarih:4,deniz:4,yemek:0,restoran:1,kafe:1,bar:1};
+  return yerler().filter(p=>(!tip||p.tip===tip)&&(!b||grp(p.tip)===b)&&W.every(w=>p.n.includes(w)||p.m.includes(w))).map(p=>[(p.n===F?0:p.n.startsWith(F)?10:p.n.includes(F)?20:W.every(w=>p.n.includes(w))?25:40)+O[p.tip],p]).sort((a,b)=>a[0]-b[0]||trS(a[1],b[1])).map(r=>r[1]);
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
@@ -832,14 +868,25 @@ function gyCiz(){
   const S=gidilen();
   if(o.s==='yer')return yerCiz(o,l,S);
   const q=$('gys').value.trim();o.q=q;
-  $('gyt').textContent=o.s==='liste'?GT[o.tip][1]:'Nereye gittin?';$('gys').placeholder=o.s==='liste'?GT[o.tip][1]+' içinde ara':'Yer adı yaz';$('gys').setAttribute('aria-label',$('gys').placeholder);
+  const tat=o.b==='tat'||grp(o.tip)==='tat',bas=o.il?Y.d.iller[o.il][0]+' lezzetleri':o.kat?Y.d.kat[o.kat]:o.s==='liste'?GT[o.tip][1]:tat?'Ne tattın, nereye gittin?':'Nereye gittin?';
+  $('gyt').textContent=bas;$('gys').placeholder=MEK.includes(o.tip)?'Mekân adı ve şehir':o.s==='liste'?bas+' içinde ara':tat?'Yemek ya da mekân adı':'Yer adı yaz';$('gys').setAttribute('aria-label',$('gys').placeholder);
   let L,h='';
-  if(norm(q))L=yerAra(q,o.tip);
-  else if(o.s==='liste'){L=yerler().filter(p=>p.tip===o.tip);if(o.tip!=='deniz')L.sort(o.tip==='sehir'?(a,b)=>a.ust.localeCompare(b.ust,'tr')||trS(a,b):(a,b)=>(a.ul!=='TR')-(b.ul!=='TR')||trS(a,b));if(o.tip==='ulke')L.sort((a,b)=>(b.id==='u:TR')-(a.id==='u:TR')||trS(a,b))}
+  const uy=p=>(!o.il||p.il===o.il)&&(!o.kat||p.kat===o.kat);
+  if(norm(q))L=yerAra(q,o.tip,o.b).filter(uy);
+  else if(o.s==='liste'){L=yerler().filter(p=>p.tip===o.tip&&uy(p));if(o.tip!=='deniz')L.sort(o.tip==='sehir'?(a,b)=>a.ust.localeCompare(b.ust,'tr')||trS(a,b):(a,b)=>(a.ul!=='TR')-(b.ul!=='TR')||trS(a,b));if(o.tip==='ulke')L.sort((a,b)=>(b.id==='u:TR')-(a.id==='u:TR')||trS(a,b))}
+  else if(o.b==='tat'){L=yerler().filter(p=>p.tip==='yemek'&&p.ul==='TR'&&!p.il);h='<p class="meta">Yazmaya başla ya da en bilinenleri buradan işaretle.</p>'}
   else{L=yerler().filter(p=>p.tip==='il').sort(trS);h='<p class="meta">Yazmaya başla ya da illeri buradan işaretle.</p>'}
   h+=L.slice(0,o.n).map(p=>satir(p,S)).join('');
   if(L.length>o.n)h+='<button type="button" class="next" data-gd style="width:100%;margin-top:12px">Daha fazla göster</button>';
-  if(norm(q)&&!L.some(p=>p.n===' '+norm(q)))h+=`<div class="lab" style="margin-top:20px">Listede yok mu? “${esc(q)}” yerini ekle<div class="chips">${['sehir','tarih','koy','deniz'].map(t=>`<button type="button" class="art" data-gn="${t}">+ ${GT[t][0]}</button>`).join('')}</div></div>`;
+  const mek=tat&&o.tip!=='yemek';
+  if(mek&&!norm(q)&&MEK.includes(o.tip))h=(L.length?'':'<p class="meta">Mekânın adını ve şehrini yaz, sonra “Mekânlarda ara”ya dokun.</p>')+h;
+  if(mek&&norm(q)){
+    if(o.fq!==q)h+=`<button type="button" class="main" data-fa style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” için mekânlarda ara</button>`;
+    else if(o.fd==='yük')h+='<p class="meta" style="margin-top:16px">Mekânlar aranıyor…</p>';
+    else if(o.fd==='hata')h+='<p class="meta" style="margin-top:16px">Mekân araması şu an yanıt vermiyor. Aşağıdan kendin ekleyebilirsin.</p>';
+    else{const R=o.R.filter(x=>!Object.values(gezi).some(g=>g.o===x.o));h+=`<h3>Bulunan mekânlar</h3>${R.map(x=>`<div class="yer"><button type="button" class="ac" data-fs="${esc(x.o)}"><b>${esc(x.ad)}</b><span class="meta">${esc([GT[x.tip][0],x.ic?Y.M.get(x.ic)?.ad:x.sh,x.il?Y.d.iller[x.il][0]:x.ul&&Y.d.ul[x.ul][0]].filter((a,i,A)=>a&&A.indexOf(a)===i).join(' · '))}</span></button><button type="button" class="tik" data-fs="${esc(x.o)}" data-hiz="1" aria-label="${esc(x.ad)}, gittim"></button></div>`).join('')||'<p class="meta">Başka mekân bulunamadı. Şehir adını da ekleyip dene ya da aşağıdan kendin ekle.</p>'}<p class="meta" style="margin-top:8px">© OpenStreetMap katkıcıları</p>`}
+  }
+  if(norm(q)&&!L.some(p=>p.n===' '+norm(q)))h+=`<div class="lab" style="margin-top:20px">Listede yok mu? “${esc(q)}” adını ekle<div class="chips">${(o.tip&&tat?[o.tip]:tat?TATT:['sehir','tarih','koy','deniz']).map(t=>`<button type="button" class="art" data-gn="${t}">+ ${GT[t][0]}</button>`).join('')}</div></div>`;
   l.innerHTML=h;
 }
 function yerCiz(o,l,S){
@@ -847,26 +894,32 @@ function yerCiz(o,l,S){
   const x=gezi[p.id]||{},g=S.has(p.id),alt=(b,L)=>L.length?`<h3>${b}${L.length>4?` <span class="meta" style="display:inline">${L.filter(a=>S.has(a.id)).length} / ${L.length}</span>`:''}</h3>${L.map(a=>satir(a,S,p.tip==='ulke')).join('')}`:'';
   $('gyt').textContent=p.ad;$('gyx').hidden=p.id[0]!=='x';
   let h=`<p class="meta" style="margin:14px 2px 0">${esc([GT[p.tip][0],p.ust].filter(Boolean).join(' · '))}</p>
-  <div class="three"><button type="button" data-tik="${esc(p.id)}" aria-pressed="${g}">Gittim</button><button type="button" data-ist="1" aria-pressed="${!g&&!!x.l}"${g?' disabled style="opacity:.45"':''}>Gitmek istiyorum</button></div>`;
+  <div class="three"><button type="button" data-tik="${esc(p.id)}" aria-pressed="${g}">${p.tip==='yemek'?'Tattım':'Gittim'}</button><button type="button" data-ist="1" aria-pressed="${!g&&!!x.l}"${g?' disabled style="opacity:.45"':''}>${grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum'}</button></div>`;
   if(g)h+=`<div class="duyg"><button type="button" data-gf="1" aria-pressed="${!!x.f}" class="${x.f?'dolu-k':''}"><svg class="kalp" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-kalp"/></svg><span>Favorim</span></button></div>
   <div class="lab">10 üzerinden puanın<div class="on">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button type="button" data-gp="${i}" aria-label="10 üzerinden ${i}" aria-pressed="${x.p===i}">${i}</button>`).join('')}</div></div>`;
-  h+=`<label>Notun<textarea id="gyn" rows="2" maxlength="2000" placeholder="İstersen birkaç cümle yaz">${esc(x.n)}</textarea></label>`;
+  h+=`<label>Notun<textarea id="gyn" rows="2" maxlength="2000" placeholder="${MEK.includes(p.tip)?'Ne yedin, ne içtin?':p.tip==='yemek'?'Nerede yedin?':'İstersen birkaç cümle yaz'}">${esc(x.n)}</textarea></label>`;
+  if(p.id[0]==='x')h+=`<label>Nerede?<select id="gyw"><option value="">Seçilmedi</option><optgroup label="İller">${Object.entries(Y.d.iller).sort((a,b)=>a[1][0].localeCompare(b[1][0],'tr')).map(([k,[a]])=>`<option value="${k}"${x.il===k?' selected':''}>${a}</option>`).join('')}</optgroup><optgroup label="Ülkeler">${Object.entries(Y.d.ul).filter(([k])=>k!=='TR').sort((a,b)=>a[1][0].localeCompare(b[1][0],'tr')).map(([k,[a]])=>`<option value="${k}"${!x.il&&x.ul===k?' selected':''}>${a}</option>`).join('')}</optgroup></select></label>`;
   const A=yerler();
+  const lez=f=>alt('Buranın lezzetleri',A.filter(a=>a.tip==='yemek'&&f(a)).sort(trS)),mk=f=>alt('Mekânlarım',A.filter(a=>MEK.includes(a.tip)&&f(a)).sort(trS));
   if(p.id==='u:TR')h+=alt('İller',A.filter(a=>a.tip==='il').sort(trS));
-  else if(p.tip==='ulke')h+=alt('Şehirler',A.filter(a=>a.tip==='sehir'&&a.ul===p.ul).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.ul===p.ul))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.ul===p.ul));
-  else if(p.tip==='il')h+=alt('İlçeler',A.filter(a=>a.tip==='ilce'&&a.il===p.il).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.il===p.il).sort(trS))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.il===p.il).sort(trS));
-  else if(p.tip==='ilce')h+=alt('Gezilecek yerler',A.filter(a=>a.ic===p.id).sort(trS));
+  else if(p.tip==='ulke')h+=alt('Şehirler',A.filter(a=>a.tip==='sehir'&&a.ul===p.ul).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.ul===p.ul))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.ul===p.ul))+lez(a=>a.ul===p.ul)+mk(a=>a.ul===p.ul);
+  else if(p.tip==='il')h+=alt('İlçeler',A.filter(a=>a.tip==='ilce'&&a.il===p.il).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.il===p.il).sort(trS))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.il===p.il).sort(trS))+lez(a=>a.il===p.il)+mk(a=>a.il===p.il);
+  else if(p.tip==='ilce')h+=alt('Gezilecek yerler',A.filter(a=>a.ic===p.id&&grp(a.tip)==='gez').sort(trS))+mk(a=>a.ic===p.id);
+  else if(p.tip==='sehir')h+=mk(a=>a.ic===p.id);
   l.innerHTML=h;
 }
 /* boş kalan kaydı siler */
 const gezYaz=(id,d)=>{const x={...gezi[id],...d};for(const k in x)if(!x[k])delete x[k];if(id[0]==='x'||Object.keys(x).length)gezi[id]=x;else delete gezi[id];return gezKaydet()};
 const gyTaze=()=>{const s=$('gyl').scrollTop;gyCiz();$('gyl').scrollTop=s};
 const gyNot=()=>{const o=gyY[gyY.length-1],n=$('gyn');if(o?.s==='yer'&&n&&n.value.trim()!==(gezi[o.id]?.n||''))gezYaz(o.id,{n:n.value.trim()})};
+$('gyl').addEventListener('change',e=>{if(e.target.id!=='gyw')return;gyNot();const v=e.target.value,o=gyY[gyY.length-1];gezYaz(o.id,{il:/^\d/.test(v)?v:'',ul:/^\d/.test(v)?'TR':v,ic:'',sh:''});gyTaze()});
 $('gyl').addEventListener('input',e=>{if(e.target.id==='gyn'){clearTimeout(gyT);gyT=setTimeout(gyNot,400)}});
 $('gyl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const o=gyY[gyY.length-1],D=b.dataset;gyNot();
   if(D.gy){o.k=$('gyl').scrollTop;$('gys').blur();return gyAc(JSON.parse(D.gy))}
   if('gd' in D){o.n+=200;return gyTaze()}
+  if('fa' in D){const q=$('gys').value.trim();if(!q)return;$('gys').blur();o.fq=q;o.fd='yük';gyTaze();mekAra(q).then(R=>{if(o.fq===q){o.R=o.tip?[...R].sort((a,b)=>(b.tip===o.tip)-(a.tip===o.tip)):R;o.fd='ok'}},()=>{if(o.fq===q)o.fd='hata'}).then(()=>{if(gyY[gyY.length-1]===o)gyTaze()});return}
+  if(D.fs){const x=o.R.find(x=>x.o===D.fs);if(!x)return;const id='x:'+Date.now().toString(36);gezi[id]={...x,g:Date.now()};if(!gezKaydet())return;if(D.hiz){toast(`${x.ad} eklendi`);return gyTaze()}o.k=$('gyl').scrollTop;return gyAc({s:'yer',id})}
   if(D.tik){
     const id=D.tik,x=gezi[id];
     if(x?.g){gezYaz(id,{g:0,f:0,p:0});if(gidilen().has(id))toast(`${yer(id).ad} içindeki yerler işaretli olduğu için sayılmaya devam ediyor`)}
@@ -884,9 +937,9 @@ $('gyx').onclick=()=>{const o=gyY[gyY.length-1];delete gezi[o.id];gezKaydet();$(
 $('gys').oninput=()=>{clearTimeout(gyT);gyT=setTimeout(()=>{const o=gyY[gyY.length-1];if(o){o.n=60;gyCiz();$('gyl').scrollTop=0}},100)};
 $('gys').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('gys').blur()}};
 $('dlg').addEventListener('cancel',gyNot);
-$('view').addEventListener('click',e=>{const p=e.target.closest('[data-y]');if(p)gyAc({s:'yer',id:p.dataset.y})});
-$('t-raf').onclick=()=>go('raf');$('t-gez').onclick=()=>{go('gez');yerYukle()};$('t-ben').onclick=()=>{go('ben');eksik()};
-$('add').onclick=()=>tab==='gez'?gyAc({s:'ara'},true):openSearch();
+$('view').addEventListener('click',e=>{const p=e.target.closest('[data-y],[data-z]');if(p)gyAc(p.dataset.z?{s:'liste',tip:'yemek',il:p.dataset.z}:{s:'yer',id:p.dataset.y})});
+$('t-raf').onclick=()=>go('raf');$('t-gez').onclick=()=>{go('gez');yerYukle()};$('t-tat').onclick=()=>{go('tat');yerYukle()};$('t-ben').onclick=()=>{go('ben');eksik()};
+$('add').onclick=()=>tab==='gez'||tab==='tat'?gyAc({s:'ara',b:tab},true):openSearch();
 $('etk').onclick=()=>{$('dlg').close();render()};
 $('etx').onclick=()=>{prof[etS.t]=prof[etS.t].filter(x=>x!==etS.v);profKaydet();$('dlg').close();render();toast('Etiket kaldırıldı')};
 $('ets').oninput=()=>{clearTimeout(etT);etT=setTimeout(()=>{if(etS){etCiz();$('etl').scrollTop=0}},120)};
@@ -921,7 +974,7 @@ on('shelf',b=>openForm(byId(b.dataset.id)));
 on('view',async b=>{
   if(b.dataset.gy)return gyAc(JSON.parse(b.dataset.gy),b.dataset.gy.includes('"ara"'));
   if('hr' in b.dataset){hr=b.dataset.hr;try{LS.set('raf-harita',hr)}catch(e){}return render()}
-  if('gez' in b.dataset){go('gez');return yerYukle()}
+  if('gez' in b.dataset){go(b.dataset.gez||tab.replace(/raf|ben/,'gez'));return yerYukle()}
   if(b.dataset.et){const [t,...v]=b.dataset.et.split('|');return etAc({t,v:v.join('|')})}
   if(b.dataset.etk)return etAc({t:b.dataset.etk});
   if(b.dataset.tum)return etAc({tum:b.dataset.tum});
