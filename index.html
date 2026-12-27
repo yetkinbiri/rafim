@@ -528,7 +528,7 @@ async function temaSec(id){
   try{const r=await renkler(x.img);tema={id,ad:x.title,i:0,...r};temaKaydet();toast(`${x.title} teması hazır`)}
   catch(e){toast('Bu afişin rengi okunamadı. Karttan başka bir afiş dene.')}
 }
-const P0={ft:[],kt:[],yazar:[],yonetmen:[],hobi:[]};let prof={...P0,...LS.get('raf-profil',{})};if(!Array.isArray(prof.hobi))prof.hobi=[];
+const P0={ft:[],kt:[],yazar:[],yonetmen:[],hobi:[],takip:[]};let prof={...P0,...LS.get('raf-profil',{})};for(const k of ['hobi','takip'])if(!Array.isArray(prof[k]))prof[k]=[];
 const ETA={ft:['Favori film türlerim','Film türü ekle','film'],kt:['Favori kitap türlerim','Kitap türü ekle','kitap'],yazar:['Favori yazarlarım','Yazar ekle','kitap'],yonetmen:['Favori yönetmenlerim','Yönetmen ekle','film']};
 const etAd=(t,v)=>t==='ft'||t==='kt'?turK(ETA[t][2])[v]?.[0]||'':v;
 const profKaydet=()=>{try{LS.set('raf-profil',prof)}catch(e){toast(fail(e))}};
@@ -914,6 +914,107 @@ const MDL={a:['Altın','#d8a31f'],g:['Gümüş','#a9b0ba'],b:['Bronz','#b06a35']
 const mdSvg=k=>`<svg viewBox="0 0 26 32" role="img" aria-label="${MDL[k][0]} madalya" style="width:22px;height:27px"><path d="M7 1l6 11 6-11" fill="none" stroke="#a8432f" stroke-width="5"/><circle cx="13" cy="21" r="9.500" fill="${MDL[k][1]}" stroke="#0005"/><circle cx="13" cy="21" r="6.600" fill="none" stroke="#fffb" stroke-width="1.300" stroke-dasharray="2.200 1.600"/></svg>`;
 const hobL=(k,t)=>kendi().filter(p=>p.hb===k&&p.tip===t).sort((a,b)=>(gezi[a.id].d?1:0)-(gezi[b.id].d?1:0)||(+gezi[b.id].yl||0)-(+gezi[a.id].yl||0)||(gezi[b.id].g||gezi[b.id].l||0)-(gezi[a.id].g||gezi[a.id].l||0));
 const mdSay=L=>Object.keys(MDL).map(k=>[k,L.filter(p=>gezi[p.id].g&&gezi[p.id].md===k).length]).filter(x=>x[1]);
+/* ---- etiketler: aynı modeli ya da yarışı seçenler aynı etikette buluşur ---- */
+const MODEL={};for(const b of `motosiklet
+Honda:PCX 125,Dio,Activa,Forza 250,Forza 750,CG 125,CBF 150,CB125R,CB250R,CB500F,CB500X,NX500,CBR500R,CB650R,CBR650R,CBR600RR,CBR1000RR,Hornet 750,Transalp 750,Africa Twin,NC750X,X-ADV,CRF250L,CRF300L,Rebel 500,Shadow 750,Gold Wing
+Yamaha:NMAX 125,NMAX 155,XMAX 250,XMAX 300,TMAX,Delight,RayZR,YBR 125,MT-125,MT-25,MT-07,MT-09,MT-10,R125,R25,R6,R7,R1,Tenere 700,Tracer 7,Tracer 9,XSR700,XSR900
+Kawasaki:Ninja 250,Ninja 300,Ninja 400,Ninja 650,Ninja ZX-6R,Ninja ZX-10R,Ninja H2,Z250,Z400,Z650,Z900,Z1000,Versys 650,Versys 1000,Vulcan S,W800
+Suzuki:Address 110,Burgman 400,Inazuma 250,GSX-R125,GSX-R600,GSX-R750,GSX-R1000,GSX-S750,GSX-8S,SV650,V-Strom 250,V-Strom 650,V-Strom 800,V-Strom 1050,Hayabusa
+BMW:G 310 R,G 310 GS,F 750 GS,F 800 GS,F 850 GS,F 900 R,F 900 XR,R 1200 GS,R 1250 GS,R 1300 GS,S 1000 R,S 1000 RR,S 1000 XR,R nineT,R 18,C 400 X,K 1600 GT
+KTM:125 Duke,200 Duke,250 Duke,390 Duke,690 Duke,790 Duke,890 Duke,1290 Super Duke R,390 Adventure,790 Adventure,890 Adventure,1290 Super Adventure,RC 125,RC 390
+Ducati:Monster,Scrambler,Panigale V2,Panigale V4,Multistrada V2,Multistrada V4,Streetfighter V4,Hypermotard,Diavel,DesertX
+Triumph:Speed 400,Scrambler 400 X,Trident 660,Tiger Sport 660,Street Triple,Speed Triple,Speed Twin,Bonneville T100,Bonneville T120,Scrambler 900,Tiger 900,Tiger 1200,Rocket 3
+Harley-Davidson:Iron 883,Forty-Eight,Nightster,Fat Boy,Softail,Road King,Street Glide,Pan America
+Royal Enfield:Classic 350,Meteor 350,Hunter 350,Himalayan,Interceptor 650,Continental GT 650
+Vespa:Primavera 125,Sprint 125,GTS 300,PX
+Aprilia:RS 125,RS 660,Tuono 660,Tuareg 660,RSV4
+Benelli:Leoncino 250,Leoncino 500,TRK 502,Imperiale 400
+CFMOTO:250 NK,250 SR,450 NK,450 SR,450MT,650 MT,800MT
+Bajaj:Pulsar NS200,Pulsar RS200,Dominar 250,Dominar 400
+TVS:Apache RTR 200,Apache RR 310,Jupiter,Ntorq
+Husqvarna:Svartpilen 401,Vitpilen 401,701 Enduro,Norden 901
+Moto Guzzi:V7,V85 TT
+Indian:Scout,Chief
+Mondial:Drift L 125
+Kuba:
+RKS:
+SYM:Jet 14,Joyride
+Kymco:Agility,Downtown 250,AK 550
+Jawa:350
+=
+otomobil
+Renault:Clio,Megane,Symbol,Fluence,Captur,Kadjar,Taliant,Austral,Twingo,Toros,12
+Fiat:Egea,Linea,Albea,Palio,Doblo,Punto,500,Panda,Uno,Tipo
+Tofaş:Şahin,Doğan,Kartal,Serçe,Murat 124,Murat 131
+Volkswagen:Golf,Polo,Passat,Jetta,Tiguan,T-Roc,Beetle,Scirocco,Transporter,Touareg
+Ford:Focus,Fiesta,Mondeo,Puma,Kuga,Mustang,Ranger,Escort
+Toyota:Corolla,Yaris,C-HR,Auris,RAV4,Supra,Hilux,Celica
+Honda:Civic,City,Jazz,Accord,CR-V,HR-V,S2000
+Hyundai:i10,i20,i30,Accent,Elantra,Bayon,Tucson,Kona,Getz
+Opel:Corsa,Astra,Insignia,Mokka,Vectra,Kadett
+Peugeot:106,206,207,208,301,307,308,508,2008,3008
+Citroen:C3,C4,C-Elysee,Berlingo,C5 Aircross,Saxo
+Skoda:Fabia,Octavia,Superb,Kamiq,Karoq,Kodiaq
+Seat:Ibiza,Leon,Ateca,Toledo
+Dacia:Sandero,Duster,Logan,Jogger
+BMW:1 Serisi,2 Serisi,3 Serisi,4 Serisi,5 Serisi,M3,M4,X1,X3,X5,Z4
+Mercedes-Benz:A Serisi,C Serisi,E Serisi,S Serisi,CLA,GLA,GLC,G Serisi,190
+Audi:A1,A3,A4,A5,A6,Q2,Q3,Q5,TT,R8
+Volvo:S40,S60,S90,V40,XC40,XC60,XC90
+Togg:T10X,T10F
+Tesla:Model 3,Model Y,Model S
+Nissan:Micra,Juke,Qashqai,X-Trail,Skyline
+Kia:Picanto,Rio,Ceed,Stonic,Sportage
+Mazda:2,3,6,CX-5,MX-5
+Mini:Cooper,Countryman
+Alfa Romeo:147,156,159,Giulietta,Giulia,Stelvio
+Suzuki:Swift,Vitara,Jimny
+Land Rover:Defender,Discovery,Freelander,Range Rover
+Jeep:Renegade,Compass,Wrangler
+Porsche:911,Cayenne,Macan,Boxster,Taycan
+=
+bisiklet
+Bianchi:Via Nirone 7,Sprint,Oltre,Specialissima,Infinito
+Specialized:Allez,Tarmac,Roubaix,Diverge,Crux,Rockhopper,Epic,Stumpjumper,Sirrus,Shiv
+Trek:Domane,Émonda,Madone,Checkpoint,Marlin,X-Caliber,FX,Speed Concept
+Giant:TCR,Defy,Propel,Contend,Revolt,Escape,Talon,Trinity
+Canyon:Aeroad,Ultimate,Endurace,Grail,Grizl,Speedmax
+Cube:Attain,Agree,Litening,Aerium,Nuroad,Aim,Reaction
+Scott:Addict,Foil,Speedster,Scale,Spark,Aspect,Plasma
+Merida:Scultura,Reacto,Silex,Big Nine
+Cannondale:CAAD13,Synapse,SuperSix EVO,SystemSix,Topstone,Trail
+Orbea:Orca,Avant,Terra,Alma,Ordu
+Cervelo:P5,P-Series,S5,R5,Soloist,Caledonia
+Pinarello:Dogma F,Bolide,Grevil
+Van Rysel:EDR,NCR,RCR
+Triban:RC 120,RC 500,RC 520
+Rockrider:ST 100,ST 530
+Brompton:C Line,P Line,T Line
+Carraro:
+Salcano:
+Kron:
+Mosso:
+Corelli:
+Ümit:`.split('\n=\n')){const [k,...L]=b.split('\n');MODEL[k]=L.flatMap(s=>{const i=s.indexOf(':'),m=s.slice(0,i);return (s.slice(i+1)?s.slice(i+1).split(','):[]).map(a=>({ad:`${m} ${a}`,m,n:' '+norm(`${m} ${a}`)+' ',k:' '+norm(a)+' '}))});MODEL[k].marka=L.map(s=>s.slice(0,s.indexOf(':')))}
+/* yazılan addan etiketi bulur: “2021 mt-07 siyah” → Yamaha MT-07 */
+const bit=s=>norm(s).replace(/ /g,'');
+function etiket(hb,tip,ad){
+  const n=' '+norm(ad)+' ',c=hobi(hb),L=tip==='esya'&&MODEL[hb];
+  if(L){const z=bit(ad),T=L.filter(x=>n.includes(x.n)||z.includes(bit(x.ad))).sort((a,b)=>b.n.length-a.n.length)[0];if(T)return T.ad;
+    const K=L.filter(x=>x.k.trim().length>3&&/[a-z]/.test(x.k)&&(n.includes(x.k)||/[a-z]\d|\d[a-z]/.test(bit(x.k))&&n.split(' ').includes(bit(x.k)))).sort((a,b)=>b.k.length-a.k.length);if(K.length&&K.filter(x=>x.k===K[0].k).length===1)return K[0].ad;return String(ad).trim()}
+  return (tip==='esya'?c.ao:c.bo).filter(a=>n.includes(' '+norm(a)+' ')).sort((a,b)=>b.length-a.length)[0]||String(ad).trim();
+}
+const etKey=(hb,e)=>hb+'|'+norm(e),takipte=(hb,e)=>prof.takip.some(t=>{const i=t.indexOf('|');return etKey(t.slice(0,i),t.slice(i+1))===etKey(hb,e)});
+const etCip=(hb,t,e)=>`<button type="button" data-gy="${gyV({s:'etiket',h:hb,t,e})}"># ${esc(e)}</button>`;
+function etiketCiz(o,l){
+  const c=hobi(o.h),es=o.t==='esya',B=hobL(o.h,o.t).filter(p=>etKey(o.h,etiket(o.h,o.t,p.ad))===etKey(o.h,o.e)),m=es&&MODEL[o.h]?.find(x=>x.ad===o.e)?.m,D=m?MODEL[o.h].filter(x=>x.m===m&&x.ad!==o.e):[],tk=takipte(o.h,o.e);
+  $('gyt').textContent='# '+o.e;
+  l.innerHTML=`<p class="meta" style="margin:14px 2px 0">${esc([c.ad,es?c.as:c.bs].filter((a,i,A)=>A.indexOf(a)===i).join(' · '))}</p>
+  <div class="three"><button type="button" data-hv="1" aria-pressed="${!!B.length}">${es?'Bende var':'Katıldım'}</button><button type="button" data-tk="1" aria-pressed="${tk}">${tk?'Takiptesin':'Takip et'}</button></div>
+  ${B.length?`<h3>${es?'Benimki':'Katılımlarım'}</h3>${B.map(p=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([es&&c.ad_[gezi[p.id].d?1:0],gezi[p.id].tr,gezi[p.id].sr,gezi[p.id].yl,gezi[p.id].p&&gezi[p.id].p+'/10',gezi[p.id].ft?.length&&gezi[p.id].ft.length+' fotoğraf'].filter(Boolean).join(' · '))}</span></button><span class="mds">${gezi[p.id].md&&MDL[gezi[p.id].md]?mdSvg(gezi[p.id].md):''}</span></div>`).join('')}`:''}
+  <h3>Topluluk</h3><div class="card" style="margin-top:8px"><strong>${es?'Aynı modeli kullananlar':'Aynı etkinliğe katılanlar'} burada buluşacak</strong><p class="meta" style="margin:6px 0 0">Yorum yazma, soru sorma ve destek olma üyelik sistemi gelince açılacak. Takip ettiğin etiketler o zamana kadar saklanır.</p></div>
+  ${D.length?`<h3>Diğer ${esc(m)} modelleri</h3><div class="chips">${D.map(x=>etCip(o.h,'esya',x.ad)).join('')}</div>`:''}`;
+}
 function hobiProfil(){
   return `<section><h2>Hobilerim</h2>${prof.hobi.map(k=>{const c=hobi(k),A=hobL(k,'esya'),B=hobL(k,'yaris').filter(p=>gezi[p.id].g),su=A.filter(p=>!gezi[p.id].d),M=mdSay(B);return `<button class="hob" data-gy="${gyV({s:'hobi',h:k})}"><span><strong>${esc(c.ad)}</strong><span class="meta">${esc([su.slice(0,2).map(p=>p.ad).join(', ')+(su.length>2?` ve ${su.length-2} tane daha`:''),B.length&&`${B.length} ${low(c.bs)}`].filter(Boolean).join(' · ')||'Dokun, ayrıntılarını ekle')}</span></span><span class="mds">${M.map(([m])=>mdSvg(m)).join('')}</span></button>`}).join('')}<div class="chips"><button class="art" data-gy="${gyV({s:'hsec'})}">+ Hobi ekle</button></div></section>`;
 }
@@ -924,10 +1025,18 @@ function hobiCiz(o,l){
   l.innerHTML=(M.length?`<div class="mdl">${M.map(([k,n])=>`<span>${mdSvg(k)}${n} ${low(MDL[k][0])}</span>`).join('')}</div>`:'')
    +(c.a?`<h3>${c.a}</h3>${gr(c.ad_[0],A.filter(p=>!gezi[p.id].d))}${gr(c.ad_[1],A.filter(p=>gezi[p.id].d))}${ek('esya',c.as)}`:'')
    +(c.b?`<h3>${c.b}</h3>${gr('',B.filter(p=>gezi[p.id].g))}${gr('Katılmak istediklerim',B.filter(p=>!gezi[p.id].g))}${ek('yaris',c.bs)}`:'')
+   +(T=>T.length||MODEL[o.h]?`<h3>Etiketler</h3>${T.length?`<p class="meta">Takip ettiklerin</p><div class="chips">${T.map(e=>etCip(o.h,hobi(o.h).bo.includes(e)?'yaris':'esya',e)).join('')}</div>`:''}${MODEL[o.h]?`<button type="button" class="next" data-gy="${gyV({s:'hmod',h:o.h})}" style="width:100%;margin-top:8px">Modelleri keşfet</button>`:''}`:'')(prof.takip.filter(t=>t.startsWith(o.h+'|')).map(t=>t.slice(o.h.length+1)))
    +'<button type="button" class="sil" data-hx>Hobilerimden çıkar</button>';
 }
 function hobiSec(o,l){
   const q=$('gys').value.trim(),W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),uy=s=>{const n=' '+norm(s);return W.every(w=>n.includes(w))};o.q=q;let h='';
+  if(o.s==='hmod'||o.t==='esya'&&MODEL[o.h]){
+    const L=MODEL[o.h],ek=o.s==='hekle';$('gyt').textContent=ek?hobi(o.h).as+' ekle':'Modeller';$('gys').placeholder='Marka veya model';$('gys').setAttribute('aria-label','Marka veya model');
+    if(ek&&q&&!L.some(x=>x.n===' '+norm(q)+' '))h+=`<button type="button" class="main" data-hy="${esc(q)}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” ekle</button>`;
+    if(W.length){const V=L.filter(x=>W.every(w=>x.n.includes(w))||bit(q).length>2&&bit(x.ad).includes(bit(q)));h+=V.length?`<div class="chips" style="margin-top:16px">${V.slice(0,60).map(x=>ek?`<button type="button" class="art" data-hy="${esc(x.ad)}">+ ${esc(x.ad)}</button>`:etCip(o.h,'esya',x.ad)).join('')}</div>`:ek?'':'<p class="meta" style="margin-top:16px">Bu adla model bulunamadı.</p>'}
+    else h+=`<p class="meta" style="margin-top:14px">Model adını yaz ya da markasını seç.</p><div class="chips">${L.marka.map(m=>`<button type="button" data-mk="${esc(m)}">${esc(m)}</button>`).join('')}</div>`;
+    l.innerHTML=h;return;
+  }
   if(o.s==='hsec'){
     $('gyt').textContent='Hobi ekle';$('gys').placeholder='Hobi adı';const V=[...HOB.values()].filter(c=>!prof.hobi.includes(c.k)&&uy(c.ad));
     if(norm(q)&&![...HOB.values()].some(c=>norm(c.ad)===norm(q)))h+=`<button type="button" class="main" data-hk="${esc('+'+q.slice(0,40))}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” hobisini ekle</button>`;
@@ -981,11 +1090,12 @@ function yerAra(q,tip,b){
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
-  $('gyk').textContent=gyY.length>1?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','hobi'].includes(o.s);
+  $('gyk').textContent=gyY.length>1?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','hobi','etiket'].includes(o.s);
   if(!Y){$('gyt').textContent='Gezdim';l.innerHTML=`<p class="meta">${yerDurum==='hata'?'Liste açılamadı. İnternetini kontrol edip tekrar dene.':'Liste açılıyor…'}</p>`;return}
   if(o.s==='puan'){$('gyt').textContent='Puanım';return puanCiz(l)}
   if(o.s==='hobi')return hobiCiz(o,l);
-  if(o.s==='hsec'||o.s==='hekle')return hobiSec(o,l);
+  if(o.s==='etiket')return etiketCiz(o,l);
+  if(['hsec','hekle','hmod'].includes(o.s))return hobiSec(o,l);
   const S=gidilen();
   if(o.s==='yer')return yerCiz(o,l,S);
   const q=$('gys').value.trim();o.q=q;
@@ -1027,6 +1137,7 @@ function yerCiz(o,l,S){
   if(p.id[0]==='x')h+=`<label>Adı<input id="gya" maxlength="80" autocomplete="off" value="${esc(x.ad)}"></label>`;
   if(hc){
     const tl=p.tip==='esya'?hc.at:hc.bt;
+    if(MODEL[p.hb]||hc.b)h+=`<div class="lab">Etiketi<div class="chips sec">${etCip(p.hb,p.tip,etiket(p.hb,p.tip,x.ad))}</div></div>`;
     if(tl.length)h+=`<div class="lab">Türü<div class="chips sec">${tl.map(t=>`<button type="button" data-ht="${esc(t)}" aria-pressed="${x.tr===t}">${esc(t)}</button>`).join('')}</div></div>`;
     if(p.tip==='yaris'&&g){
       if(hc.md)h+=`<div class="lab">Madalyan<div class="chips sec">${Object.entries(MDL).map(([k,[a]])=>`<button type="button" data-hm="${k}" aria-pressed="${x.md===k}" style="display:flex;align-items:center;gap:7px">${mdSvg(k)}${a}</button>`).join('')}</div></div>`;
@@ -1050,7 +1161,7 @@ function yerCiz(o,l,S){
 /* boş kalan kaydı siler */
 const gezYaz=(id,d)=>{const x={...gezi[id],...d};for(const k in x)if(!x[k]||x[k].length===0)delete x[k];if(id[0]==='x'||Object.keys(x).length)gezi[id]=x;else delete gezi[id];return gezKaydet()};
 const gyTaze=()=>{const s=$('gyl').scrollTop;gyCiz();$('gyl').scrollTop=s};
-const gyNot=()=>{const o=gyY[gyY.length-1],n=$('gyn'),a=$('gya');if(o?.s==='yer'&&gezi[o.id])for(const i of $('gyl').querySelectorAll('[data-k]'))if(i.value.trim()!==(gezi[o.id][i.dataset.k]||''))gezYaz(o.id,{[i.dataset.k]:i.value.trim()});if(o?.s==='yer'&&a&&a.value.trim()&&gezi[o.id]&&a.value.trim()!==gezi[o.id].ad){gezYaz(o.id,{ad:a.value.trim()});$('gyt').textContent=a.value.trim()}if(o?.s==='yer'&&n&&n.value.trim()!==(gezi[o.id]?.n||'')){gezYaz(o.id,{n:n.value.trim()});if($('deg'))$('deg').innerHTML=degK(gezi[o.id]||{})}};
+const gyNot=()=>{const o=gyY[gyY.length-1],n=$('gyn'),a=$('gya');if(o?.s==='yer'&&gezi[o.id])for(const i of $('gyl').querySelectorAll('[data-k]'))if(i.value.trim()!==(gezi[o.id][i.dataset.k]||''))gezYaz(o.id,{[i.dataset.k]:i.value.trim()});if(o?.s==='yer'&&a&&a.value.trim()&&gezi[o.id]&&a.value.trim()!==gezi[o.id].ad){gezYaz(o.id,{ad:a.value.trim()});$('gyt').textContent=a.value.trim();const t=$('gyl').querySelector('[data-gy*="etiket"]'),x=gezi[o.id];if(t&&x.hb){const e=etiket(x.hb,x.tip,x.ad);t.textContent='# '+e;t.dataset.gy=JSON.stringify({s:'etiket',h:x.hb,t:x.tip,e})}}if(o?.s==='yer'&&n&&n.value.trim()!==(gezi[o.id]?.n||'')){gezYaz(o.id,{n:n.value.trim()});if($('deg'))$('deg').innerHTML=degK(gezi[o.id]||{})}};
 $('gyl').addEventListener('change',e=>{if(e.target.id!=='gyw')return;gyNot();const v=e.target.value,o=gyY[gyY.length-1];gezYaz(o.id,{il:/^\d/.test(v)?v:'',ul:/^\d/.test(v)?'TR':v,ic:'',sh:''});gyTaze()});
 $('gyl').addEventListener('input',e=>{if(e.target.id==='gyn'){clearTimeout(gyT);gyT=setTimeout(gyNot,400)}
   if(e.target.id==='gya'||e.target.dataset.k){clearTimeout(gyT);gyT=setTimeout(gyNot,400)}});
@@ -1058,6 +1169,9 @@ $('gyl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const o=gyY[gyY.length-1],D=b.dataset;gyNot();
   if('hd' in D||D.ht||D.hm){const x=gezi[o.id];gezYaz(o.id,'hd' in D?{d:D.hd}:D.ht?{tr:x.tr===D.ht?'':D.ht}:{md:x.md===D.hm?'':D.hm});return gyTaze()}
   if(D.hk){prof.hobi=[...prof.hobi.filter(k=>k!==D.hk),D.hk];profKaydet();gyY.pop();return gyAc({s:'hobi',h:D.hk})}
+  if(D.mk){$('gys').value=D.mk+' ';gyCiz();$('gyl').scrollTop=0;return}
+  if(D.tk){prof.takip=takipte(o.h,o.e)?prof.takip.filter(t=>{const i=t.indexOf('|');return etKey(t.slice(0,i),t.slice(i+1))!==etKey(o.h,o.e)}):[...prof.takip,o.h+'|'+o.e];profKaydet();return gyTaze()}
+  if(D.hv){if(b.getAttribute('aria-pressed')==='true')return toast('Kaldırmak için aşağıdaki kaydını açıp Sil de');if(!prof.hobi.includes(o.h)){prof.hobi=[...prof.hobi,o.h];profKaydet()}const id='x:'+Date.now().toString(36);gezi[id]={ad:o.e.slice(0,80),tip:o.t,hb:o.h,g:Date.now()};if(!gezKaydet())return;o.k=0;return gyAc({s:'yer',id})}
   if(D.hy){const id='x:'+Date.now().toString(36);gezi[id]={ad:D.hy.slice(0,80),tip:o.t,hb:o.h,g:Date.now()};if(!gezKaydet())return;gyY.pop();return gyAc({s:'yer',id})}
   if('hx' in D){if(!confirm(`${hobi(o.h).ad} hobilerinden çıkarılsın mı? Eklediklerin saklanır, hobiyi yeniden eklersen geri gelir.`))return;prof.hobi=prof.hobi.filter(k=>k!==o.h);profKaydet();return $('gyk').onclick()}
   if(D.gy){o.k=$('gyl').scrollTop;$('gys').blur();return gyAc(JSON.parse(D.gy))}
