@@ -62,7 +62,7 @@ h1{font-size:33px;font-weight:800;letter-spacing:-.032em;line-height:1.12;overfl
 .bsl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.bsl .tile{width:100%}.bsl .yk{width:100%;height:132px}
 /* satırlı liste */
 .sat{width:100%;min-height:60px;border-radius:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;padding:6px 0;text-align:start}.sat b{font-weight:600;font-size:18px;letter-spacing:-.01em}.sat span{color:var(--mute);text-align:end;font-size:15px}
-.kim{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:0;text-align:start;margin-top:4px}.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;background:linear-gradient(160deg,color-mix(in srgb,var(--act) 70%,#fff),var(--act) 55%,color-mix(in srgb,var(--act) 65%,#000));color:var(--on);box-shadow:var(--ust),0 12px 24px -10px var(--act)}.kim b{display:block;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}.kim span+span span{color:var(--mute);display:block;margin-top:3px;font-size:15px;line-height:1.35}
+.kim{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding:0;text-align:start;margin-top:4px}.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:800;background:linear-gradient(160deg,color-mix(in srgb,var(--act) 70%,#fff),var(--act) 55%,color-mix(in srgb,var(--act) 65%,#000));color:var(--on);box-shadow:var(--ust),0 12px 24px -10px var(--act)}.av{overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.bos{font-size:0}.ppk{display:grid;justify-items:center;gap:14px;margin:14px 0 4px}.ppk .av{width:132px;height:132px;font-size:54px}.ppk div{display:flex;gap:8px}.ppk .next{padding:0 20px}.kim b{display:block;font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}.kim span+span span{color:var(--mute);display:block;margin-top:3px;font-size:15px;line-height:1.35}
 .oz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:16px 6px;margin:20px 0 12px}.oz b{display:block;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15}.oz span{font-size:14px;color:var(--mute)}
 .oz,.card,.duo div,.tur button,.hob,#puan,#harita,#kur,.stat>.big{background:linear-gradient(#232328,var(--field));border:0;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff12,0 14px 24px -18px #000}
 #kur{padding:16px;margin:0 0 14px}#kur p{margin:4px 0 0;color:var(--mute)}
@@ -219,6 +219,7 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
     <div class="hd"><button type="button" id="gyk">Kapat</button><h2 id="gyt"></h2><button type="button" id="gyx" hidden>Sil</button></div>
     <div class="sbar" id="gyb"><input id="gys" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80"></div>
     <div class="scr" id="gyl"></div>
+    <input type="file" id="ppg" accept="image/*" hidden aria-label="Profil fotoğrafı seç">
     <input type="file" id="ftg" accept="image/*" multiple hidden aria-label="Fotoğraf seç">
     <div id="ftv" role="group" aria-label="Fotoğraf" hidden><img id="fti" alt=""><div class="acts"><button type="button" id="fts">Sil</button><button type="button" id="ftp">Paylaş</button><button type="button" id="ftk">Kapat</button></div></div>
   </div>
@@ -529,7 +530,7 @@ async function temaSec(id){
   try{const r=await renkler(x.img);tema={id,ad:x.title,i:0,...r};temaKaydet();toast(`${x.title} teması hazır`)}
   catch(e){toast('Bu afişin rengi okunamadı. Karttan başka bir afiş dene.')}
 }
-const metin=v=>typeof v==='string'?v:'';const P0={ft:[],kt:[],yazar:[],yonetmen:[],hobi:[],kol:[],takip:[]};let prof={...P0,...LS.get('raf-profil',{})};for(const k of ['hobi','kol','takip'])if(!Array.isArray(prof[k]))prof[k]=[];prof.ad=metin(prof.ad);prof.soz=metin(prof.soz);
+const metin=v=>typeof v==='string'?v:'';const P0={ft:[],kt:[],yazar:[],yonetmen:[],hobi:[],kol:[],takip:[]};let prof={...P0,...LS.get('raf-profil',{})};for(const k of ['hobi','kol','takip'])if(!Array.isArray(prof[k]))prof[k]=[];prof.ad=metin(prof.ad);prof.soz=metin(prof.soz);prof.foto=metin(prof.foto);
 const ETA={ft:['Favori film türlerim','Film türü ekle','film'],kt:['Favori kitap türlerim','Kitap türü ekle','kitap'],yazar:['Favori yazarlarım','Yazar ekle','kitap'],yonetmen:['Favori yönetmenlerim','Yönetmen ekle','film']};
 const etAd=(t,v)=>t==='ft'||t==='kt'?turK(ETA[t][2])[v]?.[0]||'':v;
 const profKaydet=()=>{try{LS.set('raf-profil',prof)}catch(e){toast(fail(e))}};
@@ -1225,6 +1226,8 @@ $('gyl').addEventListener('click',e=>{
   if(D.hy){const id='x:'+Date.now().toString(36);gezi[id]={ad:D.hy.slice(0,80),tip:o.t,hb:o.h,g:Date.now()};if(!gezKaydet())return;if(isKol(o.h)){toast(`${D.hy} eklendi, +${PU.parca} puan`);$('gys').value='';return gyTaze()}gyY.pop();return gyAc({s:'yer',id})}
   if('hx' in D){if(!confirm(`${hobi(o.h).ad} ${isKol(o.h)?'koleksiyonlarından':'hobilerinden'} çıkarılsın mı? Eklediklerin saklanır, yeniden eklersen geri gelir.`))return;prof.hobi=prof.hobi.filter(k=>k!==o.h);prof.kol=prof.kol.filter(k=>k!==o.h);profKaydet();return $('gyk').onclick()}
   if(D.gy){o.k=$('gyl').scrollTop;$('gys').blur();return gyAc(JSON.parse(D.gy))}
+  if(D.pp==='1')return $('ppg').click();
+  if(D.pp==='0'){const e=prof.foto;prof.foto='';profKaydet();gyTaze();return ftSil([e])}
   if('gd' in D){o.n+=200;return gyTaze()}
   if('fa' in D){const q=$('gys').value.trim();if(!q)return;$('gys').blur();o.fq=q;o.fd='yük';gyTaze();mekAra(q).then(R=>{if(o.fq===q){o.R=o.tip?[...R].sort((a,b)=>(b.tip===o.tip)-(a.tip===o.tip)):R;o.fd='ok'}},()=>{if(o.fq===q)o.fd='hata'}).then(()=>{if(gyY[gyY.length-1]===o)gyTaze()});return}
   if(D.ga){const id='x:'+Date.now().toString(36);gezi[id]={ad:D.ga.slice(0,80),tip:'atolye',g:Date.now()};if(!gezKaydet())return;o.k=0;o.q='';return gyAc({s:'yer',id})}
@@ -1251,6 +1254,18 @@ const ftKapa=()=>{$('ftv').hidden=true;$('fti').removeAttribute('src')};
 $('ftk').onclick=ftKapa;
 $('fts').onclick=async()=>{const o=gyY[gyY.length-1],id=ftId;if(!o||!confirm('Bu fotoğraf silinsin mi?'))return;gezYaz(o.id,{ft:(gezi[o.id].ft||[]).filter(f=>f!==id)});ftKapa();gyTaze();ftSil([id])};
 $('ftp').onclick=async()=>{const p=yer(gyY[gyY.length-1]?.id);try{const x=await ftIs('readonly',s=>s.get(ftId)),f=new File([x.b],'rafim.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:p?.ad||''});else toast('Bu tarayıcı paylaşmayı desteklemiyor')}catch(e){if(e.name!=='AbortError')toast('Paylaşılamadı')}};
+/* profil fotoğrafı: ortadan kare kesilir, 512 piksele küçültülür */
+$('ppg').onchange=async()=>{
+  const f=$('ppg').files[0];$('ppg').value='';if(!f)return;const u=URL.createObjectURL(f);
+  try{
+    const i=new Image();i.src=u;await i.decode();const w=i.naturalWidth,h=i.naturalHeight,k=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=Math.min(512,k);
+    c.getContext('2d').drawImage(i,(w-k)/2,(h-k)*.4,k,k,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw 0;
+    const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e=prof.foto,B=await b.arrayBuffer();await ftIs('readwrite',s=>s.put({id,yer:'profil',b:B}));
+    prof.foto=id;LS.set('raf-profil',prof);if(e)ftSil([e]);toast('Profil fotoğrafın hazır');if(gyY[gyY.length-1]?.s==='kim')gyTaze();
+  }catch(e){toast('Fotoğraf eklenemedi. Telefonda yer kalmamış ya da dosya açılamıyor olabilir.')}
+  finally{URL.revokeObjectURL(u)}
+};
 $('ftg').onchange=async()=>{
   const F=[...$('ftg').files],id=ftYer;$('ftg').value='';if(!F.length||!id)return;
   const once=puanlar().top;let n=0,kotu=0;gyNot();
@@ -1358,16 +1373,17 @@ function bulCiz(l){
   const uy=(...s)=>{const n=' '+norm(s.join(' '));return W.every(w=>n.includes(w))},I=items.filter(x=>uy(x.title,x.by||'',x.note||'')).slice(0,40),G=Object.keys(gezi).map(yer).filter(p=>p&&uy(p.ad,p.ust||'',gezi[p.id].n||'')).slice(0,40);
   l.innerHTML=(G.length?`<h3>Yerler, lezzetler, hobiler</h3>${G.map(p=>`<button type="button" class="open" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'mini')}<span><strong>${esc(p.ad)}</strong><span class="meta">${esc([p.hb?hobi(p.hb).ad:GT[p.tip][0],p.tip!=='yemek'&&p.ust].filter(Boolean).join(' · '))}</span></span></button>`).join('')}`:'')+(I.length?`<h3>Film, dizi ve kitaplar</h3>${I.map(x=>head(x,olcu(x))).join('')}`:'')||'<p class="meta">Kayıtlarında bulunamadı.</p>';ftDoldur(l);
 }
+const avatar=()=>prof.foto?`<span class="av" data-ft="${esc(prof.foto)}"></span>`:`<span class="av">${esc(prof.ad?prof.ad.trim()[0]?.toLocaleUpperCase('tr')||'+':'+')}</span>`;
 function kimCiz(l){
   $('gyt').textContent='Profilini düzenle';
-  l.innerHTML=`<label>Adın<input id="kad" maxlength="40" autocomplete="name" value="${esc(prof.ad)}"></label><label>Kısaca sen<textarea id="ksoz" rows="3" maxlength="140" placeholder="Örneğin: Film izler, pedal çevirir, yeni koylar arar.">${esc(prof.soz)}</textarea></label><p class="meta" style="margin-top:12px">Yazdıkların kendiliğinden kaydolur ve yalnızca bu telefonda durur.</p>`;
+  l.innerHTML=`<div class="ppk">${avatar()}<div><button type="button" class="next" data-pp="1">${prof.foto?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${prof.foto?'<button type="button" class="next" data-pp="0">Kaldır</button>':''}</div></div><label>Adın<input id="kad" maxlength="40" autocomplete="name" value="${esc(prof.ad)}"></label><label>Kısaca sen<textarea id="ksoz" rows="3" maxlength="140" placeholder="Örneğin: Film izler, pedal çevirir, yeni koylar arar.">${esc(prof.soz)}</textarea></label><p class="meta" style="margin-top:12px">Yazdıkların kendiliğinden kaydolur ve yalnızca bu telefonda durur.</p>`;ftDoldur(l);
 }
 function profilim(){
   const n=k=>items.filter(x=>x.status==='bitti'&&x.kind===k).length,F=gezL('f'),S=Y?gezSay(gidilen()):null,ad=prof.ad||'';
   const ho=[...F.filter(p=>p.hb),...kendi().filter(p=>p.tip==='esya'&&!isKol(p.hb)&&gezi[p.id].g)][0],M=[favs('film')[0],F.find(p=>grp(p.tip)==='gez'),F.find(p=>grp(p.tip)==='tat'),ho,favs('kitap')[0],favs('dizi')[0],...F.slice(1)].filter((x,i,A)=>x&&A.indexOf(x)===i).slice(0,4);
   const md=kendi().filter(p=>p.tip==='yaris'&&gezi[p.id].g&&gezi[p.id].md).length,at=kendi().filter(p=>p.tip==='atolye'&&gezi[p.id].g).length,fy=F.filter(p=>grp(p.tip)==='gez').length,ksay=kendi().filter(p=>isKol(p.hb)&&gezi[p.id].g).length;
   one=M.length?[M[0].title?{x:M[0]}:{p:M[0]}]:[];
-  return `<button class="kim" data-gy="${gyV({s:'kim'})}"><span class="av">${esc(ad?ad.trim()[0].toLocaleUpperCase('tr'):'+')}</span><span><b>${esc(ad||'Adını ekle')}</b><span>${esc(prof.soz||'Dokun, kendini birkaç kelimeyle anlat')}</span></span></button>
+  return `<button class="kim" data-gy="${gyV({s:'kim'})}">${avatar()}<span><b>${esc(ad||'Adını ekle')}</b><span>${esc(prof.soz||'Dokun, kendini birkaç kelimeyle anlat')}</span></span></button>
   <div class="oz"><span><b>${say(n('film')+n('dizi'))}</b>film ve dizi</span><span><b>${say(n('kitap'))}</b>kitap</span><span><b>${S?say(S.il):Object.keys(gezi).length?'…':0}</b>il</span></div>
   ${puanKart()}
   <section class="sira"><h2 style="margin:0 0 10px">Beni anlatan dört şey</h2><div class="strip">${M.map(x=>x.title?tile(x):yerT(x)).join('')}${M.length<4?'<button class="tile plus" data-bol="fav"><span class="po" aria-hidden="true">+</span><b>Favori ekle</b></button>':''}</div></section>
@@ -1512,6 +1528,7 @@ col_={doc:id=>({set:async d=>change([...items.filter(x=>x.id!==id),{...d,id}]),d
 const valid=x=>x&&typeof x==='object'&&typeof x.title==='string'&&x.title.trim()&&KIND[x.kind]&&['bitti','devam','liste'].includes(x.status);
 async function ftYukle(L){
   let n=0;for(const x of L)try{
+    if(x.yer==='profil'){if(prof.foto||!/^f[a-z0-9]{6,30}$/.test(x.id)||!/^data:image\/jpeg;base64,/.test(x.b))continue;const b=Uint8Array.from(atob(x.b.slice(x.b.indexOf(',')+1)),c=>c.charCodeAt(0)).buffer;await ftIs('readwrite',o=>o.put({id:x.id,yer:'profil',b}));prof.foto=x.id;profKaydet();n++;continue}
     if(!/^f[a-z0-9]{6,30}$/.test(x.id)||!gezi[x.yer]||!/^data:image\/jpeg;base64,/.test(x.b)||gezi[x.yer].ft?.includes(x.id)||(gezi[x.yer].ft?.length||0)>=FTS)continue;
     const s=atob(x.b.slice(x.b.indexOf(',')+1)),b=Uint8Array.from(s,c=>c.charCodeAt(0)).buffer;
     await ftIs('readwrite',o=>o.put({id:x.id,yer:x.yer,b}));gezYaz(x.yer,{ft:[...(gezi[x.yer].ft||[]),x.id]});n++
@@ -1542,7 +1559,7 @@ function load(t){
 const ftB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(new Blob([b],{type:'image/jpeg'}))});
 $('yal').onclick=async()=>{
   const parca=[JSON.stringify({uygulama:'Rafım',tarih:localDay(),kayitlar:items,tema,profil:prof,gezi},null,1).replace(/\}$/,',"foto":[')];let ilk=true;
-  try{for(const id in gezi)for(const f of gezi[id].ft||[]){const x=await ftIs('readonly',s=>s.get(f));if(!x)continue;parca.push((ilk?'':',')+JSON.stringify({id:f,yer:id,b:await ftB64(x.b)}));ilk=false}}catch(e){toast('Bazı fotoğraflar yedeğe eklenemedi')}
+  try{for(const [id,F] of [['profil',prof.foto?[prof.foto]:[]],...Object.entries(gezi).map(([i,x])=>[i,x.ft||[]])])for(const f of F){const x=await ftIs('readonly',s=>s.get(f));if(!x)continue;parca.push((ilk?'':',')+JSON.stringify({id:f,yer:id,b:await ftB64(x.b)}));ilk=false}}catch(e){toast('Bazı fotoğraflar yedeğe eklenemedi')}
   parca.push(']}');
   const f=new File(parca,`rafim-yedek-${localDay()}.json`,{type:'application/json'});
   try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
