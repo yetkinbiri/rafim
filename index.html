@@ -1038,7 +1038,7 @@ $('form').onsubmit=async e=>{
   const old=byId(ed.id),now=Date.now(),num=i=>Math.max(0,parseInt($(i).value)||0),st=ed.status;
   const x={...old,id:ed.id||'k'+now.toString(36)+Math.random().toString(36).slice(2,7),kind:ed.kind,status:st,puan:st==='bitti'?ed.puan:0,fav:st==='liste'?0:ed.fav,yok:st==='liste'?0:ed.yok,gt:ed.gt||undefined,title,by:$('by').value.trim(),yr:ed.yr||'',img:ed.img||'',w:ed.w||'',p1:num('p1'),p2:num('p2'),dk:num('dk'),bk:0,note:$('note').value.trim(),at:old&&old.status===st?old.at||now:now};
   saving=true;$('save').disabled=true;const once=puanlar().top;
-  try{await put(x);const kaz=puanlar().top-once;$('dlg').close();fk=fk&&fk!==x.kind?'':fk;if(!old||tab!=='ben')go('raf');toast((old?'Kaydedildi':st==='liste'?'Listeye eklendi':'Rafa eklendi')+(kaz>0?`, +${say(kaz)} puan`:''));eksik()}catch(err){say(fail(err))}
+  try{await put(x);const kaz=puanlar().top-once;$('dlg').close();fk=fk&&fk!==x.kind?'':fk;if(!old||tab!=='ben')go('raf');toast((old?'Kaydedildi':st==='liste'?'Listeye eklendi':'Rafa eklendi')+(kaz>0?`, +${kaz} puan`:''));eksik()}catch(err){say(fail(err))}
   saving=false;$('save').disabled=false;
 };
 $('del').onclick=async()=>{
