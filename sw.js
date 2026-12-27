@@ -1,5 +1,5 @@
-const V='raf-12',P='raf-afis-1';
-const CORE=['./','kitap.csv?v=6','film.csv?v=6','dizi.csv?v=6','yerler.json?v=2','manifest.webmanifest','icon-180.png','icon-192.png'];
+const V='raf-13',P='raf-afis-1';
+const CORE=['./','kitap.csv?v=6','film.csv?v=6','dizi.csv?v=6','yerler.json?v=3','manifest.webmanifest','icon-180.png','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('raf-')&&n!==V&&n!==P).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
