@@ -1,0 +1,245 @@
+=Tiyatro
+William Shakespeare:Hamlet;Romeo ve Juliet;Macbeth;Othello;Kral Lear;Bir Yaz Gecesi Rüyası;Venedik Taciri;On İkinci Gece;Hırçın Kız;Fırtına;Kuru Gürültü;III. Richard;II. Richard;Julius Caesar;Antonius ve Kleopatra;Yanlışlıklar Komedyası;Kısasa Kısas;Nasıl Hoşunuza Giderse;Windsor'un Şen Kadınları;Atinalı Timon;Coriolanus;Titus Andronicus;Kış Masalı;IV. Henry;V. Henry;Troilus ile Cressida;Veronalı İki Soylu Delikanlı;Cymbeline;Yeter ki Sonu İyi Bitsin
+Molière:Cimri;Tartuffe;Kibarlık Budalası;Hastalık Hastası;Zoraki Hekim;Scapin'in Dolapları;Gülünç Kibarlar;Kadınlar Okulu;Kocalar Okulu;Adamcıl;Don Juan;George Dandin;Bilgiç Kadınlar;Zoraki Evlenme;Amphitryon
+Anton Çehov:Martı;Vanya Dayı;Üç Kız Kardeş;Vişne Bahçesi;İvanov;Ayı;Bir Evlenme Teklifi;Platonov;Tütünün Zararları
+Nikolay Gogol:Müfettiş;Bir Delinin Hatıra Defteri;Evlenme;Kumarbazlar;Palto
+Henrik Ibsen:Nora, Bir Bebek Evi;Hedda Gabler;Bir Halk Düşmanı;Hortlaklar;Yaban Ördeği;Peer Gynt;Yapı Ustası Solness;Denizden Gelen Kadın;Rosmersholm;John Gabriel Borkman
+Bertolt Brecht:Cesaret Ana ve Çocukları;Kafkas Tebeşir Dairesi;Sezuan'ın İyi İnsanı;Üç Kuruşluk Opera;Galileo'nun Yaşamı;Bay Puntila ile Uşağı Matti;Arturo Ui'nin Önlenebilir Yükselişi;Carrar Ana'nın Tüfekleri;Adam Adamdır;Küçük Burjuva Düğünü;Baal;Schweyk İkinci Dünya Savaşında;Kural ve Kural Dışı
+Samuel Beckett:Godot'yu Beklerken;Oyun Sonu;Mutlu Günler;Krapp'ın Son Bandı
+Eugène Ionesco:Gergedanlar;Kel Şarkıcı;Sandalyeler;Ders;Kral Ölüyor
+Arthur Miller:Satıcının Ölümü;Cadı Kazanı;Bütün Oğullarım;Köprüden Görünüş;Bedel
+Tennessee Williams:Arzu Tramvayı;Sırça Kümes;Kızgın Damdaki Kedi;İguananın Gecesi;Gençliğin Tatlı Kuşu;Dövme Gül
+Eugene O'Neill:Günden Geceye;Karaağaçlar Altında;Elektra'ya Yas Yaraşır
+Edward Albee:Kim Korkar Hain Kurttan;Hayvanat Bahçesi Öyküsü;Keçi ya da Sylvia Kimdir
+Harold Pinter:Doğum Günü Partisi;Git-Gel Dolap;Kapıcı;Aldatma;Eve Dönüş;Oda
+August Strindberg:Matmazel Julie;Baba;Ölüm Dansı;Hayalet Sonatı
+George Bernard Shaw:Pygmalion;Silahlar ve Kahraman;Jan Dark;Bayan Warren'ın Mesleği;Candida
+Oscar Wilde:Ciddi Olmanın Önemi;Salome;İdeal Bir Koca;Lady Windermere'in Yelpazesi
+Federico García Lorca:Kanlı Düğün;Yerma;Bernarda Alba'nın Evi;Don Perlimplin
+Sofokles:Kral Oidipus;Antigone;Elektra;Aias;Philoktetes;Oidipus Kolonos'ta;Trakhisli Kadınlar
+Euripides:Medea;Troyalı Kadınlar;Bakkhalar;İphigenia Tauris'te;İphigenia Aulis'te;Hippolytos;Alkestis;Hekabe;Helena
+Aiskhylos:Persler;Zincire Vurulmuş Prometheus;Agamemnon;Oresteia;Thebai'ye Karşı Yediler
+Aristophanes:Lysistrata;Kuşlar;Kurbağalar;Eşekarıları;Barış;Bulutlar;Kadınlar Meclisi;Plutos
+Johann Wolfgang von Goethe:Faust;Egmont
+Friedrich Schiller:Haydutlar;Hile ve Sevgi;Maria Stuart;Wilhelm Tell;Don Carlos
+Georg Büchner:Woyzeck;Danton'un Ölümü;Leonce ile Lena
+Friedrich Dürrenmatt:Fizikçiler;Yaşlı Hanımın Ziyareti;Büyük Romulus
+Max Frisch:Andorra;Biedermann ve Kundakçılar;Biyografi
+Peter Weiss:Marat/Sade;Soruşturma
+Peter Handke:Seyirciye Hakaret;Kaspar
+Heiner Müller:Hamletmakinesi;Kuartet
+Carlo Goldoni:İki Efendinin Uşağı;Otelci Kadın;Yelpaze;Kahvehane;Venedik'te Sokak Kavgaları
+Luigi Pirandello:Altı Kişi Yazarını Arıyor;IV. Henry;Size Öyle Geliyorsa Öyledir;Ağzı Çiçekli Adam
+Dario Fo:Bir Anarşistin Kaza Sonucu Ölümü;Ödenmeyecek Ödemiyoruz;Klakson, Borazanlar ve Bırtlar;Kadın Oyunları
+Jean-Paul Sartre:Sinekler;Gizli Oturum;Kirli Eller;Saygılı Yosma;Altona Mahpusları;Mezarsız Ölüler
+Albert Camus:Caligula;Doğrular;Yanlışlık;Sıkıyönetim
+Jean Genet:Hizmetçiler;Balkon;Zenciler
+Jean Anouilh:Antigone;Tarla Kuşu;Becket
+Jean Racine:Phaidra;Andromakhe
+Pierre Corneille:Le Cid
+Beaumarchais:Figaro'nun Düğünü;Sevil Berberi
+Edmond Rostand:Cyrano de Bergerac
+Georges Feydeau:Kulaktaki Bit
+Yasmina Reza:Sanat;Vahşet Tanrısı
+Éric-Emmanuel Schmitt:Ziyaretçi;Küçük Suçlar;Oscar ve Pembeli Meleği;İbrahim Bey ve Kuran'ın Çiçekleri
+Bernard-Marie Koltès:Roberto Zucco;Pamuk Tarlalarının Yalnızlığında;Batı Rıhtımı
+Alfred Jarry:Kral Übü
+Maksim Gorki:Ayaktakımı Arasında;Küçük Burjuvalar;Yaz Misafirleri;Ana
+Aleksandr Ostrovski:Fırtına;Orman
+Lev Tolstoy:Karanlığın Gücü;Yaşayan Ölü
+Fyodor Dostoyevski:Suç ve Ceza;Karamazov Kardeşler;Yeraltından Notlar;Beyaz Geceler;Kumarbaz
+Vladimir Mayakovski:Hamam;Tahtakurusu
+Sławomir Mrożek:Tango;Göçmenler;Polisler
+Václav Havel:Kutlama;Görüşme;Largo Desolato
+Karel Čapek:R.U.R.
+Christopher Marlowe:Doktor Faustus
+Ben Jonson:Volpone
+Tom Stoppard:Rosencrantz ve Guildenstern Öldüler;Arkadya
+Peter Shaffer:Amadeus;Küheylan;Karanlıkta Komedi
+Brian Friel:Çeviriler;Lughnasa'da Dans
+Martin McDonagh:Leenane'in Güzellik Kraliçesi;Yastık Adam;Inishmaan'ın Sakatı;Inishmore'un Yüzbaşısı;Yalnız Batı
+Sarah Kane:Patladı;Phaedra'nın Aşkı;Arınmış;4.48 Psikoz;Özlem
+Mark Ravenhill:Alışveriş ve S***ş
+Caryl Churchill:Zirvedeki Kızlar
+John Osborne:Öfke
+Ray Cooney:Çılgın Haftasonu;Karmakarışık;İkinin Biri
+Agatha Christie:Fare Kapanı;On Küçük Zenci;Beklenmeyen Misafir
+Patrick Hamilton:Gaz Işığı;İp
+Neil Simon:Tuhaf Bir Çift;Parkta Çıplak;Güneşli Çocuklar;Brighton Plajı Anıları;Müziksiz Evin Konukları
+David Mamet:Oleanna;Amerikan Bufalosu;Glengarry Glen Ross
+Sam Shepard:Vahşi Batı;Gömülü Çocuk;Aç Sınıfın Laneti
+Tony Kushner:Amerika'da Melekler
+John Steinbeck:Fareler ve İnsanlar
+Thornton Wilder:Bizim Kasaba
+Reginald Rose:On İki Öfkeli Adam
+Ariel Dorfman:Ölüm ve Kız
+Stefan Zweig:Satranç;Bilinmeyen Bir Kadının Mektubu;Amok Koşucusu
+Franz Kafka:Dönüşüm;Dava;Akademiye Bir Rapor
+George Orwell:1984;Hayvan Çiftliği
+Patrick Süskind:Kontrbas
+Duncan Macmillan:Yaşamaya Dair;Akciğerler
+Nick Payne:Takımyıldızlar
+Florian Zeller:Baba;Anne;Oğul
+Haldun Taner:Keşanlı Ali Destanı;Gözlerimi Kaparım Vazifemi Yaparım;Sersem Kocanın Kurnaz Karısı;Ayışığında Şamata;Zilli Zarife;Günün Adamı;Dışardakiler;Eşeğin Gölgesi;Fazilet Eczanesi;Huzur Çıkmazı;Ve Değirmen Dönerdi;Lütfen Dokunmayın
+Nâzım Hikmet:Kafatası;Yusuf ile Menofis;Ferhad ile Şirin;Bir Ölü Evi;Unutulan Adam;Kuvâyi Milliye;İnek;İvan İvanoviç Var mıydı Yok muydu;Memleketimden İnsan Manzaraları
+Aziz Nesin:Yaşar Ne Yaşar Ne Yaşamaz;Toros Canavarı;Düdükçülerle Fırçacıların Savaşı;Çiçu;Biraz Gelir misiniz;Bir Şey Yap Met;Azizname;Hadi Öldürsene Canikom
+Turgut Özakman:Fehim Paşa Konağı;Resimli Osmanlı Tarihi;Sarıpınar 1914;Bir Şehnaz Oyun;Ocak;Pembe Evin Kaderi;Töre;Deliler;Ah Şu Gençler;Ben Mimar Sinan
+Orhan Asena:Hürrem Sultan;Tanrılar ve İnsanlar (Gılgameş);Simavnalı Şeyh Bedreddin;Atçalı Kel Mehmet;Ölü Kentin Nabzı;Ya Devlet Başa Ya Kuzgun Leşe
+Güngör Dilmen:Midas'ın Kulakları;Kurban;Ben Anadolu;Canlı Maymun Lokantası;Deli Dumrul;Midas'ın Altınları;Bağdat Hatun;İttihat ve Terakki;Aşkımız Aksaray'ın En Büyük Yangını
+Melih Cevdet Anday:Mikado'nun Çöpleri;İçerdekiler;Yarın Başka Koruda;Ölümsüzler ya da Bir Cinayetin Söylencesi
+Necati Cumalı:Nalınlar;Derya Gülü;Susuz Yaz;Boş Beşik;Mine;Ezik Otlar
+Adalet Ağaoğlu:Çatıdaki Çatlak;Kozalar;Evcilik Oyunu;Çok Uzak Fazla Yakın;Tombala;Kendini Yazan Şarkı
+Sermet Çağan:Ayak Bacak Fabrikası
+Vasıf Öngören:Asiye Nasıl Kurtulur;Zengin Mutfağı;Almanya Defteri;Oyun Nasıl Oynanmalı
+Oktay Rifat:Yağmur Sıkıntısı;Kadınlar Arasında;Çil Horoz
+Oktay Arayıcı:Rumuz Goncagül;Seferi Ramazan Bey'in Nafile Dünyası;Bir Ölümün Toplumsal Anatomisi;Tanilli Dosyası
+Refik Erduran:Cengiz Han'ın Bisikleti;Bir Kilo Namus;Aman Avcı;Ayı Masalı
+Recep Bilginer:Yunus Emre;Sarı Naciye;Ben Kimim;Mevlana
+Cevat Fehmi Başkut:Buzlar Çözülmeden;Paydos;Harputta Bir Amerikalı;Ayarsızlar;Küçük Şehir;Hacıyatmaz
+Musahipzade Celal:Bir Kavuk Devrildi;İstanbul Efendisi;Aynaroz Kadısı;Mum Söndü;Fermanlı Deli Hazretleri;Macun Hokkası;Pazartesi Perşembe;Balaban Ağa;Lale Devri
+Şinasi:Şair Evlenmesi
+Namık Kemal:Vatan yahut Silistre;Zavallı Çocuk;Gülnihal;Akif Bey
+Ahmet Vefik Paşa:Zor Nikâhı;Zoraki Tabip
+Ahmet Kutsi Tecer:Köşebaşı;Koçyiğit Köroğlu;Satılık Ev
+Reşat Nuri Güntekin:Balıkesir Muhasebecisi;Hülleci;Tanrıdağı Ziyafeti;Eski Şarkı
+Necip Fazıl Kısakürek:Bir Adam Yaratmak;Reis Bey;Tohum;Para;Yunus Emre;Künye
+Ahmet Muhip Dıranas:Gölgeler;O Böyle İstemezdi
+Tarık Buğra:Ayakta Durmak İstiyorum;İbiş'in Rüyası
+Orhan Kemal:72. Koğuş;Murtaza;Eskici Dükkânı;İspinozlar;Bekçi Murtaza;Kardeş Payı
+Yaşar Kemal:Teneke;Yer Demir Gök Bakır;Ağrıdağı Efsanesi
+Sabahattin Ali:Kürk Mantolu Madonna;Kuyucaklı Yusuf;Esirler;İçimizdeki Şeytan
+Oğuz Atay:Oyunlarla Yaşayanlar;Korkuyu Beklerken
+Yusuf Atılgan:Anayurt Oteli
+Sait Faik Abasıyanık:Medarı Maişet Motoru
+Murathan Mungan:Mahmud ile Yezida;Taziye;Geyikler Lanetler
+Memet Baydur:Limon;Kadın İstasyonu;Kamyon;Cumhuriyet Kızı;Yangın Yerinde Orkideler;Vladimir Komarov;Maskeli Süvari;Yeşil Papağan Limited;Düdüklüde Kıymalı Bamya;Tensing
+Tuncer Cücenoğlu:Çığ;Kadın Sığınağı;Helikopter;Matruşka;Boyacı;Şapka;Çıkmaz Sokak;Kördövüşü;Biga 1920
+Bilgesu Erenus:İkili Oyun;Misafir;Nereye Payidar;Güneyli Bayan
+Başar Sabuncu:Zemberek;Şerefiye;Çark;Mutemet;Kaldırım Serçesi
+Dinçer Sümer:Eski Fotoğraflar;Maviydi Bisikletim;Kâtip Çıkmazı;Gün Dönerken
+Nezihe Meriç:Sular Aydınlanıyordu;Sevdican;Çın Sabahta
+Nezihe Araz:Afife Jale;Bozkır Güzellemesi;Ballar Balını Buldum;Cahide;Savaş Yorgunu Kadınlar
+Yıldırım Keskin:İnsansızlar
+Çetin Altan:Çemberler;Mor Defter;Suçlular;Dilekçe;Tahterevalli
+Turan Oflazoğlu:Deli İbrahim;IV. Murat;Kösem Sultan;Genç Osman;Keziban;Allah'ın Dediği Olur;Kanuni Süleyman
+Hidayet Sayın:Pembe Kadın;Topuzlu
+Erol Toy:Pir Sultan Abdal;İzmir'in İçinde;Parti Pehlivan;Meddah
+Ülker Köksal:Sacide;Yollar Tükendi;Adem'in Kaburga Kemiği;Besleme
+İsmet Küntay:403. Kilometre;Tozlu Çizmeler;Evler Evler
+Ferhan Şensoy:Ferhangi Şeyler;Şahları da Vururlar;Kahraman Bakkal Süpermarkete Karşı;İçinden Tramvay Geçen Şarkı;İstanbul'u Satıyorum;Soyut Padişah;Güle Güle Godot;Köhne Bizans Operası;Çok Tuhaf Soruşturma;Parasız Yaşamak Pahalı;Haldun Taner Kabare;Fişne Pahçesu;Masal Müdürü;Muzır Müzikal
+Yılmaz Erdoğan:Kadınlık Bizde Kalsın;Otogargara;Bana Bir Şeyhler Oluyor;Sen Hiç Ateşböceği Gördün mü;Haybeden Gerçeküstü Aşk;Münferit Müzikal;Aydınlıkevler
+Levent Kırca:Azınlık
+Behiç Ak:Bina;Ayrılık;Tek Kişilik Şehir;Fay Hattı;Hastane
+Civan Canova:Kızıl Ötesi Aydınlık;Sokağa Çıkma Yasağı;Ful Yaprakları;Erkekler Tuvaleti;Neyzen
+Özen Yula:Ay Tedirginliği;Gözü Kara Alaturka;Kırmızı Yorgunları;Yakındoğu'da Emanet
+Berkun Oya:Bayrak;Güzel Şeyler Bizim Tarafta;Yangın Duası;Babamın Cesetleri
+Ali Poyrazoğlu:Ödünç Yaşamlar
+Firuze Engin:Cambazın Cenazesi;Kaplan Sarılması
+Ebru Nihan Celkan:Kimsenin Ölmediği Bir Günün Ertesiydi;Evim Güzel Evim
+Mirza Metin:Disko 5 No'lu
+Murat Mahmutyazıcıoğlu:Şekersiz;Sen İstanbul'dan Daha Güzelsin;Fü
+Sami Berat Marçalı:Limonata;Küçük;Kabin
+Selim İleri:Cahide, Ölüm ve Elmas;Allahaısmarladık Cumhuriyet;Mihri Müşfik, Ölü Bir Kelebek
+Nahit Sırrı Örik:Sönmeyen Ateş
+Halide Edip Adıvar:Maske ve Ruh;Sinekli Bakkal
+Uğur Mumcu:Sakıncalı Piyade
+Rıfat Ilgaz:Hababam Sınıfı
+Genco Erkal:Sivas '93;Yaşamaya Dair;Güneşin Sofrasında;Ben Bertolt Brecht
+Geleneksel:Hacivat ile Karagöz;Kanlı Nigâr;Pişekâr ile Kavuklu
+Gabriel García Márquez:Kırmızı Pazartesi
+Antoine de Saint-Exupéry:Küçük Prens
+Lewis Carroll:Alice Harikalar Diyarında
+J. M. Barrie:Peter Pan
+Astrid Lindgren:Pippi Uzunçorap
+L. Frank Baum:Oz Büyücüsü
+Carlo Collodi:Pinokyo
+=Müzikal
+Ekrem Reşit Rey ve Cemal Reşit Rey:Lüküs Hayat;Deli Dolu;Hava Cıva
+Haldun Dormen:Hisseli Harikalar Kumpanyası;Şen Sazın Bülbülleri
+Turgut Özakman:Fehim Paşa Konağı
+Haldun Taner:Keşanlı Ali Destanı
+Kandemir Konduk:Geceye Selam
+Andrew Lloyd Webber:Operadaki Hayalet;Kediler;Evita;Jesus Christ Superstar;Starlight Express;School of Rock;Sunset Boulevard;Joseph and the Amazing Technicolor Dreamcoat
+Claude-Michel Schönberg:Sefiller;Miss Saigon
+Leonard Bernstein:Batı Yakasının Hikâyesi;Candide;On the Town
+Richard Rodgers:Neşeli Günler;Oklahoma!;Kral ve Ben;Carousel;South Pacific
+Frederick Loewe:Benim Tatlı Meleğim;Camelot;Brigadoon
+John Kander ve Fred Ebb:Chicago;Kabare
+Jerry Bock:Damdaki Kemancı
+Mitch Leigh:Don Kişot, La Mancha'lı Adam
+Galt MacDermot:Hair
+Jim Jacobs ve Warren Casey:Grease
+Cole Porter:Kiss Me, Kate;Anything Goes
+Frank Loesser:Guys and Dolls
+Marvin Hamlisch:A Chorus Line
+Jonathan Larson:Rent;Tick, Tick... Boom!
+Stephen Sondheim:Sweeney Todd;Into the Woods;Company;Follies
+Elton John:Aslan Kral;Billy Elliot;Aida
+Alan Menken:Güzel ve Çirkin;Alaaddin;Küçük Denizkızı;Little Shop of Horrors
+ABBA:Mamma Mia!
+Stephen Schwartz:Wicked;Pippin;Godspell
+Lin-Manuel Miranda:Hamilton;In the Heights
+Benj Pasek ve Justin Paul:Dear Evan Hansen
+Riccardo Cocciante:Notre Dame de Paris
+Richard O'Brien:The Rocky Horror Show
+Trey Parker, Matt Stone ve Robert Lopez:The Book of Mormon
+Tim Minchin:Matilda
+Queen:We Will Rock You
+Cyndi Lauper:Kinky Boots
+Marc Shaiman:Hairspray;Charlie'nin Çikolata Fabrikası
+Lionel Bart:Oliver!
+Charles Strouse:Annie
+Jerry Herman:Hello, Dolly!;La Cage aux Folles
+Anaïs Mitchell:Hadestown
+Toby Marlow ve Lucy Moss:Six
+=Opera ve bale
+Giuseppe Verdi:La Traviata;Rigoletto;Aida;Nabucco;Il Trovatore;Otello;Falstaff;Macbeth;Maskeli Balo;Don Carlo;Kaderin Gücü;Attila
+Giacomo Puccini:Tosca;La Bohème;Madama Butterfly;Turandot;Gianni Schicchi;Manon Lescaut;Il Tabarro;Suor Angelica
+Wolfgang Amadeus Mozart:Saraydan Kız Kaçırma;Sihirli Flüt;Figaro'nun Düğünü;Don Giovanni;Così fan tutte;Idomeneo;La Clemenza di Tito
+Gioachino Rossini:Sevil Berberi;Türk İtalya'da;Cezayir'de Bir İtalyan Kızı;La Cenerentola;Guillaume Tell;Il Signor Bruschino;II. Mehmet
+Gaetano Donizetti:Aşk İksiri;Lucia di Lammermoor;Don Pasquale;Alayın Kızı;Anna Bolena
+Vincenzo Bellini:Norma;I Puritani;La Sonnambula
+Georges Bizet:Carmen;İnci Avcıları
+Richard Wagner:Tristan ve Isolde;Uçan Hollandalı;Lohengrin;Tannhäuser;Ren Altını;Valkür;Siegfried;Tanrıların Alacakaranlığı;Parsifal
+Richard Strauss:Salome;Elektra;Güllü Şövalye;Ariadne Naxos'ta
+Ludwig van Beethoven:Fidelio
+Pyotr İlyiç Çaykovski:Kuğu Gölü;Fındıkkıran;Uyuyan Güzel;Yevgeni Onegin;Maça Kızı
+Sergey Prokofyev:Romeo ve Juliet;Külkedisi;Üç Portakala Aşk
+İgor Stravinski:Bahar Ayini;Ateş Kuşu;Petruşka
+Adolphe Adam:Giselle;Korsan
+Ludwig Minkus:Don Kişot;La Bayadère
+Léo Delibes:Coppélia;Sylvia;Lakmé
+Aram Haçaturyan:Spartaküs;Gayane
+Pietro Mascagni:Cavalleria Rusticana
+Ruggero Leoncavallo:Palyaço
+Charles Gounod:Faust;Romeo ve Juliet
+Jules Massenet:Werther;Manon
+Jacques Offenbach:Hoffmann'ın Masalları;Orfe Cehennemde;Güzel Helen
+Camille Saint-Saëns:Samson ve Dalila
+Engelbert Humperdinck:Hansel ve Gretel
+Johann Strauss II:Yarasa;Çingene Baron
+Franz Lehár:Şen Dul;Tebessümler Diyarı
+Emmerich Kálmán:Çardaş Prensesi;Kontes Maritza
+Georg Friedrich Händel:Giulio Cesare;Tamerlano;Rinaldo;Serse
+Henry Purcell:Dido ve Aeneas
+Claudio Monteverdi:Orfeo;Poppea'nın Taç Giymesi
+Christoph Willibald Gluck:Orfeo ve Euridice
+Antonín Dvořák:Rusalka
+Bedřich Smetana:Satılmış Nişanlı
+Modest Musorgski:Boris Godunov
+Aleksandr Borodin:Prens İgor
+Alban Berg:Wozzeck;Lulu
+Béla Bartók:Mavi Sakal'ın Şatosu;Mucizevi Mandarin
+Benjamin Britten:Peter Grimes;Yürek Burgusu
+George Gershwin:Porgy ve Bess
+Carl Orff:Carmina Burana
+Maurice Ravel:Boléro;Daphnis ve Chloé
+Mikis Theodorakis:Zorba
+Ahmed Adnan Saygun:Özsoy;Taşbebek;Kerem;Köroğlu;Gılgameş
+Nevit Kodallı:Van Gogh;Gılgameş;Hürrem Sultan
+Ferit Tüzün:Midas'ın Kulakları;Çeşmebaşı
+Okan Demiriş:IV. Murat;Karyağdı Hatun;Yusuf ile Züleyha
+Çetin Işıközlü:Gülbahar;Hançerli Hanım;Judith
+Selman Ada:Ali Baba ve 40;Aşk-ı Memnu;Mavi Nokta
+Bujor Hoinic:Güldestan;Troya
+Tevfik Akbaşlı:Atatürk ve Harbiyeli;Lale Çılgınlığı
