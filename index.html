@@ -2,10 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>My Life Collection</title>
+<title>Lifolle: My Life Collection</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Collection"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lifolle"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#08080a"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Okuduklarım, izlediklerim, gezdiklerim, tattıklarım ve hobilerim">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -171,7 +171,7 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
 </head>
 <body>
 <div id="isk" aria-hidden="true"></div>
-<header class="wrap"><button id="geri" hidden><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M9 2L2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button><h1 id="h1">My Life Collection</h1><p class="sum" id="sum" role="status" hidden></p>
+<header class="wrap"><button id="geri" hidden><svg viewBox="0 0 11 18" aria-hidden="true"><path d="M9 2L2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></button><h1 id="h1">Lifolle</h1><p class="sum" id="sum" role="status" hidden></p>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="m-yok" viewBox="0 0 24 24"><path d="M8 3h8.600a2 2 0 0 1 2 1.600l1.300 7a2 2 0 0 1-2 2.400H13l.900 4.300a1.900 1.900 0 0 1-3.500 1.300L8 14.500zM8 3H4v11.500h4"/></symbol>
     <symbol id="m-kalp" viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9.500 2C21.500 12 19 15.500 12 20.500Z"/></symbol>
@@ -454,11 +454,11 @@ function render(){
   const T=tab,kok=KOK.includes(T)&&!bol,akt=KOK.includes(T)?T:GERI[0]?.tab||'ars',V=$('view');
   seg('fk',KS,fk);$('fk').hidden=T!=='raf';$('ayar').hidden=bol!=='yed'&&bol!=='*';if(bol==='yed')$('ayar').open=true;
   for(const t of KOK)t===akt?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current');
-  $('h1').textContent=bol&&BOL[bol]||(T==='ana'?'My Life Collection':BAS[T]);$('geri').hidden=kok;
+  $('h1').textContent=bol&&BOL[bol]||(T==='ana'?'Lifolle':BAS[T]);$('geri').hidden=kok;
   if(!kok){const g=GERI[GERI.length-1];$('geri').lastElementChild.textContent=g?g.bol&&BOL[g.bol]||BAS[g.tab]:BAS.ana}
   if(!loaded)return;
   $('find').hidden=T!=='raf'||items.length<6&&!$('q').value;V.classList.toggle('tek',!!BOL[bol]);
-  const oz=T==='gez'?gezOzet():T==='tat'?tatOzet():T==='raf'&&items.length?(n=>`${n('kitap')} kitap, ${n('dizi')} dizi\n${n('film')} film bitti`)(k=>items.filter(x=>x.status==='bitti'&&x.kind===k).length):'';
+  const oz=T==='gez'?gezOzet():T==='tat'?tatOzet():T==='raf'&&items.length?(n=>`${n('kitap')} kitap, ${n('dizi')} dizi\n${n('film')} film bitti`)(k=>items.filter(x=>x.status==='bitti'&&x.kind===k).length):T==='ana'&&!bol?'My Life Collection':'';
   $('sum').textContent=oz;$('sum').hidden=!oz;one=[];
   const kay=V.querySelector('.hs')?.scrollLeft||0,ay=render.k===T+bol,SL=ay?[...V.querySelectorAll('.strip')].map(e=>e.scrollLeft):[];render.k=T+bol;
   V.innerHTML=bol?bolum(bol):{ana:anaSayfa,ars:arsiv,raf,gez:gezGorunum,tat:tatGorunum,ben:profilim}[T]();
@@ -1253,7 +1253,7 @@ async function ftAc(id){ftId=id;const u=await ftUrl(id).catch(()=>'');if(!u)retu
 const ftKapa=()=>{$('ftv').hidden=true;$('fti').removeAttribute('src')};
 $('ftk').onclick=ftKapa;
 $('fts').onclick=async()=>{const o=gyY[gyY.length-1],id=ftId;if(!o||!confirm('Bu fotoğraf silinsin mi?'))return;gezYaz(o.id,{ft:(gezi[o.id].ft||[]).filter(f=>f!==id)});ftKapa();gyTaze();ftSil([id])};
-$('ftp').onclick=async()=>{const p=yer(gyY[gyY.length-1]?.id);try{const x=await ftIs('readonly',s=>s.get(ftId)),f=new File([x.b],'mylifecollection.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:p?.ad||''});else toast('Bu tarayıcı paylaşmayı desteklemiyor')}catch(e){if(e.name!=='AbortError')toast('Paylaşılamadı')}};
+$('ftp').onclick=async()=>{const p=yer(gyY[gyY.length-1]?.id);try{const x=await ftIs('readonly',s=>s.get(ftId)),f=new File([x.b],'lifolle.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:p?.ad||''});else toast('Bu tarayıcı paylaşmayı desteklemiyor')}catch(e){if(e.name!=='AbortError')toast('Paylaşılamadı')}};
 /* profil fotoğrafı: ortadan kare kesilir, 512 piksele küçültülür */
 $('ppg').onchange=async()=>{
   const f=$('ppg').files[0];$('ppg').value='';if(!f)return;const u=URL.createObjectURL(f);
@@ -1558,10 +1558,10 @@ function load(t){
 }
 const ftB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(new Blob([b],{type:'image/jpeg'}))});
 $('yal').onclick=async()=>{
-  const parca=[JSON.stringify({uygulama:'My Life Collection',tarih:localDay(),kayitlar:items,tema,profil:prof,gezi},null,1).replace(/\}$/,',"foto":[')];let ilk=true;
+  const parca=[JSON.stringify({uygulama:'Lifolle',tarih:localDay(),kayitlar:items,tema,profil:prof,gezi},null,1).replace(/\}$/,',"foto":[')];let ilk=true;
   try{for(const [id,F] of [['profil',prof.foto?[prof.foto]:[]],...Object.entries(gezi).map(([i,x])=>[i,x.ft||[]])])for(const f of F){const x=await ftIs('readonly',s=>s.get(f));if(!x)continue;parca.push((ilk?'':',')+JSON.stringify({id:f,yer:id,b:await ftB64(x.b)}));ilk=false}}catch(e){toast('Bazı fotoğraflar yedeğe eklenemedi')}
   parca.push(']}');
-  const f=new File(parca,`mylifecollection-yedek-${localDay()}.json`,{type:'application/json'});
+  const f=new File(parca,`lifolle-yedek-${localDay()}.json`,{type:'application/json'});
   try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
