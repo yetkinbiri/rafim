@@ -106,7 +106,7 @@ async function derin(x){
   if(!e)e=await ara('en');if(!e&&!t)t=await ara('tr');
   if(e&&!t&&(!e[1].dk||!okImg(e[0].thumbnail)))t=await ara('tr');
   for(const [p,K] of [e,t].filter(Boolean)){
-    d.dk=d.dk||K.dk;d.by=d.by||K.by;if(!d.gt.length)d.gt=K.gt;d.yr=d.yr||year(p.description);
+    if(x.k==='film')d.dk=d.dk||K.dk;d.by=d.by||K.by;if(!d.gt.length)d.gt=K.gt;d.yr=d.yr||year(p.description);
     if(!d.img&&okImg(p.thumbnail))d.img=clean(p.thumbnail.source);
     if(!d.img&&K.f){const i=(await res[K.l](`File:${K.f}`))?.imageinfo?.[0];if(i?.thumburl&&i.height>i.width*.6)d.img=clean(i.thumburl)}
   }
@@ -167,7 +167,7 @@ $('b').onclick=async()=>{
     for(let q=0;q<3;q++)try{o=await derin(x);h='';break}catch(e){h=String(e).slice(0,60);await nap(3000)}
     o=o||{};if(x.k==='dizi'&&!h)try{const r=await tvm(x);if(r)o.img=r.src}catch(e){}
     if(x.k==='film'&&o.w&&!o.dk)try{o.dk=await sure({...x,w:o.w})}catch(e){}
-    R[i+j]=[i+j,o.w||'',o.dk||'',o.by||'',(o.gt||[]).join(''),(o.img||'').replace('https://upload.wikimedia.org/wikipedia/','~').replace('https://static.tvmaze.com/uploads/images/','^'),h].join('|');$('d').textContent=++n+' / '+L.length+(n===L.length?' BİTTİ':'');
+    R[i+j]=[i+j,o.w||'',o.dk||'',o.by||'',(o.gt||[]).join(''),o.img?'+':'POSTERYOK',h].join('|');$('d').textContent=++n+' / '+L.length+(n===L.length?' BİTTİ':'');
   }));
   $('c').textContent=R.join('\n');
 };
