@@ -34,7 +34,7 @@ const batch=(l,ek={},N=50)=>{let Q=[],T;return t=>new Promise((ok,no)=>{Q.push([
 },60)})};
 const bellek=f=>{const M=new Map();return t=>{if(!M.has(t)){if(M.size>4000)M.clear();const p=f(t);M.set(t,p);p.catch(()=>M.delete(t))}return M.get(t)}};
 const en=bellek(batch('en')),tr=bellek(batch('tr'));
-const RX={kitap:/roman|kitap|kitab|öykü|hikâye|hikaye|novel|book|play|oyun|şiir|eser|fabl|masal/i,film:/film/i,dizi:/dizi|series|sitcom|televizyon/i};
+const RX={kitap:/roman|kitap|kitab|öykü|hikâye|hikaye|novel|book|play|oyun|şiir|eser|fabl|masal/i,film:/film|documentar|belgesel/i,dizi:/dizi|series|sitcom|televizyon/i};
 const EK={kitap:['roman','kitap'],film:['film'],dizi:['dizi']};
 const base=t=>t.replace(/\s*[-–(,]?\s*\d*\.?\s*(cilt|kitap|özet kitap)\b.*$/i,'').replace(/[[\]{}<>#|]/g,' ').trim()||t;
 /* İngilizce sayfa: bilinen başlık ya da ad ve yıldan tahmin */
@@ -88,7 +88,8 @@ async function kunye(l,p,k){
   const gt=!giris?[]:l==='tr'?Object.keys(TRT).filter(c=>TRT[c].test(giris)):Object.entries(turK(k)).filter(([,[,r]])=>r.test(giris)).map(([c])=>c);
   const f=al('image|resim|poster|afiş|görüntü|film_afişi').replace(/^\s*(?:file|image|dosya|resim)\s*:/i,'').split(/[|\n\]]/)[0].trim();
   const bas=new Set(ham.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g,'').slice(0,6000).split(l==='en'?/\s(?:is|was|are) (?:an?|the)\s/:/filmi?dir|filmdir|dizisidir|belgesel/)[0].split(/'{2,}|[(){}\[\]|=\n"“”]/).map(norm).filter(Boolean));
-  return {s,bas,dk:dk>0&&dk<900?dk:0,by,gt,f:/\.(jpe?g|png|webp|gif|tiff?)$/i.test(f)?f:'',l};
+  const kutu=k==='dizi'?/(television|tv|dizi|televizyon)/i.test((ham.match(/\{\{[^|{}\n]*(?:infobox|bilgi kutusu)[^|{}\n]*/i)||[''])[0]):/film|sinema/i.test((ham.match(/\{\{[^|{}\n]*(?:infobox|bilgi kutusu)[^|{}\n]*/i)||[''])[0]);
+  return {s,bas,kutu,dk:dk>0&&dk<900?dk:0,by,gt,f:/\.(jpe?g|png|webp|gif|tiff?)$/i.test(f)?f:'',l};
 }
 const ortak=(a,b)=>{const B=new Set(norm(b).split(' ').filter(w=>w.length>2));return norm(a).split(' ').some(w=>B.has(w))};
 async function derin(x){
@@ -100,9 +101,11 @@ async function derin(x){
     return kesin||norm(p.title.replace(/\s*\([^)]*\)$/,''))===T||K.bas.has(T);
   };
   const ara=async l=>{const P=((await wiki(l,{generator:'search',gsrsearch:`${base(x.t)} ${x.y||''} ${x.k==='film'?'film':l==='en'?'TV series':'dizi'}`,gsrlimit:8})).query?.pages||[]).sort((a,b)=>a.index-b.index);
-    for(const p of P){if(p.description?!RX[x.k].test(p.description):l==='en')continue;const K=await kunye(l,p,x.k);if(uyar(K,p))return [p,K]}};
+    for(const p of P){const K=await kunye(l,p,x.k);if((K.kutu||RX[x.k].test(p.description||''))&&uyar(K,p))return [p,K]}};
+  const dogru=async l=>{const f=l==='en'?en:tr,t=base(x.t);for(const p of await Promise.all((x.k==='film'?[...(x.y?[`${t} (${x.y} film)`,`${t} (film, ${x.y})`]:[]),`${t} (film)`,t]:[`${t} (TV series)`,`${t} (dizi)`,t]).map(f))){if(!p)continue;const K=await kunye(l,p,x.k);if(K.kutu&&uyar(K,p))return [p,K]}};
   let E=await enPage(x),e=E&&[E,await kunye('en',E,x.k)];if(e&&!uyar(e[1],E,true))e=null;
   let t=await trPage(x);t=t&&[t,await kunye('tr',t,x.k)];if(t&&!uyar(t[1],t[0],true))t=null;
+  e=e||await dogru('en');t=t||await dogru('tr');
   if(!e&&t){const n=t[0].langlinks?.[0]?.title,p=n&&await en(n);if(p)e=[p,await kunye('en',p,x.k)]}
   if(!e)e=await ara('en');if(!e&&!t)t=await ara('tr');
   if(e&&!t&&(!e[1].dk||!okImg(e[0].thumbnail)))t=await ara('tr');
