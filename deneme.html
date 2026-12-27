@@ -87,16 +87,17 @@ async function kunye(l,p,k){
   const i=s.search(l==='en'?/\b(is|was|are) (an?|the)\b/:/(film|dizi|belgesel|animasyon)[a-zçğıöşü]*(dir|dır|dur|dür|tir|tır)\b/i),giris=i<0?'':low(l==='en'?s.slice(i,i+260).split(/\b(?:films?|series|documentary|sitcom)\b/).slice(0,2).join(' film ')+(/^.{0,160}documentary/i.test(s.slice(i,i+200))?' documentary film':''):s.slice(Math.max(0,i-160),i+20)+' '+al('tür|türü')).replace(/\s+/g,' ');
   const gt=!giris?[]:l==='tr'?Object.keys(TRT).filter(c=>TRT[c].test(giris)):Object.entries(turK(k)).filter(([,[,r]])=>r.test(giris)).map(([c])=>c);
   const f=al('image|resim|poster|afiş|görüntü|film_afişi').replace(/^\s*(?:file|image|dosya|resim)\s*:/i,'').split(/[|\n\]]/)[0].trim();
-  return {s,dk:dk>0&&dk<900?dk:0,by,gt,f:/\.(jpe?g|png|webp|gif|tiff?)$/i.test(f)?f:'',l};
+  const bas=new Set(ham.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/g,'').slice(0,6000).split(l==='en'?/\s(?:is|was|are) (?:an?|the)\s/:/filmi?dir|filmdir|dizisidir|belgesel/)[0].split(/'{2,}|[(){}\[\]|=\n"“”]/).map(norm).filter(Boolean));
+  return {s,bas,dk:dk>0&&dk<900?dk:0,by,gt,f:/\.(jpe?g|png|webp|gif|tiff?)$/i.test(f)?f:'',l};
 }
 const ortak=(a,b)=>{const B=new Set(norm(b).split(' ').filter(w=>w.length>2));return norm(a).split(' ').some(w=>B.has(w))};
 async function derin(x){
   const T=norm(x.t),y=+x.y||0,d={img:'',dk:0,gt:[],by:'',w:'',yr:''};
   const uyar=(K,p,kesin)=>{ /* yıl, yönetmen ve ad tutmalı */
-    if(!K.s)return false;const yy=+year(p.description);
+    if(!K.s||/compan|studio|production house/i.test(p.description||''))return false;const yy=+year(p.description);
     if(y&&(yy?Math.abs(yy-y)>1:![y-1,y,y+1].some(n=>K.s.includes(n))))return false;
     if(x.k==='film'&&x.b&&K.by&&!ortak(x.b,K.by))return false;
-    return kesin||norm(p.title.replace(/\s*\([^)]*\)$/,''))===T||T.length>3&&(' '+norm(K.s)+' ').includes(' '+T+' ');
+    return kesin||norm(p.title.replace(/\s*\([^)]*\)$/,''))===T||K.bas.has(T);
   };
   const ara=async l=>{const P=((await wiki(l,{generator:'search',gsrsearch:`${base(x.t)} ${x.y||''} ${x.k==='film'?'film':l==='en'?'TV series':'dizi'}`,gsrlimit:8})).query?.pages||[]).sort((a,b)=>a.index-b.index);
     for(const p of P){if(p.description?!RX[x.k].test(p.description):l==='en')continue;const K=await kunye(l,p,x.k);if(uyar(K,p))return [p,K]}};
