@@ -405,3 +405,74 @@ c:29:Kürtün|Örümcek Ormanları|Kürtün
 c:29:Torul|Karaca Mağarası
 c:30:Yüksekova|Cilo Dağları|Cilo Dağı
 c:12:Solhan|Yüzen adalar|Solhan
+a:Jet ski|Jet ski|Personal watercraft
+a:Yamaç paraşütü|Yamaç paraşütü|Paragliding
+a:Paraşütle atlama|Paraşütle atlama|Parachuting
+a:Bungee jumping|Bungee jumping|Bungee jumping
+a:Rafting|Rafting|Rafting
+a:Parasailing|Parasailing|Parasailing
+a:Dalış denemesi|Dalış denemesi|Recreational diving
+a:Şnorkel|Şnorkel|Snorkeling
+a:Sörf dersi|Sörf dersi|Surfing
+a:Kano ve kayık|Kano ve kayık|Kayaking
+a:SUP|SUP|Standup paddleboarding
+a:Banana|Banana|Banana boat
+a:Flyboard|Flyboard|Flyboard
+a:Tekne turu|Tekne turu|Gulet
+a:Mavi tur|Mavi tur|Blue Cruise
+a:Yunus izleme|Yunus izleme|Dolphin
+a:Balık tutma|Balık tutma|Angling
+a:Sıcak hava balonu|Sıcak hava balonu|Hot air balloon
+a:Planör|Planör|Gliding
+a:Helikopter turu|Helikopter turu|Helicopter
+a:Zipline|Zipline|Zip line
+a:ATV turu|ATV turu|All-terrain vehicle
+a:Safari|Safari|Safari
+a:Off-road|Off-road|Off-roading
+a:At binme|At binme|Equestrianism
+a:Deve turu|Deve turu|Camel train
+a:Kanyon geçişi|Kanyon geçişi|Canyoning
+a:Kaya tırmanışı|Kaya tırmanışı|Rock climbing
+a:Mağara gezisi|Mağara gezisi|Caving
+a:Kamp|Kamp|Camping
+a:Çadırda konaklama|Çadırda konaklama|Tent
+a:Doğa yürüyüşü|Doğa yürüyüşü|Hiking
+a:Yıldız izleme|Yıldız izleme|Milky Way
+a:Kuzey ışıkları|Kuzey ışıkları|Aurora
+a:Kayak denemesi|Kayak denemesi|Alpine skiing
+a:Snowboard denemesi|Snowboard denemesi|Snowboarding
+a:Buz pateni|Buz pateni|Ice skating
+a:Kızak|Kızak|Sledding
+a:Karting|Karting|Kart racing
+a:Go-kart|Go-kart|Kart racing
+a:Paintball|Paintball|Paintball
+a:Lazer tag|Lazer tag|Laser tag
+a:Kaçış odası|Kaçış odası|Escape room
+a:Bowling|Bowling|Ten-pin bowling
+a:Bilardo|Bilardo|Cue sports
+a:Okçuluk|Okçuluk|Archery
+a:Atış poligonu|Atış poligonu|Shooting range
+a:Simülatör|Simülatör|Flight simulator
+a:Sanal gerçeklik|Sanal gerçeklik|Virtual reality headset
+a:Lunapark|Lunapark|Ferris wheel
+a:Aquapark|Aquapark|Water park
+a:Hamam|Hamam|Çemberlitaş Hamamı
+a:Kaplıca|Kaplıca|Hot spring
+a:Masaj|Masaj|Hot stone massage
+a:Tiyatro|Tiyatro|Theatre
+a:Konser|Konser|Concert
+a:Müzikal|Müzikal|West End theatre
+a:Stand-up|Stand-up|Stand-up comedy
+a:Festival|Festival|Music festival
+a:Opera ve bale|Opera ve bale|Ballet
+a:Dans gösterisi|Dans gösterisi|Contemporary dance
+a:Sergi|Sergi|Art exhibition
+a:Müze gezisi|Müze gezisi|Museum
+a:Stadyumda maç|Stadyumda maç|Stadium
+a:Söyleşi ve imza günü|Söyleşi ve imza günü|Book signing
+a:Sirk|Sirk|Circus
+a:Bağ bozumu|Bağ bozumu|Harvest (wine)
+a:Meyve toplama|Meyve toplama|Fruit picking
+a:Kan bağışı|Kan bağışı|Blood donation
+a:Fidan dikme|Fidan dikme|Tree planting
+a:Dövme yaptırma|Dövme yaptırma|Tattoo artist
