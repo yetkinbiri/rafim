@@ -409,19 +409,19 @@ a:Jet ski|Jet ski|Personal watercraft
 a:Yamaç paraşütü|Yamaç paraşütü|Paragliding
 a:Paraşütle atlama|Paraşütle atlama|Parachuting
 a:Bungee jumping|Bungee jumping|Bungee jumping
-a:Rafting|Rafting|Rafting
+a:Rafting|Rafting|Whitewater~Rafting
 a:Parasailing|Parasailing|Parasailing
 a:Dalış denemesi|Dalış denemesi|Recreational diving
 a:Şnorkel|Şnorkel|Snorkeling
 a:Sörf dersi|Sörf dersi|Surfing
 a:Kano ve kayık|Kano ve kayık|Kayaking
 a:SUP|SUP|Standup paddleboarding
-a:Banana|Banana|Banana boat
+a:Banana|Banana|Banana boat (boat)~Towed water sports~Inflatable boat
 a:Flyboard|Flyboard|Flyboard
 a:Tekne turu|Tekne turu|Gulet
 a:Mavi tur|Mavi tur|Blue Cruise
 a:Yunus izleme|Yunus izleme|Dolphin
-a:Balık tutma|Balık tutma|Angling
+a:Balık tutma|Balık tutma|Fly fishing~Recreational fishing~Fishing rod
 a:Sıcak hava balonu|Sıcak hava balonu|Hot air balloon
 a:Planör|Planör|Gliding
 a:Helikopter turu|Helikopter turu|Helicopter
@@ -435,13 +435,13 @@ a:Kanyon geçişi|Kanyon geçişi|Canyoning
 a:Kaya tırmanışı|Kaya tırmanışı|Rock climbing
 a:Mağara gezisi|Mağara gezisi|Caving
 a:Kamp|Kamp|Camping
-a:Çadırda konaklama|Çadırda konaklama|Tent
+a:Çadırda konaklama|Çadırda konaklama|Campsite~Backpacking (hiking)~Wild camping
 a:Doğa yürüyüşü|Doğa yürüyüşü|Hiking
 a:Yıldız izleme|Yıldız izleme|Milky Way
 a:Kuzey ışıkları|Kuzey ışıkları|Aurora
-a:Kayak denemesi|Kayak denemesi|Alpine skiing
+a:Kayak denemesi|Kayak denemesi|Skiing~Freeskiing~Ski resort
 a:Snowboard denemesi|Snowboard denemesi|Snowboarding
-a:Buz pateni|Buz pateni|Ice skating
+a:Buz pateni|Buz pateni|Ice rink~Figure skating
 a:Kızak|Kızak|Sledding
 a:Karting|Karting|Kart racing
 a:Go-kart|Go-kart|Kart racing
@@ -449,17 +449,17 @@ a:Paintball|Paintball|Paintball
 a:Lazer tag|Lazer tag|Laser tag
 a:Kaçış odası|Kaçış odası|Escape room
 a:Bowling|Bowling|Ten-pin bowling
-a:Bilardo|Bilardo|Cue sports
+a:Bilardo|Bilardo|Eight-ball~Billiard table~Pool (cue sports)~Snooker
 a:Okçuluk|Okçuluk|Archery
 a:Atış poligonu|Atış poligonu|Shooting range
 a:Simülatör|Simülatör|Flight simulator
 a:Sanal gerçeklik|Sanal gerçeklik|Virtual reality headset
 a:Lunapark|Lunapark|Ferris wheel
-a:Aquapark|Aquapark|Water park
+a:Aquapark|Aquapark|Water slide~Water park
 a:Hamam|Hamam|Çemberlitaş Hamamı
 a:Kaplıca|Kaplıca|Hot spring
 a:Masaj|Masaj|Hot stone massage
-a:Tiyatro|Tiyatro|Theatre
+a:Tiyatro|Tiyatro|Proscenium~Auditorium~Theater (structure)
 a:Konser|Konser|Concert
 a:Müzikal|Müzikal|West End theatre
 a:Stand-up|Stand-up|Stand-up comedy
@@ -470,9 +470,9 @@ a:Sergi|Sergi|Art exhibition
 a:Müze gezisi|Müze gezisi|Museum
 a:Stadyumda maç|Stadyumda maç|Stadium
 a:Söyleşi ve imza günü|Söyleşi ve imza günü|Book signing
-a:Sirk|Sirk|Circus
-a:Bağ bozumu|Bağ bozumu|Harvest (wine)
+a:Sirk|Sirk|Trapeze~Acrobatics~Circus
+a:Bağ bozumu|Bağ bozumu|Vineyard~Grape
 a:Meyve toplama|Meyve toplama|Fruit picking
-a:Kan bağışı|Kan bağışı|Blood donation
+a:Kan bağışı|Kan bağışı|Bloodmobile~Blood bank~Apheresis
 a:Fidan dikme|Fidan dikme|Tree planting
 a:Dövme yaptırma|Dövme yaptırma|Tattoo artist
