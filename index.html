@@ -100,7 +100,9 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .on,#rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.on button,#rate button{font-weight:700;font-size:19px;padding:0;min-height:48px;background:var(--linen);border-radius:14px;box-shadow:inset 0 1px 0 #ffffff26}#rate .dolu{background:color-mix(in srgb,var(--act) 30%,var(--linen))}.on [aria-pressed=true],#rate [aria-pressed=true]{background:var(--act);color:var(--on)}
 #puan{width:100%;text-align:start;padding:16px 18px;margin:0 0 12px;display:block;line-height:1.35}#puan b{font:800 clamp(28px,8.4vw,38px)/1.15 var(--f);letter-spacing:-.03em;display:block}#puan .bar{margin:12px 0 7px}#puan .us{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--act)}
 .pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}.pt:last-child{border:0}.pt>b{font-size:18px;white-space:nowrap}.pt .meta,.pt .bar{grid-column:1/-1;margin:0}
-.roz{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.roz:last-child{border:0}.roz .mk{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--linen);color:#85858e}.roz.ok .mk{background:linear-gradient(155deg,color-mix(in srgb,var(--act) 55%,#fff),var(--act) 50%,color-mix(in srgb,var(--act) 60%,#000));color:var(--on);box-shadow:var(--ust),0 8px 16px -8px var(--act)}.roz svg{width:26px;height:26px}.roz strong{display:block;font-weight:600;line-height:1.25}
+.rzg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;margin-top:10px}.rzk{display:grid;justify-items:center;align-content:start;text-align:center;padding:4px 2px;gap:2px;min-width:0}.rzk svg{width:88px;height:88px;max-width:100%}.rzk.ok svg,.rz1.ok svg{filter:drop-shadow(0 10px 10px #0009)}.rzk b{font-weight:700;font-size:14.5px;line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.rzk:not(.ok) b{color:var(--mute)}.rzk .meta{margin:0;font-size:13px}.rzk .bar{width:64px;height:5px;margin:4px 0 0;display:block}.rzk .bar i{display:block}
+.rzu{margin-top:14px}.rzu b{font:800 44px/1 var(--f);letter-spacing:-.03em}.rzu small{font-size:24px;color:var(--mute)}.rzu .meta{display:block;margin-top:6px}.rz1{display:grid;justify-items:center;text-align:center;margin-top:14px}.rz1 svg{width:min(210px,56vw);height:auto}.rz1 h3{font-size:26px!important;font-weight:800;margin:14px 0 4px!important}.rz1 p{margin:0 0 4px;line-height:1.4}.rzb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}.rzb>div{display:grid;justify-items:center;text-align:center;padding:12px 4px;border-radius:16px;background:var(--field)}.rzb svg{width:56px;height:56px}.rzb b{margin-top:6px}.rzb .meta{margin:0;font-size:13px}
+#kut{inset:0;margin:auto;width:min(340px,88vw);height:max-content;max-height:92dvh;border-radius:28px;padding:22px 20px 18px;text-align:center;overflow:auto;box-shadow:inset 0 0 0 1px #ffffff24,0 40px 80px -20px #000}#kut::backdrop{background:#000b}#kut .main,#kut .next{width:100%;min-height:52px;border-radius:26px;margin-top:10px}#kut .main{margin-top:20px}#kut .rz1 svg{animation:rzg .7s cubic-bezier(.2,1.500,.4,1) both}.kon{position:absolute;inset:0;overflow:hidden;pointer-events:none}.kon i{position:absolute;top:-14px;left:var(--x);width:8px;height:13px;border-radius:2px;opacity:0;animation:kon 2.200s var(--d) ease-in both}@keyframes kon{0%{opacity:1}100%{opacity:0;transform:translateY(430px) rotate(var(--r))}}@keyframes rzg{0%{transform:scale(.3) rotate(-24deg);opacity:0}100%{transform:none;opacity:1}}
 .fot{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.fot button{flex:none;width:104px;height:104px;padding:0;border-radius:14px;overflow:hidden;background:var(--linen)}.fot img{width:100%;height:100%;object-fit:cover;display:block}.fot .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act);font-weight:600;font-size:14px;line-height:1.25;padding:6px}
 .deg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}.deg span{border-radius:14px;background:var(--field);text-align:center;padding:10px 3px;font-size:13.5px;line-height:1.25;color:var(--mute)}.deg b{display:block;font-size:18px;line-height:1.25}.deg .ok{background:var(--act);color:var(--on)}
 #ftv{position:fixed;inset:0;z-index:5;background:#000e;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));gap:12px}#ftv img{width:100%;height:100%;object-fit:contain}#ftv .acts button{background:#fff2;color:#fff;font-weight:700;min-height:50px;border-radius:25px}
@@ -216,6 +218,8 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
   <button id="t-ben"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/></svg>Profil</button>
 </div></nav>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="mtd"></defs></svg>
+<dialog id="kut" aria-label="Yeni rozet"></dialog>
 <dialog id="dlg" aria-label="Ekle">
   <div class="pane" id="ara">
     <div class="hd"><button type="button" id="close">Kapat</button><h2>Ekle</h2></div>
@@ -545,7 +549,7 @@ async function temaSec(id){
 const metin=v=>typeof v==='string'?v:'';const P0={anl:[],ft:[],kt:[],yazar:[],yonetmen:[],hobi:[],kol:[],takip:[]};let prof={...P0,...LS.get('raf-profil',{})};for(const k of ['hobi','kol','takip','anl'])if(!Array.isArray(prof[k]))prof[k]=[];prof.ad=metin(prof.ad);prof.soz=metin(prof.soz);prof.foto=metin(prof.foto);prof.anlE=prof.anlE?1:0;
 const ETA={ft:['Favori film türlerim','Film türü ekle','film'],kt:['Favori kitap türlerim','Kitap türü ekle','kitap'],yazar:['Favori yazarlarım','Yazar ekle','kitap'],yonetmen:['Favori yönetmenlerim','Yönetmen ekle','film']};
 const etAd=(t,v)=>t==='ft'||t==='kt'?turK(ETA[t][2])[v]?.[0]||'':v;
-const profKaydet=()=>{try{LS.set('raf-profil',prof)}catch(e){toast(fail(e))}};
+const profKaydet=()=>{try{LS.set('raf-profil',prof);rozSor()}catch(e){toast(fail(e))}};
 const etiketler=()=>`<section class="gor">${Object.entries(ETA).map(([t,[b,e]])=>`<h2>${b}</h2><div class="chips">${prof[t].map(v=>`<button data-et="${esc(t+'|'+v)}">${esc(etAd(t,v))}</button>`).join('')}<button class="art" data-etk="${t}">+ ${e}</button></div>`).join('')}</section>`;
 /* etiket penceresi: v yoksa seçme, v varsa o türün veya kişinin sayfası */
 let etS=null,etT;
@@ -816,7 +820,7 @@ function oyOner(){
 }
 const etkT=x=>x?.tip==='aktivite'?ETK[x.tr]?x.tr:!x.tr&&ETK[x.ad]?x.ad:'':'';
 const temizGezi=(id,x)=>{if(!x||typeof x!=='object'||id.length>120||!/^[uicstkdxym]:/.test(id))return;const y={};for(const k of ['g','l','f'])if(+x[k]>0)y[k]=+x[k];if(+x.p>0)y.p=Math.min(10,+x.p|0);if(x.n)y.n=String(x.n).slice(0,2000);if(id[0]==='x'){if(!x.ad||!GT[x.tip])return;y.ad=String(x.ad).slice(0,80);y.tip=x.tip;if(x.ul)y.ul=String(x.ul).slice(0,2);if(x.il)y.il=String(x.il).slice(0,2);if(x.ic)y.ic=String(x.ic).slice(0,80);if(x.sh)y.sh=String(x.sh).slice(0,80);if(x.o)y.o=String(x.o).slice(0,30);for(const k of ['hb','tr','d','md','sr','sn','yl','yz'])if(x[k])y[k]=String(x[k]).slice(0,40);if(Array.isArray(x.du))y.du=x.du.filter(d=>typeof d==='string'&&d.length<60&&/^(-|[uicstkdm]:)/.test(d)).slice(0,40)}return y};
-const gezKaydet=()=>{try{LS.set('raf-gezi',gezi);return true}catch(e){toast(fail(e))}};
+const gezKaydet=()=>{try{LS.set('raf-gezi',gezi);rozSor();return true}catch(e){toast(fail(e))}};
 async function yerYukle(){
   if(yerDurum==='ok'||yerDurum==='yük')return;yerDurum='yük';
   try{
@@ -1269,9 +1273,10 @@ function yerAra(q,tip,b){
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
-  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','hobi','etiket','kim','tur','kart'].includes(o.s);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
+  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','rozet','roz1','hobi','etiket','kim','tur','kart'].includes(o.s);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
   if(!Y){$('gyt').textContent='Gezdim';l.innerHTML=`<p class="meta">${yerDurum==='hata'?'Liste açılamadı. İnternetini kontrol edip tekrar dene.':'Liste açılıyor…'}</p>`;return}
   if(o.s==='puan'){$('gyt').textContent='Puanım';return puanCiz(l)}
+  if(o.s==='rozet')return rozCiz(o,l);if(o.s==='roz1')return roz1Ciz(o,l);
   if(o.s==='bul')return bulCiz(l);
   if(o.s==='anl')return anlCiz(l);
   if(o.s==='hobi')return hobiCiz(o,l);
@@ -1360,7 +1365,7 @@ $('gyl').addEventListener('click',e=>{
   if(D.id){const x=byId(D.id);if(x){if(!KTUR)gyY=[];openForm(x)}return}
   if(D.du){const x=gezi[o.id],L=rotaL(x),A=rotaS(x),v=D.du==='*'?[...L]:A.includes(D.du)?A.filter(d=>d!==D.du):[...A,D.du],e=puanlar().top;gezYaz(o.id,{du:v.length?v:['-']});const f=puanlar().top-e;gyTaze();if(f>0)toast(`Haritana işlendi, +${say(f)} puan`);return}
   if(D.tu){if(b.disabled)return;l_(true);return turCevap(D.tu).finally(()=>l_(false))}
-  if(D.kp)return kartPay();
+  if(D.kp)return kartPay();if(D.rk)return rozPay(D.rk);if(D.rp)return rozOne(D.rp);
   if(D.an||D.anb)return anlYaz(D.an||D.anb,!!D.anb);
   if(D.oy){const x=OYN[+D.oy];gezYaz(o.id,{ad:x.a,tr:x.t,yz:x.y});return gyTaze()}
   if('hd' in D||D.ht||D.hm){const x=gezi[o.id];gezYaz(o.id,'hd' in D?(isKol(x.hb)?{d:D.hd,...(D.hd==='e'?{g:0,l:Date.now()}:{g:x.g||Date.now(),l:0})}:{d:D.hd}):D.ht?{tr:x.tr===D.ht?'':D.ht}:{md:x.md===D.hm?'':D.hm});return gyTaze()}
@@ -1696,7 +1701,7 @@ function anaSayfa(){
    +(son.length?`<section class="sira"><h2 style="margin:0 0 8px">Son eklediklerim</h2><div class="strip">${son.map(a=>a[1]()).join('')}</div></section>`:'')
    +(W.length?sira('Sırada bekleyenler',W.map(x=>tile(x)).join(''),'data-tum="liste"'):'')+yedekNot();
 }
-const sat=(ad,alt,h)=>`<button class="sat" ${h}><b>${ad}</b><span>${alt}</span></button>`;
+const sat_=(ad,alt,h)=>sat(ad,alt,h),sat=(ad,alt,h)=>`<button class="sat" ${h}><b>${ad}</b><span>${alt}</span></button>`;
 function arsiv(){
   const w=items.filter(x=>x.status==='liste').length,f=items.filter(x=>x.fav).length+gezL('f').length;
   return `<button class="arab" data-gy="${gyV({s:'bul'})}">Kayıtlarımda ara</button><div class="krt">${alanlar().map(alanT).join('')}</div>${sat('Sırada bekleyenler',w?say(w):'','data-tum="liste"')}${sat('Favorilerim',f?say(f):'','data-bol="fav"')}`;
@@ -1744,6 +1749,7 @@ function profilim(){
   return `<button class="kim" data-gy="${gyV({s:'kim'})}">${avatar()}<span><b>${esc(ad||'Adını ekle')}</b><span>${esc(prof.soz||'Dokun, kendini birkaç kelimeyle anlat')}</span></span></button>
   <div class="oz"><span><b>${say(n('film')+n('dizi'))}</b>film ve dizi</span><span><b>${say(n('kitap'))}</b>kitap</span><span><b>${S?say(S.il):Object.keys(gezi).length?'…':0}</b>il</span></div>
   ${puanKart()}
+  ${rozProfil()}
   <section class="sira"><button class="bas" data-gy="${gyV({s:'anl'})}"><h2>Beni anlatanlar</h2><span style="margin-inline-start:auto;color:var(--act);font-weight:600;font-size:15px">Düzenle</span></button><div class="strip">${M.map(anlT).join('')}<button class="tile plus" data-gy="${gyV({s:'anl'})}"><span class="po" aria-hidden="true">+</span><b>Ekle</b></button></div></section>
   <div style="margin-top:14px">${sat('Kartımı paylaş','',`data-gy="${gyV({s:'kart'})}"`)}${sat('İstatistiklerim','','data-bol="ist"')}${sat('Ayarlar','Tema, yedek','data-bol="yed"')}</div>`;
 }
@@ -1775,10 +1781,152 @@ $('dig').addEventListener('click',e=>{
 function ekAc(o){geriAra=true;gyY=[];$('gys').value=o.q||'';gyAc(o)}
 /* ---- Puanlar: her şey kayıtlardan hesaplanır, ayrıca saklanmaz ---- */
 const PU={film:5,dizi:15,kitap:30,sayfa:20,ulke:100,il:30,ilce:10,sehir:25,tarih:15,koy:15,deniz:10,yemek:5,mekan:8,semt:3,atolye:15,aktivite:10,hobi:5,esya:3,parca:2,yaris:15,ma:30,mg:20,mb:15,mk:5,kendi:2,oy:1,not:3,yoy:2,yno:5,yft:5,yuc:8};
-const SEV=[[0,'İlk İlmek'],[250,'Çırak'],[1000,'Kalfa'],[3000,'Usta'],[7000,'Nakkaş'],[15000,'Baş Nakkaş']];
-const ROZ=[['film','film',100,'100 film',100],['film','film',500,'500 film',300],['film','film',1000,'1000 film',500],['dizi','dizi',50,'50 dizi',150],['kitap','kitap',10,'10 kitap',100],['kitap','kitap',50,'50 kitap',400],['kitap','kitap',100,'100 kitap',800],
-['film','il',10,'10 il gezdin',100],['film','il',40,'40 il gezdin',400],['film','il',81,'81 ilin hepsi',1500],['dizi','ulke',5,'5 ülke',200],['dizi','ulke',20,'20 ülke',800],['kitap','tarih',10,'10 tarihi yer',100],['kitap','koy',10,'10 koy ve plaj',100],
-['dizi','yemek',50,'50 lezzet',100],['dizi','yemek',200,'200 lezzet',500],['film','yil',20,'20 ilin lezzeti',200],['film','yil',81,'81 ilin lezzeti',1000],['kitap','mekan',25,'25 mekân',100],['dizi','foto',10,'10 fotoğraflı yer',100],['film','tam',25,'25 tam değerlendirme',250],['kitap','atolye',5,'5 workshop',100],['dizi','aktivite',10,'10 aktivite',150],['kitap','atolye',20,'20 workshop',400],['film','yaris',5,'5 yarış veya etkinlik',100],['film','yaris',25,'25 yarış veya etkinlik',300],['film','madalya',10,'10 madalya',200],['dizi','parca',25,'25 koleksiyon parçası',100],['dizi','parca',100,'100 koleksiyon parçası',300]];
+const SEV=[[0,'İlk İlmek'],[250,'Çırak'],[1000,'Kalfa'],[3000,'Usta'],[7000,'Nakkaş'],[15000,'Baş Nakkaş'],[30000,'Büyük Usta'],[60000,'Efsane']];
+/* ---- Rozetler: kimlik|bölüm|simge|ad|nasıl kazanılır|sayaç|bronz:puan,gümüş:puan,altın:puan. Bölüm g gizlidir, kazanılana kadar adı görünmez ---- */
+const RB={i:['İzledim','#7d2438'],o:['Okudum','#7a551c'],z:['Gezdim','#1d5a78'],t:['Tattım','#a3461c'],y:['Yaptım','#2a6a45'],a:['Anılarım','#5b3a8c'],g:['Gizli rozetler','#2c2f45']};
+const ROZ=`sinema|i|klaket|Sinema Tutkunu|Film izle|film|100:100,500:300,1000:500
+dizi|i|tv|Bir Bölüm Daha|Dizi bitir|dizi|10:50,50:150,150:400
+yonetmen|i|megafon|Yönetmen Avcısı|Aynı yönetmenin filmlerini izle|yonet|5:50,10:150,20:400
+tur|i|maske|Tür Gezgini|Farklı türlerden film veya dizi izle|tur|6:50,10:150,15:400
+zaman|i|saat|Zaman Yolcusu|Farklı on yıllardan film izle|onyil|4:50,6:150,8:400
+eski|i|makara|Siyah Beyaz Ruhu|1960’tan önce çekilmiş film izle|eski|1:50,5:150,15:400
+uzun|i|koltuk|Koltuğa Yapışan|Üç saat ve üzeri film izle|uzun|1:50,5:150,15:400
+korku|i|hayalet|Işıkları Açma|Korku filmi veya dizisi izle|korku|10:50,30:150,75:400
+komedi|i|gulen|Kahkaha Tufanı|Komedi izle|komedi|25:50,75:150,150:400
+belgesel|i|goz|Gerçeğin Peşinde|Belgesel izle|belgesel|3:50,15:150,40:400
+cizgi|i|firca|Çizgilerin Dünyası|Animasyon izle|cizgi|10:50,30:150,75:400
+kitap|o|kitap|Kitap Kurdu|Kitap bitir|kitap|10:100,50:400,100:800
+yazar|o|tuy|Yazarın Dostu|Aynı yazarın kitaplarını oku|yazar|3:50,6:150,12:400
+tugla|o|tugla|Tuğla Gibi|600 sayfa ve üzeri kitap bitir|tugla|1:50,5:150,15:400
+sayfa|o|sayfa|Sayfa Denizi|Toplam sayfa oku|sayfa|2500:50,10000:150,30000:400
+raf|o|raf|Karışık Raf|Farklı türlerden kitap oku|ktur|3:50,6:150,10:400
+il|z|pin|İl İl Türkiye|Türkiye’nin illerini gez|il|10:100,40:400,81:1500
+bolge|z|parca|Yedi Bölge|Her coğrafi bölgeden en az bir il gez|bolge|3:50,5:150,7:400
+ilce|z|tabela|Sapa Yolların İnsanı|İlçe gez|ilce|25:50,100:150,300:600
+semt|z|lamba|Sokak Sokak|Semt gez|semt|10:50,40:150,100:400
+ulke|z|dunya|Dünya Gezgini|Ülke gez|ulke|5:200,20:800,50:2000
+sehir|z|bina|Şehirden Şehre|Yurt dışında şehir gez|sehir|10:50,30:150,75:400
+kita|z|ucak|Kıtadan Kıtaya|Yurt dışında farklı kıtalara ayak bas|kita|2:50,3:150,5:600
+balkan|z|kopru|Balkan Turu|Balkan ülkelerini gez|balkan|3:50,6:150,10:400
+tarih|z|sutun|Geçmişe Yolculuk|Tarihi yer gez|tarih|10:100,40:200,100:400
+koy|z|dalga|Mavi Yolcu|Koy ve plaj gör|koy|10:100,30:200,75:400
+deniz|z|capa|Dört Deniz|Karadeniz, Marmara, Ege ve Akdeniz’i işaretle|deniz4|2:50,3:100,4:200
+yemek|t|tabak|Gurme|Yeni lezzet tat|yemek|50:100,200:500,500:1000
+yore|t|kazan|Anadolu Sofrası|Farklı illerin lezzetini tat|yil|20:200,50:400,81:1000
+mutfak|t|cubuk|Dünya Mutfağı|Farklı ülkelerin lezzetini tat|mutfak|5:50,10:150,25:400
+corba|t|kase|Çorba Ustası|Çorba iç|kc|10:50,25:150,50:400
+tatli|t|dondurma|Tatlıya Yer Var|Tatlı ye|kt|10:50,30:150,75:400
+sokak|t|simit|Ayaküstü|Sokak lezzeti tat|ks|5:50,15:150,40:400
+mangal|t|sis|Mangal Başı|Et ve kebap ye|ke|10:50,30:150,60:400
+icecek|t|bardak|Bardak Bardak|Farklı içecek iç|ki|10:50,30:150,75:400
+hertelden|t|kareler|Her Telden|Farklı türlerden lezzet tat|kturu|5:50,8:150,10:400
+mekan|t|catal|Masa Lütfen|Restoran, kafe ve bara git|mekan|25:100,100:250,250:500
+aktivite|y|simsek|Denemeye Var|Aktivite yap|aktivite|10:150,25:250,50:500
+su|y|damla|Su Kuşu|Suda geçen aktivite yap|asu|3:50,6:150,10:400
+dag|y|dag|Zirve Yolu|Doğada geçen aktivite yap|adag|3:50,8:150,15:400
+sahne|y|perde|Perde Açılıyor|Tiyatro, konser ve gösteriye git|asahne|3:50,10:150,25:400
+atolye|y|el|El Emeği|Workshop’a katıl|atolye|5:100,20:400,50:800
+hobi|y|yildiz|Çok Yönlü|Hobi ve koleksiyon ekle|hobi|3:50,6:150,10:300
+yaris|y|bayrak|Yarış Ruhu|Yarış veya hobi etkinliğine katıl|yaris|5:100,25:300,50:600
+madalya|y|kupa|Kürsü|Madalya kazan|madalya|1:50,10:200,30:500
+parca|y|kup|Koleksiyoner|Koleksiyonuna parça ekle|parca|25:100,100:300,300:600
+dolu|a|daire|Dolu Dolu|Farklı bölümlere kayıt ekle|alan|3:50,4:100,5:200
+foto|a|kamera|Kadrajımda|Yerlerine fotoğraf ekle|foto|10:100,40:250,100:500
+tam|a|tik|Eksiksiz|Bir yere puan, yorum ve fotoğrafın üçünü de ekle|tam|25:250,75:400,200:800
+yorum|a|balon|Söyleyecek Sözüm Var|En az 20 harflik yorum yaz|nt|10:50,50:150,200:400
+puanla|a|on|Not Defteri|Kayıtlarına puan ver|oy|50:50,250:150,1000:400
+favori|a|kalp|Kalpten|Favorilerini seç|fav|10:50,25:150,50:300
+g1|g|asagi|Acımasız|Bir filme 10 üzerinden 1 verdin|g1|1:100|Her film sevilmek zorunda değil.
+g2|g|tac|Kusursuz On|On ayrı kayda tam puan verdin|g2|1:100|Bazı şeyler tam puanı hak eder.
+g3|g|ay|Gece Kuşu|Gece 2 ile 5 arasında kayıt ekledin|g3|1:100|Herkes uyurken buradaydın.
+g4|g|takvim|Yeni Sayfa|Yılın ilk günü kayıt ekledin|g4|1:100|Yılın bir günü diğerlerinden özel.
+g5|g|ikili|Önce Kitabı|Aynı eserin hem kitabını hem filmini bitirdin|g5|1:100|Bir hikâyeyi iki kez yaşa.
+g6|g|kule|Bin Sayfa|1000 sayfa ve üzeri bir kitap bitirdin|g6|1:100|Sabır isteyen bir okuma.
+g7|g|oklar|Bir Uçtan Bir Uca|Hem Edirne’yi hem Kars’ı gezdin|g7|1:100|Haritanın iki ucu.
+g8|g|fincan|Kırk Yıl Hatırı|Türk kahvesi içtin|g8|1:100|Küçük bir fincan, uzun bir hatır.
+g9|g|palmiye|Dünyanın Öbür Ucu|Okyanusya’ya gittin|g9|1:100|Orada mevsimler ters.
+g10|g|harf|Alfabe Çorbası|Yirmi farklı harfle başlayan film ve dizi izledin|g10|1:100|Adlarının ilk harfine bak.`.split('\n').map(l=>{const [id,b,ik,ad,ac,k,t,ip]=l.split('|');return {id,b,ik,ad,ac,k,T:t.split(',').map(x=>x.split(':').map(Number)),ip}});
+const KDM=['','Bronz','Gümüş','Altın'],kdmT=x=>x.b==='g'?x.t?3:0:x.t;
+/* 24×24 çizgi simgeler */
+const RI={klaket:'M4 10h16v10H4zM4 10l1-4 15-3 .600 3.500zM9 5.500l2 3.600M14 4.300l2 3.600',tv:'M3 7h18v12H3zM8 3l4 4 4-4M10.500 10.500v5l4-2.500z',megafon:'M4 10v4h3l9 5V5l-9 5zM8 14l1.500 6h2.500M19 9.500v5',maske:'M4 5c5 2 11 2 16 0 0 8-2 14-8 15C6 19 4 13 4 5zM8 10.500h2M14 10.500h2M9 14.500c2 2 4 2 6 0',saat:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500V12l3 2.500',makara:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v.100M12 17v.100M7 12h.100M17 12h.100M12 12h.100M14 21h7',koltuk:'M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M3.500 11.500a2 2 0 0 1 3.500 1.300V15h10v-2.200a2 2 0 0 1 3.500-1.300V18h-17zM6 18v2.500M18 18v2.500',hayalet:'M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.200 2L12 18l-2.300 2-2.200-2zM9.500 11h.100M14.500 11h.100',gulen:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 13c1.500 5 7.500 5 9 0zM9 9h.100M15 9h.100',goz:'M2.500 12c5-8 14-8 19 0-5 8-14 8-19 0zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',firca:'M4 20c0-3 1-5 4-5 2 0 3 3 1 4.500C8 20.500 6 20 4 20zM10 15l9.500-11 .800.800L11 16',kitap:'M12 6.500C9 4.500 6 4.500 3 5.500V19c3-1 6-1 9 1 3-2 6-2 9-1V5.500c-3-1-6-1-9 1zM12 6.500V20',tuy:'M5 20C6 11 11 5 20 4c0 8-5 12-12 12M5 20c3-5 6-8 10-11',tugla:'M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 9.700v4.600M9 14.300V19',sayfa:'M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4',raf:'M4 4v16M20 4v16M4 19h16M7 19V8h3v11M10 19V6h3v13M14 19l2-10 3 .600L17.500 19',pin:'M12 21c-5-6-7-8.500-7-11.500a7 7 0 0 1 14 0C19 12.500 17 15 12 21zM12 7a2.600 2.600 0 1 0 0 5.200A2.600 2.600 0 0 0 12 7z',parca:'M4 8h4.500a2 2 0 1 1 3.500 0H17v4.500a2 2 0 1 1 0 3.500V20H4z',tabela:'M12 3v18M12 5h6l2.500 2.500L18 10h-6M12 12H6l-2.500 2.500L6 17h6',lamba:'M12 21V9M9 21h6M8 9h8l-1.500-5h-5zM5 12l1.500-1M19 12l-1.500-1',dunya:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',bina:'M4 20V10h6v10M10 20V4h6v16M16 20v-8h4v8M2.500 20h19M13 8v.100M13 12v.100M13 16v.100',ucak:'M3 14l18-9-6 15-3.500-6zM11.500 14L21 5',kopru:'M2.500 9h19M4 9v10M20 9v10M7 19a5 6 0 0 1 10 0M4 19h3M17 19h3',sutun:'M4 6l8-3 8 3zM5 20h14M7 9v8M12 9v8M17 9v8M4 9h16M5.500 17h13',dalga:'M2.500 9c3-3 5-3 7.500 0s5 3 11.500-1M2.500 14c3-3 5-3 7.500 0s5 3 11.500-1M2.500 19c3-3 5-3 7.500 0s5 3 11.500-1',capa:'M12 7v14M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 10h8M4 13c0 5 4 8 8 8s8-3 8-8M4 13l-1.500 2.500M4 13l2.500 1.500M20 13l1.500 2.500M20 13l-2.500 1.500',tabak:'M3 17h18M4.500 17a7.500 7.500 0 0 1 15 0M12 9.500V7M10.500 6.500h3M6 20h12',kazan:'M4 10h16l-1.500 9h-13zM2.500 10h19M9 6.500c-1-1.500 1-2 0-3.500M14 6.500c-1-1.500 1-2 0-3.500',cubuk:'M3 12h18c0 5-3 8-6 8.500H9C6 20 3 17 3 12zM9 9l9-6M12 9.500L21 5.500',kase:'M3 11h18c0 5-3 8-6.500 8.500h-5C6 19 3 16 3 11zM9 8c-1.500-2 1-2.500 0-5M14 8c-1.500-2 1-2.500 0-5',dondurma:'M7 11a5 5 0 1 1 10 0M6 11h12l-6 10zM9.500 11l4 7',simit:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 8l.100.100M17 9l.100.100M7.500 15.500l.100.100M16 16l.100.100M12 6h.100',sis:'M3.500 20.500l17-17M8 12l4 4-2.500 2.500-4-4zM12.500 7.500l4 4L14 14l-4-4zM17 3.500l3.500 3.500',bardak:'M6 4h12l-1.500 16h-9zM6.800 10h10.500M14 4l2-2.500',kareler:'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z',catal:'M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 21V3c-3 2-3.500 6-3.500 10H17',simsek:'M13 2.500L5 13.500h6l-1 8 8.500-12h-6z',damla:'M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3zM9 15a3 3 0 0 0 3 3',dag:'M2.500 19L9 7l4 7 2.500-4 6 9zM7 11l2 1.500L11 11',perde:'M3 4h18M4 4c0 8 0 12 1 16 3-2 5-7 5-16M20 4c0 8 0 12-1 16-3-2-5-7-5-16',el:'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V14c0 4-2 7-5.500 7-3 0-4.500-2-7-6.500-.800-1.500 1-2.800 2.200-1.500z',yildiz:'M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.800z',bayrak:'M5 21V4h14l-3 4.500 3 4.500H5',kupa:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v3M8 20.500h8M9.500 18h5',kup:'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',daire:'M12 3.500l8 6-3 10H7l-3-10zM12 3.500V13M20 9.500L12 13M17 19.500L12 13M7 19.500l5-6.500M4 9.500l8 3.500',kamera:'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',tik:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 12.500l3 3 6-6.500',balon:'M4 4.500h16V16h-8l-4.500 4.500V16H4zM8 9h8M8 12h5',on:'M6 8l3-2v12M15.500 6c-4 0-4 12 0 12s4-12 0-12z',kalp:'M12 20C5 15 3 12 3 8.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.700C21 12 19 15 12 20z',asagi:'M8 4h8.500l2.500 9h-6l1 6.500-2 .500L8 13zM8 4H4.500v9H8',tac:'M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16',ay:'M19 15A8.500 8.500 0 1 1 10 4a7 7 0 0 0 9 11zM17 5v3M15.500 6.500h3',takvim:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M11 13l1.500-1v5.500',ikili:'M3 5h8v14H3zM13 8h8v8h-8zM16 10.500v3l2.500-1.500zM5.500 9h3M5.500 12h3',kule:'M5 18h14v3H5zM7 14h12v4H7zM5 10h12v4H5zM8 6h11v4H8zM6 3h11v3H6z',oklar:'M3 12h18M7 7.500L2.500 12 7 16.500M17 7.500l4.500 4.500-4.500 4.500',fincan:'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M4 21.500h12M9 6c-1-1.500 1-2 0-3.500',palmiye:'M12 21c0-5-.500-8 1-12M13 9c-2-4-6-4-8-1 3-.500 5 0 8 1zM13 9c0-4 4-6 7-3-3 0-5 1-7 3zM13 9c3-1 6 1 6 5-1.500-2.500-3-4-6-5zM13 9c-3 0-5 2-5 5M5 21h14',harf:'M4 19L9.500 5 15 19M6 14h7M17 12.500h3.500L17 19h4'};
+const RS_=(()=>{const cok=(n,r,d=0)=>'M'+Array.from({length:n},(_,i)=>{const a=(i/n*360+d-90)*Math.PI/180,q=Array.isArray(r)?r[i%r.length]:r;return `${(50+q*Math.cos(a)).toFixed(1)} ${(50+q*Math.sin(a)).toFixed(1)}`}).join('L')+'Z';
+  return {i:'M50 6a44 44 0 1 0 0 88 44 44 0 0 0 0-88z',o:cok(8,42,22.5),z:cok(6,43),t:cok(28,[44,40]),y:'M50 7l36 10v32c0 22-15 36-36 44-21-8-36-22-36-44V17z',a:cok(10,42),g:cok(16,[45,37])}})();
+const MTL={0:['#4a4a52','#34343b','#26262b'],1:['#ffd2ac','#c07a45','#6a3517'],2:['#ffffff','#b4becd','#667184'],3:['#fff3b8','#f3b531','#93600a']};
+const mtDef=t=>`<linearGradient id="mt${t}" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${MTL[t][0]}"/><stop offset=".5" stop-color="${MTL[t][1]}"/><stop offset="1" stop-color="${MTL[t][2]}"/></linearGradient>`;
+function madalyon(x,t=kdmT(x),tek){
+  const S=RS_[x.b],giz=x.b==='g'&&!x.t,c=t?RB[x.b][1]:'#1f1f24',d=RI[giz?'':x.ik];
+  return `<svg ${tek?'xmlns="http://www.w3.org/2000/svg" width="600" height="600" ':''}viewBox="0 0 100 100" aria-hidden="true">${tek?`<defs>${mtDef(t)}</defs>`:''}<path d="${S}" fill="url(#mt${t})" stroke="url(#mt${t})" stroke-width="6" stroke-linejoin="round"/><g transform="translate(50 50) scale(.8) translate(-50 -50)"><path d="${S}" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="${S}" fill="none" stroke="#fff" stroke-opacity="${t?.32:.1}" stroke-width="1.500" stroke-dasharray="3.500 3" stroke-linejoin="round" transform="translate(50 50) scale(.9) translate(-50 -50)"/></g>${t?'<path d="M18 34Q32 12 60 11" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" stroke-linecap="round"/>':''}${giz?'<text x="50" y="62" text-anchor="middle" font-size="36" font-weight="800" font-family="system-ui,sans-serif" fill="#77777f">?</text>':`<g transform="translate(50 50) scale(1.75) translate(-12 -12)" fill="none" stroke="${t?MTL[t][0]:'#77777f'}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></g>`}</svg>`;
+}
+$('mtd').innerHTML=[0,1,2,3].map(mtDef).join('');
+/* sayaçlar */
+const BOLGE=(()=>{const m={};['10,11,16,17,22,34,39,41,54,59,77','03,09,20,35,43,45,48,64','01,07,15,31,32,33,46,80','06,18,26,38,40,42,50,51,58,66,68,70,71','05,08,14,19,28,29,37,52,53,55,57,60,61,67,69,74,78,81','04,12,13,23,24,25,30,36,44,49,62,65,75,76','02,21,27,47,56,63,72,73,79'].forEach((l,i)=>l.split(',').forEach(k=>m[k]=i));return m})(),BALKAN=new Set('GR,BG,MK,AL,ME,RS,BA,XK,HR,RO,SI'.split(','));
+function rozSay(n,S){ /* n: puanlar() içindeki sayılar; eksik olanları ekler */
+  const yo={},ya={},tu=new Set(),kt=new Set(),oy=new Set(),hf=new Set(),A={film:new Set(),kitap:new Set()},Z=[],s={eski:0,uzun:0,korku:0,komedi:0,belgesel:0,cizgi:0,tugla:0,sayfa:0,fav:0,g1:0,g6:0,on:0},say=(m,v)=>{for(const a of String(v||'').split(/,|&| ve /)){const k=norm(a.trim());if(k.length>3)m[k]=(m[k]||0)+1}};
+  for(const x of items){if(x.at)Z.push(x.at);if(x.fav>0)s.fav++;if(x.status!=='bitti')continue;if(x.puan>=10)s.on++;
+    if(x.kind==='kitap'){say(ya,x.by);(x.gt||[]).forEach(g=>kt.add(g));const p=x.p2|0;s.sayfa+=Math.min(1500,p);if(p>=600)s.tugla++;if(p>=1000)s.g6=1;A.kitap.add(norm(x.title));continue}
+    (x.gt||[]).forEach(g=>{tu.add(g);const k={h:'korku',k:'komedi',o:'belgesel',n:'cizgi'}[g];if(k)s[k]++});const h=String(x.title||'').trim()[0];if(h&&/\p{L}/u.test(h))hf.add(h.toLocaleUpperCase('tr'));
+    if(x.kind==='film'){say(yo,x.by);A.film.add(norm(x.title));const y=parseInt(x.yr);if(y>1880){oy.add(y/10|0);if(y<1960)s.eski++}if(x.dk>=180)s.uzun++;if(x.puan===1)s.g1=1}}
+  const bo=new Set(),ki=new Set(),mu=new Set(),kd=new Set(),K={},D=new Set();let bl=0,as=0,ad=0,ah=0,oc=0;
+  for(const id in gezi){const x=gezi[id];if(x.f)s.fav++;if(x.g)Z.push(x.g);if(x.g&&x.p>=10)s.on++}
+  for(const id of S){const p=yer(id);if(!p)continue;
+    if(p.tip==='il')bo.add(BOLGE[p.il]);else if(p.tip==='ulke'){if(p.ul!=='TR')ki.add(p.ust);if(BALKAN.has(p.ul))bl++}
+    else if(p.tip==='deniz'){if(/^(Karadeniz|Marmara Denizi|Ege Denizi|Akdeniz)$/.test(p.ad))D.add(p.ad)}
+    else if(p.tip==='yemek'){if(p.kat){K[p.kat]=(K[p.kat]||0)+1;kd.add(p.kat)}if(p.ul&&p.ul!=='TR')mu.add(p.ul)}
+    else if(p.tip==='aktivite'){const a=aktS(gezi[id]?.tr||p.sh||p.ad);a==='su'?as++:a==='dag'?ad++:a==='sahne'?ah++:0}}
+  const mx=m=>Math.max(0,...Object.values(m)),z=Z.filter(t=>t>1e12).map(t=>new Date(t)),gz=n.il+n.ulke+n.ilce+n.sehir+n.tarih+n.koy+n.deniz+n.semt,hb=hepsi().length;
+  return {...n,...s,yonet:mx(yo),yazar:mx(ya),tur:tu.size,ktur:kt.size,onyil:oy.size,bolge:bo.size,kita:ki.size,balkan:bl,deniz4:D.size,mutfak:mu.size,kc:K.c||0,kt:K.t||0,ks:K.s||0,ke:K.e||0,ki:K.i||0,kturu:kd.size,asu:as,adag:ad,asahne:ah,hobi:hb,
+    alan:[n.film+n.dizi,n.kitap,gz,n.yemek+n.mekan,n.aktivite+n.atolye+n.parca+n.yaris+hb].filter(Boolean).length,g2:s.on>=10?1:0,g3:z.some(t=>t.getHours()>=2&&t.getHours()<5)?1:0,g4:z.some(t=>!t.getMonth()&&t.getDate()===1)?1:0,g5:[...A.film].some(t=>t&&A.kitap.has(t))?1:0,g7:S.has('i:22')&&S.has('i:36')?1:0,g8:S.has('y:Türk kahvesi')?1:0,g9:ki.has('Okyanusya')?1:0,g10:hf.size>=20?1:0};
+}
+const rozHes=(n,S)=>{const m=rozSay(n,S);return ROZ.map(r=>{const v=m[r.k]||0,t=r.T.filter(([h])=>v>=h).length,[h]=r.T[Math.min(t,r.T.length-1)];return {...r,v,t,h,ok:t>0,son:t===r.T.length,puan:r.T.slice(0,t).reduce((a,x)=>a+x[1],0)}})};
+/* “… gez” → “… gezdim” */
+const GEC={izle:'izledim',bitir:'bitirdim',gez:'gezdim',tat:'tattım',ye:'yedim',iç:'içtim',oku:'okudum',gör:'gördüm',ekle:'ekledim',katıl:'katıldım',kazan:'kazandım',yap:'yaptım',git:'gittim',yaz:'yazdım',ver:'verdim',seç:'seçtim',bas:'bastım',işaretle:'işaretledim'},rzGec=x=>x.ac.replace(/\S+$/,w=>GEC[w]||w);
+/* görünüm */
+const rzAd=x=>x.b==='g'&&!x.t?'Gizli rozet':x.ad,rzOr=x=>Math.min(1,x.v/x.h);
+const rzKart=x=>`<button type="button" class="rzk${x.ok?' ok':''}" data-gy="${gyV({s:'roz1',r:x.id})}">${madalyon(x)}<b>${rzAd(x)}</b><span class="meta">${x.b==='g'?x.t?'Kazandın':'Sürpriz':x.son?'Tamamlandı':`${say(x.v)} / ${say(x.h)}`}</span>${x.b==='g'||x.son?'':`<span class="bar"><i style="width:${rzOr(x)*100}%"></i></span>`}</button>`;
+const rzYakin=R=>R.filter(x=>x.b!=='g'&&!x.son&&x.v).sort((a,b)=>rzOr(b)-rzOr(a)),rzSec=R=>{const K=R.filter(x=>x.ok),s=(Array.isArray(prof.roz)?prof.roz:[]).map(id=>K.find(x=>x.id===id)).filter(Boolean);return [...s,...K.filter(x=>!s.includes(x)).sort((a,b)=>kdmT(b)-kdmT(a)||b.puan-a.puan)].slice(0,3)};
+function rozProfil(){
+  const P=puanlar();if(!P.hazir)return '';const K=rzSec(P.roz),n=P.roz.filter(x=>x.ok).length,L=[...K,...rzYakin(P.roz).filter(x=>!K.includes(x))].slice(0,3);
+  return `<section><button class="bas" data-gy="${gyV({s:'rozet'})}"><h2>Rozetlerim</h2><span style="margin-inline-start:auto;color:var(--act);font-weight:600;font-size:15px">${n} / ${P.roz.length}</span></button>${L.length?`<div class="rzg">${L.map(rzKart).join('')}</div>`:sat('İlk rozetini seç','',`data-gy="${gyV({s:'rozet'})}"`)}</section>`;
+}
+function rozCiz(o,l){
+  $('gyt').textContent='Rozetlerim';const R=puanlar().roz,K=R.filter(x=>x.ok),Y_=rzYakin(R).slice(0,3),c=t=>K.filter(x=>x.b!=='g'&&x.t===t).length;
+  l.innerHTML=`<div class="rzu"><b>${K.length}<small> / ${R.length}</small></b><span class="meta">${[3,2,1].map(t=>`${c(t)} ${low(KDM[t])}`).join(', ')}, ${K.filter(x=>x.b==='g').length} gizli</span></div>${Y_.length?`<h3>Kazanmaya yakınsın</h3><div class="rzg">${Y_.map(rzKart).join('')}</div>`:''}${Object.entries(RB).map(([b,[ad]])=>{const L=R.filter(x=>x.b===b);return `<h3>${ad} <small class="meta">${L.filter(x=>x.ok).length} / ${L.length}</small></h3><div class="rzg">${L.map(rzKart).join('')}</div>`}).join('')}`;
+}
+function roz1Ciz(o,l){
+  const x=puanlar().roz.find(x=>x.id===o.r);if(!x)return;const g=x.b==='g',pr=rzSec(puanlar().roz).some(y=>y.id===x.id)&&(prof.roz||[]).includes(x.id);$('gyt').textContent=rzAd(x);if(x.ok)rozHaz(x).catch(()=>{});
+  l.innerHTML=`<div class="rz1${x.ok?' ok':''}">${madalyon(x)}<h3>${rzAd(x)}</h3><p>${g&&!x.t?`İpucu: ${x.ip}`:esc(x.ac)+'.'}</p>${g?x.t?`<span class="meta">+${x.puan} puan</span>`:'<span class="meta">Kazanana kadar adı saklı kalır.</span>':`<span class="meta">${x.son?'Bütün basamakları tamamladın':`${KDM[x.t+1]} için ${say(x.h-x.v)} kaldı`}</span>`}</div>
+  ${g?'':`<div class="rzb">${x.T.map(([h,p],i)=>`<div class="${x.t>i?'ok':''}">${madalyon(x,x.t>i?i+1:0)}<b>${KDM[i+1]}</b><span class="meta">${say(Math.min(x.v,h))} / ${say(h)}</span><span class="meta">+${say(p)} puan</span></div>`).join('')}</div>`}
+  ${x.ok?`<button type="button" class="main" data-rk="${x.id}" style="width:100%;min-height:54px;border-radius:27px;margin-top:22px">Paylaş</button><button type="button" class="next" data-rp="${x.id}" aria-pressed="${pr}" style="width:100%;margin-top:10px">${pr?'Profilimde öne çıkarma':'Profilimde öne çıkar'}</button>`:''}`;
+}
+function rozOne(id){const L=(Array.isArray(prof.roz)?prof.roz:[]).filter(r=>r!==id),v=(prof.roz||[]).includes(id);prof.roz=v?L:[id,...L].slice(0,3);profKaydet();gyCiz();toast(v?'Öne çıkarılmıyor':'Profilinde ilk sırada')}
+/* paylaşılacak rozet kartı */
+let rozB=null; /* dokunmadan önce hazırlanır; iPhone paylaşma penceresini ancak dokunuştan hemen sonra açar */
+const rozHaz=x=>{if(!rozB||rozB.k!==x.id+x.t+x.v)rozB={k:x.id+x.t+x.v,s:rozCizim(x)};rozB.s.catch(()=>{rozB=null});return rozB.s};
+async function rozCizim(x){
+  const W=1080,H=1350,c=document.createElement('canvas'),g=c.getContext('2d'),fo=(w,s)=>g.font=`${w} ${s}px -apple-system,system-ui,Inter,Roboto,sans-serif`;c.width=W;c.height=H;
+  g.fillStyle='#0b0b0e';g.fillRect(0,0,W,H);const q=g.createRadialGradient(W/2,520,0,W/2,520,760);q.addColorStop(0,RB[x.b][1]);q.addColorStop(1,'transparent');g.globalAlpha=.75;g.fillStyle=q;g.fillRect(0,0,W,H);g.globalAlpha=1;
+  const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(madalyon(x,undefined,1));await i.decode();{const q=g.createRadialGradient(W/2,540,150,W/2,540,350);q.addColorStop(0,'#000c');q.addColorStop(1,'transparent');g.fillStyle=q;g.fillRect(0,150,W,800)}g.drawImage(i,240,190,600,600);g.textAlign='center';
+  const yaz=(t,y,w,s,k,m=W-140)=>{fo(w,s);while(g.measureText(t).width>m&&s>24)fo(w,s-=2);g.fillStyle=k;g.fillText(t,W/2,y)};
+  if(x.b!=='g')yaz(`${KDM[x.t]} rozet`,890,700,38,MTL[x.t][1]);else yaz('Gizli rozet',890,700,38,MTL[3][1]);yaz(x.ad,980,800,82,'#fff');yaz(x.b==='g'?x.ac.replace(/n$/,'m'):`${rzGec(x)}: ${say(x.v)}`,1050,500,38,'#d2d2d8');if(prof.ad.trim())yaz(prof.ad.trim(),1130,600,36,'#fff');yaz('Lifolle',H-70,800,44,'#fff');
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('bos')),'image/png'));
+}
+async function rozPay(id){
+  const x=puanlar().roz.find(x=>x.id===id);if(!x?.ok)return;
+  try{const b=await rozHaz(x),f=new File([b],'lifolle-rozet.png',{type:'image/png'});
+  if(navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]});
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}catch(e){if(e.name!=='AbortError'){toast('Rozet kartı hazırlanamadı')}}
+}
+/* yeni kazanılanı kutlar; ilk çalıştığında eski kayıtlarla kazanılanları sessizce işler */
+let rozT;
+const rozSor=(ms=900)=>{clearTimeout(rozT);rozT=setTimeout(rozKutla,ms)};
+function rozKutla(){
+  const D=$('kut');if(!loaded||$('dlg').open||D.open||document.hidden)return;const P=puanlar();if(!P.hazir){if(!Y&&yerDurum!=='hata'){yerYukle();rozSor(1500)}return}
+  const G=LS.get('raf-rozet',null),yaz=()=>{const o={...G};for(const x of P.roz)if(x.t>(o[x.id]||0))o[x.id]=x.t;try{LS.set('raf-rozet',o)}catch(e){}};if(!G)return yaz();
+  const N=P.roz.filter(x=>x.t>(G[x.id]||0));if(!N.length)return;yaz();const x=N[0],tek=N.length===1;
+  D.innerHTML=`<div class="kon" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*53)%100}%;--d:${(i*7%10)/10}s;--r:${i*47}deg;background:${['#f3b531','#ff8d6e','#8fb4ff','#7fd6a4'][i%4]}"></i>`).join('')}</div><p class="meta">${tek?'Yeni rozet':`${N.length} yeni rozet`}</p>${tek?`<div class="rz1 ok">${madalyon(x)}<h3>${x.ad}</h3><p>${x.b==='g'?esc(x.ac)+'.':`${KDM[x.t]} · ${esc(rzGec(x))}: ${say(x.v)}`}</p></div>`:`<div class="rzg">${N.slice(0,6).map(x=>`<div class="rzk ok">${madalyon(x)}<b>${x.ad}</b></div>`).join('')}</div>`}<button type="button" class="main" data-kt="${tek?'pay':'vit'}" data-r="${x.id}">${tek?'Paylaş':'Rozetlerimi aç'}</button><button type="button" class="next" data-kt="kapa">Tamam</button>`;D.showModal();if(tek)rozHaz(x).catch(()=>{});
+}
+$('kut').onclick=e=>{const b=e.target.closest('[data-kt]');if(!b)return;const k=b.dataset.kt;if(k==='pay')return rozPay(b.dataset.r);$('kut').close();if(k==='vit')ekAc({s:'rozet'})};
+$('dlg').addEventListener('close',()=>rozSor(500));document.addEventListener('visibilitychange',()=>document.hidden||rozSor(600));
 /* yer değerlendirmesi: puan, yorum, fotoğraf */
 const degD=x=>[x.p>0,String(x.n||'').trim().length>=20,!!x.ft?.length],degP=x=>{const [a,b,c]=degD(x);return a*PU.yoy+b*PU.yno+c*PU.yft+(a&&b&&c?PU.yuc:0)};
 const degK=x=>{const D=degD(x);return [['Puan',PU.yoy,D[0]],['Yorum',PU.yno,D[1]],['Fotoğraf',PU.yft,D[2]],['Üçü birden',PU.yuc,D.every(Boolean)]].map(([a,p,o])=>`<span class="${o?'ok':''}"><b>+${p}</b>${a}</span>`).join('')};
@@ -1790,7 +1938,7 @@ function puanlar(){
   const S=Y?gidilen():new Set(),yi=new Set();for(const k in GT)n[k]=0;
   for(const id of S){const p=yer(id);if(!p||p.hb&&!hepsi().includes(p.hb))continue;const kl=isKol(p.hb);if(kl)n.parca++;const m=MEK.includes(p.tip);if(p.tip==='yaris'&&PU['m'+gezi[id].md]){n.madalya++;r.hob+=PU['m'+gezi[id].md]}if(!kl)n[p.tip]++;if(m)n.mekan++;if(p.tip==='yemek'&&p.il)yi.add(p.il);r[grp(p.tip)]+=m?PU.mekan:kl?PU.parca:p.tip==='atolye'||p.tip==='aktivite'||p.hb?PU[p.tip]:id[0]==='x'?PU.kendi:PU[p.tip]}
   n.yil=yi.size;for(const id in gezi)if(S.has(id)){if(isKol(gezi[id].hb)&&!prof.kol.includes(gezi[id].hb))continue;const [a,b,c]=degD(gezi[id]);if(a)oy++;if(b)nt++;if(c)n.foto++;if(a&&b&&c)n.tam++;r.yorum+=degP(gezi[id])}
-  const roz=ROZ.map(([ik,k,h,ad,p])=>({ik,ad,p,h,v:Math.min(n[k],h),ok:n[k]>=h}));r.rozet=roz.reduce((a,x)=>a+(x.ok?x.p:0),0);
+  const roz=rozHes({...n,oy,nt},S);r.rozet=roz.reduce((a,x)=>a+x.puan,0);
   const top=Object.values(r).reduce((a,b)=>a+b,0);let s=SEV.length-1;while(SEV[s][0]>top)s--;
   return {r,n,roz,top,s,sf,oy,nt,hazir:!!Y||!Object.keys(gezi).length};
 }
@@ -1801,11 +1949,9 @@ function puanKart(){
 }
 function puanCiz(l){
   const P=puanlar(),{r,n}=P,sat=(b,p,m)=>`<div class="pt"><span>${b}</span><b>${say(p)}</b><span class="meta">${m}</span></div>`;
-  const rz=x=>`<div class="roz${x.ok?' ok':''}"><span class="mk"><svg aria-hidden="true"><use href="#m-${x.ik}"/></svg></span><span><strong>${x.ad}</strong><span class="meta">${x.ok?'Kazandın':`${say(x.v)} / ${say(x.h)}`}</span></span><b>+${say(x.p)}</b></div>`,kz=P.roz.filter(x=>x.ok),sr=P.roz.filter(x=>!x.ok).sort((a,b)=>b.v/b.h-a.v/a.h);
   l.innerHTML=`<div style="margin-top:16px"><strong>${SEV[P.s][1]}</strong><div style="font:800 40px/1.1 var(--f);margin:2px 0 10px">${say(P.top)} puan</div>${sevBar(P)}</div>
-  ${sr.length?`<h3>Sana en yakın rozetler</h3>${sr.slice(0,3).map(rz).join('')}`:''}${kz.length?`<h3>Kazandıkların</h3>${kz.map(rz).join('')}`:''}
+  ${(L=>L.length?`<h3>Kazanmaya yakınsın</h3><div class="rzg">${L.map(rzKart).join('')}</div>`:'')(rzYakin(P.roz).slice(0,3))}<div style="margin-top:14px">${sat_('Bütün rozetlerim',`${P.roz.filter(x=>x.ok).length} / ${P.roz.length}`,`data-gy="${gyV({s:'rozet'})}"`)}</div>
   <details style="margin-top:20px"><summary>Puanım nereden geliyor?</summary><div style="display:block">${sat('İzleme',r.izle,`${say(n.film)} film, ${say(n.dizi)} dizi`)}${sat('Okuma',r.oku,`${say(n.kitap)} kitap, ${say(P.sf)} sayfa`)}${sat('Gezi',r.gez,`${say(n.ulke)} ülke, ${say(n.il)} il, ${say(n.ilce)} ilçe`)}${sat('Lezzet',r.tat,`${say(n.yemek)} lezzet, ${say(n.mekan)} mekân`)}${sat('Workshop',r.atl,`${say(n.atolye)} workshop`)}${sat('Aktivite',r.akt,`${say(n.aktivite)} aktivite`)}${sat('Hobi ve koleksiyon',r.hob,`${prof.hobi.length} hobi, ${prof.kol.length} koleksiyon, ${say(n.parca)} parça, ${say(n.yaris)} yarış ve etkinlik, ${say(n.madalya)} madalya`)}${sat('Yorum',r.yorum,`${say(P.oy)} puanlama, ${say(P.nt)} yorum, ${say(n.foto)} fotoğraflı yer`)}${sat('Rozet',r.rozet,`${P.roz.filter(x=>x.ok).length} / ${P.roz.length} rozet`)}</div></details>
-  <details><summary>Diğer rozetler</summary><div style="display:block">${sr.slice(3).map(rz).join('')}</div></details>
   <details><summary>Nasıl puan kazanılır?</summary><div style="display:block">${[['İzlediğin film',PU.film],['Bitirdiğin dizi',PU.dizi],['Bitirdiğin kitap',PU.kitap],['Kitapta her 20 sayfa',1],['Yeni ülke',PU.ulke],['Yeni il',PU.il],['Yeni ilçe',PU.ilce],['Yurt dışı şehir',PU.sehir],['Tarihi yer, koy veya plaj',PU.koy],['Deniz veya göl',PU.deniz],['Yemek veya içecek',PU.yemek],['Restoran, kafe, bar',PU.mekan],['Semt',PU.semt],['Katıldığın workshop',PU.atolye],['Yaptığın aktivite',PU.aktivite],['Yeni hobi veya koleksiyon',PU.hobi],['Koleksiyon parçası',PU.parca],['Hobi eşyası veya eseri',PU.esya],['Yarış veya hobi etkinliği',PU.yaris],['Altın madalya, ek',PU.ma],['Gümüş madalya, ek',PU.mg],['Bronz madalya, ek',PU.mb],['Katılım madalyası, ek',PU.mk],['Film, dizi, kitaba puan',PU.oy],['Film, dizi, kitaba not',PU.not],['Mekâna veya yere puan',PU.yoy],['Mekâna veya yere yorum',PU.yno],['Mekâna veya yere fotoğraf',PU.yft],['Puan, yorum ve fotoğraf birlikte, ek',PU.yuc]].map(([a,p])=>`<div class="pt"><span>${a}</span><b>+${p}</b></div>`).join('')}
   <p class="meta" style="margin-top:12px">Bir yerde puan, yorum ve fotoğrafın üçü de varsa toplam ${PU.yoy+PU.yno+PU.yft+PU.yuc} puan eder. Yorum en az 20 harf olmalı. İzleyeceklerin ve gitmek istediklerin puan kazandırmaz. Listede olmayıp kendin eklediğin yer ve yemekler ${PU.kendi} puandır.</p>
   </div></details><details><summary>Seviyeler</summary><div style="display:block">${SEV.map(([b,a],i)=>`<div class="pt"><span>${a}${i===P.s?' <span class="meta" style="display:inline">(sen)</span>':''}</span><b>${say(b)}</b></div>`).join('')}</div></details>`;
@@ -1889,7 +2035,7 @@ $('del').onclick=async()=>{
 };
 $('undo').onclick=async()=>{const x=undoItem;if(!x)return;$('toast').hidden=true;try{await put(x)}catch(err){toast(fail(err))}};
 
-const keep=()=>LS.set('raf-kayit',items);
+const keep=()=>{LS.set('raf-kayit',items);rozSor()};
 function change(L){const old=items;items=L;try{keep()}catch(e){items=old;throw e}render()}
 col_={doc:id=>({set:async d=>change([...items.filter(x=>x.id!==id),{...d,id}]),delete:async()=>change(items.filter(x=>x.id!==id))})};
 const valid=x=>x&&typeof x==='object'&&typeof x.title==='string'&&x.title.trim()&&KIND[x.kind]&&['bitti','devam','liste'].includes(x.status);
