@@ -1,0 +1,407 @@
+i:01|Taşköprü|Taşköprü, Adana
+i:02|Nemrut Dağı|Nemrut Dağı (Adıyaman)
+i:03|Afyonkarahisar Kalesi
+i:04|Ağrı Dağı
+i:05|Yalıboyu Evleri|Amasya
+i:06|Anıtkabir
+i:07|Düden Şelalesi
+i:08|Karagöl|Borçka Karagöl
+i:09|Afrodisias
+i:10|Kazdağı|Kaz Dağları
+i:11|Şeyh Edebali Türbesi
+i:12|Yüzen adalar|Bingöl
+i:13|Nemrut Krater Gölü|Nemrut Gölü
+i:14|Abant Gölü
+i:15|Salda Gölü
+i:16|Ulu Camii|Bursa Ulu Camii
+i:17|Şehitler Abidesi|Çanakkale Şehitleri Anıtı
+i:18|Tuz Mağarası|Çankırı Tuz Mağarası
+i:19|Hattuşa
+i:20|Pamukkale
+i:21|Diyarbakır Surları
+i:22|Selimiye Camii
+i:23|Harput Kalesi
+i:24|Girlevik Şelalesi
+i:25|Çifte Minareli Medrese|Çifte Minareli Medrese (Erzurum)
+i:26|Odunpazarı
+i:27|Baklava
+i:28|Giresun Adası
+i:29|Karaca Mağarası
+i:30|Cilo Dağları|Cilo Dağı
+i:31|Künefe
+i:32|Isparta gülü|Rosa × damascena
+i:33|Kızkalesi
+i:34|Ayasofya
+i:35|Saat Kulesi|İzmir Saat Kulesi
+i:36|Ani
+i:37|Kastamonu Kalesi
+i:38|Erciyes Dağı
+i:39|Dupnisa Mağarası
+i:40|Cacabey Medresesi
+i:41|Kartepe
+i:42|Mevlana Müzesi
+i:43|Kütahya çinisi|Kütahya
+i:44|Kayısı
+i:45|Mesir Macunu|Mesir macunu
+i:46|Maraş dondurması
+i:47|Mardin evleri|Mardin
+i:48|Ölüdeniz
+i:49|Murat Köprüsü
+i:50|Peribacaları|Peri bacası
+i:51|Aladağlar
+i:52|Boztepe|Ordu (şehir)
+i:53|Çay
+i:54|Sapanca Gölü
+i:55|Onur Anıtı|Onur Anıtı (Samsun)
+i:56|Veysel Karani Türbesi|Siirt
+i:57|Sinop Kalesi
+i:58|Gök Medrese|Gök Medrese (Sivas)
+i:59|Tekirdağ köftesi
+i:60|Ballıca Mağarası
+i:61|Sümela Manastırı
+i:62|Munzur Vadisi|Munzur Vadisi Millî Parkı
+i:63|Göbeklitepe|Göbekli Tepe
+i:64|Ulubey Kanyonu
+i:65|Akdamar Kilisesi
+i:66|Çamlık Millî Parkı|Yozgat Çamlığı Millî Parkı
+i:67|Gökgöl Mağarası
+i:68|Ihlara Vadisi
+i:69|Bayburt Kalesi
+i:70|Karaman Kalesi
+i:71|Çeşnigir Köprüsü
+i:72|Hasankeyf
+i:73|Cudi Dağı
+i:74|Amasra
+i:75|Çıldır Gölü
+i:76|Tuzluca Tuz Mağaraları|Iğdır
+i:77|Yürüyen Köşk
+i:78|Safranbolu evleri|Safranbolu
+i:79|Ravanda Kalesi
+i:80|Karatepe-Aslantaş|Karatepe
+i:81|Güzeldere Şelalesi
+c:01:Karataş|Magarsus|Magarsos
+c:01:Kozan|Kozan Kalesi
+c:01:Ceyhan|Yılankale|Yılan Kalesi
+c:01:Yumurtalık|Ayas Kalesi|Yumurtalık
+c:01:Pozantı|Belemedik|Belemedik, Pozantı
+c:01:Tufanbeyli|Şar|Comana
+c:01:Yüreğir|Misis Köprüsü|Misis
+c:01:Seyhan|Büyük Saat|Büyük Saat Kulesi
+c:02:Kahta|Cendere Köprüsü
+c:03:İhsaniye|Ayazini|Ayazini, İhsaniye
+c:04:Doğubayazıt|İshak Paşa Sarayı
+c:05:Merzifon|Kara Mustafa Paşa Camii|Merzifon
+c:06:Altındağ|Ankara Kalesi
+c:06:Çankaya|Atakule
+c:06:Beypazarı|Beypazarı evleri|Beypazarı
+c:06:Gölbaşı|Mogan Gölü
+c:06:Polatlı|Gordion
+c:06:Kızılcahamam|Soğuksu Millî Parkı
+c:06:Haymana|Haymana
+c:07:Alanya|Alanya Kalesi
+c:07:Kaş|Kaputaş Plajı
+c:07:Demre|Myra
+c:07:Kemer|Olimpos|Olympos
+c:07:Manavgat|Manavgat Şelalesi
+c:07:Serik|Aspendos
+c:07:Aksu|Perge
+c:07:Finike|Finike portakalı|Portakal
+c:07:Kumluca|Adrasan
+c:07:Muratpaşa|Hadrian Kapısı
+c:07:Konyaaltı|Konyaaltı Plajı
+c:07:Döşemealtı|Termessos
+c:07:Elmalı|Elmalı
+c:07:Gazipaşa|Antiochia ad Cragum
+c:07:Akseki|Düğmeli evler|Akseki
+c:08:Borçka|Karagöl|Borçka Karagöl
+c:08:Şavşat|Şavşat Karagöl|Şavşat
+c:08:Hopa|Hopa
+c:08:Arhavi|Çifte Köprü|Arhavi
+c:09:Kuşadası|Güvercinada
+c:09:Didim|Apollon Tapınağı|Didyma
+c:09:Karacasu|Afrodisias
+c:09:Söke|Priene
+c:09:Sultanhisar|Nysa
+c:10:Ayvalık|Ayvalık
+c:10:Erdek|Kyzikos
+c:10:Marmara|Marmara Adası
+c:10:Edremit|Akçay|Akçay, Edremit
+c:10:Bandırma|Bandırma
+c:10:Susurluk|Susurluk ayranı|Ayran
+c:10:Gönen|Gönen
+c:11:Söğüt|Ertuğrul Gazi Türbesi
+c:13:Ahlat|Selçuklu Mezarlığı|Ahlat Selçuklu Mezarlığı
+c:13:Tatvan|Nemrut Krater Gölü|Nemrut Gölü
+c:13:Adilcevaz|Süphan Dağı
+c:14:Göynük|Göynük
+c:14:Mudurnu|Mudurnu
+c:14:Yeniçağa|Yeniçağa Gölü
+c:15:Ağlasun|Sagalassos
+c:15:Yeşilova|Salda Gölü
+c:15:Bucak|Kremna
+c:15:Gölhisar|Kibyra
+c:16:Osmangazi|Yeşil Türbe
+c:16:Yıldırım|Cumalıkızık|Cumalıkızık, Yıldırım
+c:16:İznik|İznik Ayasofyası|Ayasofya (İznik)
+c:16:Mudanya|Trilye|Tirilye, Mudanya
+c:16:Nilüfer|Gölyazı|Gölyazı, Nilüfer
+c:16:Gemlik|Zeytin
+c:16:İnegöl|İnegöl köfte
+c:16:Karacabey|Longoz ormanı|Karacabey
+c:17:Ayvacık|Assos
+c:17:Bozcaada|Bozcaada Kalesi
+c:17:Gökçeada|Gökçeada
+c:17:Eceabat|Kilitbahir Kalesi
+c:17:Merkez|Truva
+c:17:Gelibolu|Gelibolu
+c:17:Ezine|Ezine peyniri
+c:19:Boğazkale|Hattuşa
+c:19:Alaca|Alacahöyük
+c:19:İskilip|İskilip
+c:19:Osmancık|Koyunbaba Köprüsü
+c:20:Pamukkale|Hierapolis
+c:20:Buldan|Buldan
+c:20:Çal|Üzüm
+c:20:Honaz|Kolossai|Kolose
+c:21:Sur|Hevsel Bahçeleri
+c:21:Silvan|Malabadi Köprüsü
+c:21:Eğil|Eğil Kalesi|Eğil
+c:21:Ergani|Çayönü
+c:22:Enez|Enez Kalesi|Enez
+c:22:Uzunköprü|Uzunköprü|Uzunköprü (köprü)
+c:22:Keşan|Saros Körfezi
+c:23:Sivrice|Hazar Gölü
+c:23:Palu|Palu Kalesi
+c:24:Kemaliye|Karanlık Kanyon|Kemaliye
+c:24:Tercan|Mama Hatun Kervansarayı|Tercan
+c:24:Kemah|Kemah Kalesi|Kemah
+c:25:Palandöken|Palandöken Dağı
+c:25:Uzundere|Tortum Şelalesi
+c:25:Tortum|Tortum Gölü
+c:25:Yakutiye|Yakutiye Medresesi
+c:25:İspir|İspir Kalesi|İspir
+c:25:Oltu|Oltu taşı
+c:26:Seyitgazi|Seyit Battal Gazi Külliyesi|Seyitgazi
+c:26:Sivrihisar|Sivrihisar Ulu Camii
+c:26:Han|Yazılıkaya|Midas Anıtı
+c:26:Odunpazarı|Odunpazarı evleri|Odunpazarı
+c:26:Tepebaşı|Porsuk Çayı
+c:27:Şahinbey|Gaziantep Kalesi
+c:27:Şehitkamil|Zeugma Müzesi|Zeugma Mozaik Müzesi
+c:27:Nizip|Zeugma
+c:27:İslahiye|Yesemek|Yesemek Taş Ocağı ve Heykel Atölyesi
+c:28:Tirebolu|Tirebolu Kalesi|Tirebolu
+c:28:Dereli|Kümbet Yaylası
+c:28:Bulancak|Fındık
+c:31:Antakya|Saint Pierre Kilisesi|Aziz Petrus Kilisesi
+c:31:Samandağ|Titus Tüneli|Vespasianus Titus Tüneli
+c:31:Defne|Harbiye Şelalesi|Harbiye, Defne
+c:31:İskenderun|İskenderun
+c:31:Payas|Sokullu Külliyesi|Payas
+c:32:Eğirdir|Eğirdir Gölü
+c:32:Yalvaç|Pisidya Antakyası|Pisidia Antiokheiası
+c:32:Sütçüler|Yazılı Kanyon|Sütçüler
+c:32:Keçiborlu|Lavanta
+c:33:Erdemli|Kızkalesi
+c:33:Silifke|Cennet ve Cehennem|Cennet ve Cehennem mağaraları
+c:33:Anamur|Mamure Kalesi
+c:33:Tarsus|Tarsus Şelalesi
+c:33:Mezitli|Soli|Soli Pompeiopolis
+c:33:Mut|Alahan Manastırı
+c:33:Aydıncık|Kelenderis
+c:33:Bozyazı|Softa Kalesi
+c:34:Fatih|Sultanahmet Camii
+c:34:Beyoğlu|Galata Kulesi
+c:34:Üsküdar|Kız Kulesi
+c:34:Beşiktaş|Dolmabahçe Sarayı
+c:34:Kadıköy|Haydarpaşa Garı
+c:34:Adalar|Büyükada
+c:34:Sarıyer|Rumeli Hisarı
+c:34:Beykoz|Anadolu Hisarı
+c:34:Eyüpsultan|Eyüp Sultan Camii
+c:34:Şişli|Harbiye Askerî Müzesi|Askerî Müze
+c:34:Ataşehir|Mimar Sinan Camii|Mimar Sinan Camii (Ataşehir)
+c:34:Bakırköy|Bakırköy
+c:34:Büyükçekmece|Kanuni Sultan Süleyman Köprüsü|Kanuni Sultan Süleyman Köprüsü (Büyükçekmece)
+c:34:Küçükçekmece|Yarımburgaz Mağarası
+c:34:Kağıthane|Kâğıthane
+c:34:Kartal|Aydos Ormanı|Kartal, İstanbul
+c:34:Maltepe|Maltepe, İstanbul
+c:34:Pendik|Pendik
+c:34:Tuzla|Tuzla, İstanbul
+c:34:Silivri|Yoğurt
+c:34:Şile|Şile Feneri
+c:34:Çatalca|Anastasius Surları
+c:34:Zeytinburnu|Yedikule Hisarı
+c:34:Başakşehir|Atatürk Olimpiyat Stadyumu
+c:34:Ümraniye|Finans Merkezi|İstanbul Finans Merkezi
+c:34:Arnavutköy|İstanbul Havalimanı
+c:35:Selçuk|Efes
+c:35:Bergama|Pergamon
+c:35:Çeşme|Çeşme Kalesi
+c:35:Foça|Foça
+c:35:Konak|Saat Kulesi|İzmir Saat Kulesi
+c:35:Urla|Klazomenai
+c:35:Seferihisar|Teos
+c:35:Dikili|Dikili
+c:35:Karaburun|Karaburun, İzmir
+c:35:Ödemiş|Birgi|Birgi, Ödemiş
+c:35:Tire|Tire, İzmir
+c:35:Karşıyaka|Karşıyaka, İzmir
+c:35:Bornova|Homeros Vadisi|Bornova
+c:35:Menderes|Klaros
+c:35:Bayraklı|Smyrna
+c:35:Kemalpaşa|Karabel Kaya Anıtı
+c:36:Sarıkamış|Sarıkamış
+c:36:Merkez|Kars Kalesi
+c:37:Abana|Abana
+c:37:Cide|Gideros Koyu
+c:37:İnebolu|İnebolu
+c:37:Pınarbaşı|Valla Kanyonu
+c:37:Azdavay|Çatak Kanyonu
+c:37:Taşköprü|Taşköprü sarımsağı|Sarımsak
+c:38:Develi|Sultan Sazlığı|Sultansazlığı Millî Parkı
+c:38:Yahyalı|Kapuzbaşı Şelaleleri
+c:38:Kocasinan|Kültepe
+c:38:Melikgazi|Hunat Hatun Külliyesi|Hunat Hatun Camii
+c:39:Demirköy|İğneada Longoz Ormanları|İğneada Longoz Ormanları Millî Parkı
+c:39:Vize|Küçük Ayasofya|Vize
+c:39:Lüleburgaz|Sokullu Mehmet Paşa Külliyesi|Lüleburgaz
+c:40:Mucur|Seyfe Gölü
+c:41:Gebze|Çoban Mustafa Paşa Külliyesi|Çoban Mustafa Paşa Camii
+c:41:Kandıra|Kefken|Kefken, Kandıra
+c:41:Darıca|Faruk Yalçın Hayvanat Bahçesi
+c:41:Körfez|İstanbul Park
+c:41:İzmit|Pişmaniye
+c:41:Dilovası|Osmangazi Köprüsü
+c:42:Beyşehir|Eşrefoğlu Camii
+c:42:Çumra|Çatalhöyük
+c:42:Akşehir|Nasreddin Hoca Türbesi
+c:42:Karapınar|Meke Gölü
+c:42:Selçuklu|Sille|Sille, Selçuklu
+c:42:Meram|Meram
+c:42:Halkapınar|İvriz Kaya Anıtı|İvriz Kabartması
+c:42:Cihanbeyli|Tuz Gölü
+c:43:Çavdarhisar|Aizanoi
+c:44:Battalgazi|Aslantepe|Arslantepe Höyüğü
+c:44:Darende|Tohma Kanyonu|Darende
+c:44:Doğanşehir|Doğanşehir
+c:45:Salihli|Sardes|Sardis
+c:45:Kula|Kula peribacaları|Kula
+c:45:Akhisar|Zeytin
+c:45:Soma|Soma, Manisa
+c:46:Afşin|Eshab-ı Kehf Külliyesi
+c:46:Onikişubat|Kahramanmaraş Kalesi
+c:47:Midyat|Mor Gabriel Manastırı
+c:47:Artuklu|Deyrulzafaran Manastırı
+c:47:Nusaybin|Mor Yakup Kilisesi
+c:47:Dargeçit|Dargeçit
+c:47:Savur|Savur
+c:48:Bodrum|Bodrum Kalesi
+c:48:Fethiye|Ölüdeniz
+c:48:Marmaris|Marmaris Kalesi
+c:48:Datça|Knidos
+c:48:Ortaca|Dalyan|Kaunos
+c:48:Köyceğiz|Köyceğiz Gölü
+c:48:Ula|Akyaka|Akyaka, Ula
+c:48:Milas|Euromos
+c:48:Yatağan|Stratonikeia
+c:48:Seydikemer|Saklıkent Kanyonu|Saklıkent Millî Parkı
+c:48:Dalaman|Sarsala Koyu|Dalaman
+c:49:Malazgirt|Malazgirt Kalesi|Malazgirt
+c:50:Ürgüp|Üç Güzeller|Ürgüp
+c:50:Avanos|Avanos
+c:50:Derinkuyu|Yeraltı şehri|Derinkuyu Yeraltı Şehri
+c:50:Merkez|Göreme|Göreme Millî Parkı
+c:50:Hacıbektaş|Hacı Bektaş Veli Müzesi
+c:50:Gülşehir|Açık Saray|Gülşehir
+c:51:Ulukışla|Bolkar Dağları
+c:51:Bor|Tyana
+c:51:Çamardı|Demirkazık|Demirkazık Dağı
+c:52:Perşembe|Yason Burnu
+c:52:Ünye|Ünye Kalesi|Ünye
+c:52:Fatsa|Bolaman Kalesi|Fatsa
+c:52:Altınordu|Boztepe|Ordu (şehir)
+c:52:Aybastı|Perşembe Yaylası
+c:53:Çamlıhemşin|Ayder Yaylası
+c:53:Ardeşen|Fırtına Deresi
+c:53:Pazar|Kız Kalesi|Pazar, Rize
+c:54:Sapanca|Sapanca Gölü
+c:54:Karasu|Acarlar Longozu
+c:54:Taraklı|Taraklı
+c:54:Serdivan|Justinianus Köprüsü|Sangarius Köprüsü
+c:55:Bafra|Kızılırmak Deltası
+c:55:Vezirköprü|Şahinkaya Kanyonu
+c:55:Terme|Terme
+c:55:İlkadım|Bandırma Vapuru
+c:56:Tillo|İbrahim Hakkı Türbesi|Tillo
+c:57:Merkez|Sinop Cezaevi|Sinop Kalesi
+c:57:Erfelek|Erfelek Şelaleleri|Tatlıca Şelaleleri
+c:57:Boyabat|Boyabat Kalesi
+c:57:Ayancık|İnaltı Mağarası|Ayancık
+c:58:Divriği|Divriği Ulu Camii|Divriği Ulu Camii ve Darüşşifası
+c:58:Kangal|Kangal köpeği|Kangal (köpek)
+c:58:Gürün|Gökpınar Gölü
+c:59:Şarköy|Şarköy
+c:59:Marmaraereğlisi|Perinthos
+c:59:Çorlu|Süleymaniye Camii|Çorlu
+c:60:Niksar|Niksar Kalesi|Niksar
+c:60:Zile|Zile Kalesi|Zile
+c:60:Sulusaray|Sebastopolis
+c:61:Çaykara|Uzungöl
+c:61:Maçka|Sümela Manastırı
+c:61:Ortahisar|Ayasofya|Trabzon Ayasofyası
+c:61:Akçaabat|Akçaabat köftesi|Akçaabat
+c:61:Of|Çay
+c:61:Sürmene|Memiş Ağa Konağı|Sürmene
+c:61:Vakfıkebir|Vakfıkebir ekmeği
+c:62:Ovacık|Munzur Dağları
+c:62:Çemişgezek|Çemişgezek
+c:62:Pertek|Pertek Kalesi
+c:63:Halfeti|Halfeti
+c:63:Harran|Harran evleri|Harran
+c:63:Eyyübiye|Balıklıgöl
+c:63:Haliliye|Göbeklitepe|Göbekli Tepe
+c:63:Birecik|Kelaynak
+c:64:Ulubey|Ulubey Kanyonu
+c:64:Eşme|Eşme kilimi|Eşme
+c:65:Gevaş|Akdamar Adası
+c:65:Tuşba|Van Kalesi
+c:65:Muradiye|Muradiye Şelalesi
+c:65:Gürpınar|Çavuştepe Kalesi|Çavuştepe
+c:65:Başkale|Hoşap Kalesi|Yedisalkım, Başkale
+c:65:İpekyolu|Van kedisi
+c:66:Sarıkaya|Sarıkaya Roma Hamamı|Basilica Therma
+c:67:Ereğli|Cehennemağzı Mağaraları
+c:67:Çaycuma|Filyos Kalesi|Filyos
+c:67:Devrek|Devrek bastonu|Devrek
+c:68:Güzelyurt|Ihlara Vadisi
+c:68:Sultanhanı|Sultanhanı Kervansarayı|Sultan Hanı (Aksaray)
+c:68:Merkez|Hasan Dağı
+c:69:Aydıntepe|Aydıntepe Yeraltı Şehri|Aydıntepe
+c:70:Ermenek|Ermenek
+c:70:Merkez|Binbir Kilise
+c:72:Hasankeyf|Hasankeyf
+c:72:Sason|Mereto Dağı|Sason
+c:73:Cizre|Mem û Zîn Türbesi|Cizre
+c:73:Beytüşşebap|Beytüşşebap
+c:74:Amasra|Amasra Kalesi
+c:74:Ulus|Uluyayla|Ulus, Bartın
+c:74:Kurucaşile|Kapısuyu|Kurucaşile
+c:75:Çıldır|Çıldır Gölü
+c:75:Posof|Posof
+c:76:Tuzluca|Tuzluca
+c:77:Çınarcık|Çınarcık
+c:77:Termal|Termal
+c:78:Safranbolu|Safranbolu evleri|Safranbolu
+c:78:Yenice|Yenice Ormanları|Yenice, Karabük
+c:78:Eskipazar|Hadrianopolis|Hadrianopolis (Paflagonya)
+c:80:Kadirli|Karatepe-Aslantaş|Karatepe
+c:80:Merkez|Kastabala|Hierapolis Castabala
+c:81:Akçakoca|Ceneviz Kalesi|Akçakoca
+c:81:Merkez|Konuralp|Konuralp, Düzce
+c:29:Merkez|Santa Harabeleri
+c:29:Kürtün|Örümcek Ormanları|Kürtün
+c:29:Torul|Karaca Mağarası
+c:30:Yüksekova|Cilo Dağları|Cilo Dağı
+c:12:Solhan|Yüzen adalar|Solhan

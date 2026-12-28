@@ -91,7 +91,7 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .lej{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 2px 0;color:var(--mute);font-size:14px}.lej i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;background:var(--act)}.lej span+span i{background:color-mix(in srgb,var(--coral) 62%,#3a3a42)}
 .tur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tur button{padding:14px 15px;text-align:start;font-weight:500;line-height:1.3;color:var(--mute);display:block}.tur b{font:800 27px/1.15 var(--f);letter-spacing:-.03em;display:block;color:var(--ink)}.tur b small{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:0}.tur .bar{margin:9px 0 0}
 .yer{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;border-bottom:1px solid var(--line)}.yer:last-child{border:0}
-.yer .ac{text-align:start;padding:9px 0;min-height:60px;border-radius:8px}.yer .ac b{font-weight:600;display:block;line-height:1.25;overflow-wrap:anywhere}
+.yer .ac{text-align:start;padding:9px 0;min-height:60px;border-radius:8px}.yer .ac.rs{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:13px;align-content:center;min-height:72px}.ac.rs .yk{width:52px;height:56px;border-radius:12px;grid-row:1/3}.ac.rs b{align-self:end}.ac.rs .meta{align-self:start}.yfb{position:relative;height:210px;border-radius:22px;overflow:hidden;margin-top:14px;background:var(--linen);box-shadow:var(--ust)}.yfb:not(:has(img)){height:1px;margin:0;opacity:0}.yfa{display:grid;gap:3px;margin:10px 2px 0}.yfa b{font-size:18px}.yfa a{color:inherit;display:inline-block;padding:6px 0}[data-yf] img{width:100%;height:100%;object-fit:cover;display:block;animation:yfg .35s}@keyframes yfg{from{opacity:0}}@media(prefers-reduced-motion:reduce){[data-yf] img{animation:none}}.yer .ac b{font-weight:600;display:block;line-height:1.25;overflow-wrap:anywhere}
 .tik{position:relative;width:48px;height:48px;padding:0;justify-self:end;display:grid;place-items:center}.tik::before{content:"";width:30px;height:30px;border-radius:50%;border:2px solid #74747d}
 .tik svg{position:absolute;width:19px;height:19px;fill:none;stroke:var(--on);stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}.tik[aria-pressed=true]::before{border-color:var(--act);background:var(--act)}.tik[aria-pressed=true] svg{visibility:visible}
 #gyl h3{font-size:20px;margin:22px 0 2px}#gyl>.three,#gyl .iki2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}#gyl .duyg{margin-top:12px}#gyl .lab,#gyl label{margin-top:18px}
@@ -203,6 +203,7 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
     <div class="acts"><button class="next" id="yal">Yedek al</button><button class="next" id="yyuk">Yedek yükle</button></div>
     <input id="yf" type="file" accept=".json,application/json,text/plain" hidden>
     <p>Afiş, süre ve sayfa bilgileri aradığın anda Vikipedi, Wikidata, TVmaze (CC BY-SA) ve Open Library'den gelir; aradığın adlar bu sitelere gönderilir. Hakları sahiplerine aittir.</p>
+    <p>İl ve ilçe fotoğrafları: Wikimedia Commons. Çeken kişi ve lisans, yerin sayfasında yazar.</p>
     <p>Katalog: Wikidata ve Movie Scene Map (CC0), BeyazPerde Movie Reviews (turkish-nlp-suite, CC BY-SA 4.0; adlar, yönetmenler ve türler alındı), Türk dizileri listesi (birtohum), Turkish Books Dataset (mseroglu).</p>
     <p>Haritalar: Natural Earth ve Turkey-Maps-GeoJSON (alpers, Apache 2.0). İlçeler: CommonDataForDevelopment (CC BY 4.0). Mahalleler: il_ilce_mahalle (Neşet Demir, MIT; kaynak PTT). Mekân araması: © OpenStreetMap katkıcıları (ODbL), Nominatim ve Photon; yazdığın mekân adı, düğmeye bastığında bu servislere gönderilir.</p>
   </div></details>
@@ -826,6 +827,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
+    try{const t=await fetch('meshur.txt?v=1');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(M.has(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -1256,7 +1258,7 @@ async function mekAra(q){
 }
 /* yer penceresi: ara, liste ya da tek yer; gyY geri yığını */
 function gyAc(o,odak){gyY.push({...o,n:60,k:0});if(!o.q)$('gys').value='';show('gy');yerYukle();gyCiz();$('gyl').scrollTop=0;if(odak)$('gys').focus()}
-const satir=(p,S,ust=true,fv)=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([fv&&GT[p.tip][0],gezi[p.id]?.ad!==etkT(gezi[p.id])&&etkT(gezi[p.id]),ust&&p.ust,gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&(p.tip==='atolye'?'Katılmak istiyorum':p.tip==='aktivite'?'Yapmak istiyorum':grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum')].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" ${fv?'data-tf':'data-tik'}="${esc(p.id)}" aria-pressed="${fv?!!gezi[p.id]?.f:S.has(p.id)}" aria-label="${esc(p.ad)}, ${fv?'favorim':p.tip==='yemek'?'tattım':p.tip==='atolye'?'katıldım':p.tip==='aktivite'?'yaptım':'gittim'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
+const satir=(p,S,ust=true,fv)=>`<div class="yer"><button type="button" class="ac${p.tip==='il'||p.tip==='ilce'?' rs':''}" data-gy="${gyV({s:'yer',id:p.id})}">${p.tip==='il'||p.tip==='ilce'?kapak(p,'mini'):''}<b>${esc(p.ad)}</b><span class="meta">${esc([fv&&GT[p.tip][0],gezi[p.id]?.ad!==etkT(gezi[p.id])&&etkT(gezi[p.id]),ust&&(fv||p.tip!=='il')&&p.ust,(p.tip==='il'||p.tip==='ilce')&&MES.get(p.id)?.[0],gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&(p.tip==='atolye'?'Katılmak istiyorum':p.tip==='aktivite'?'Yapmak istiyorum':grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum')].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" ${fv?'data-tf':'data-tik'}="${esc(p.id)}" aria-pressed="${fv?!!gezi[p.id]?.f:S.has(p.id)}" aria-label="${esc(p.ad)}, ${fv?'favorim':p.tip==='yemek'?'tattım':p.tip==='atolye'?'katıldım':p.tip==='aktivite'?'yaptım':'gittim'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
 const trS=(a,b)=>a.ad.localeCompare(b.ad,'tr');
 function yerAra(q,tip,b){
   const W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),F=W.join(''),O={ulke:0,il:1,sehir:2,ilce:3,semt:3.5,koy:4,tarih:4,deniz:4,atolye:4,aktivite:4,yemek:0,restoran:1,kafe:1,bar:1};
@@ -1338,7 +1340,8 @@ function yerCiz(o,l,S){
   else if(p.tip==='il')h+=alt('İlçeler',A.filter(a=>a.tip==='ilce'&&a.il===p.il).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.il===p.il).sort(trS))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.il===p.il).sort(trS))+lez(a=>a.il===p.il)+mk(a=>a.il===p.il);
   else if(p.tip==='ilce')h+=alt('Semtler',A.filter(a=>a.tip==='semt'&&a.ic===p.id).sort(trS))+alt('Gezilecek yerler',A.filter(a=>a.ic===p.id&&a.tip!=='semt'&&grp(a.tip)==='gez').sort(trS))+mk(a=>a.ic===p.id);
   else if(p.tip==='sehir'||p.tip==='semt')h+=mk(a=>a.ic===p.id);
-  l.innerHTML=h;ftDoldur(l);oyOner();
+  if(p.tip==='il'||p.tip==='ilce'){const k=yfK(p.id),m=MES.get(k);h=`<div class="yfb"><span class="fo" data-yf="${esc(p.id)}"></span></div><div class="yfa">${m?`<b>Meşhuru: ${esc(m[0])}</b>`:''}<span class="meta" id="yfk"></span></div>`+h}
+  l.innerHTML=h;ftDoldur(l);oyOner();if(YF[yfK(p.id)])yfKim(yfK(p.id));
 }
 /* boş kalan kaydı siler */
 const gezYaz=(id,d)=>{const x={...gezi[id],...d};for(const k in x)if(!x[k]||x[k].length===0)delete x[k];if(id[0]==='x'||Object.keys(x).length)gezi[id]=x;else delete gezi[id];return gezKaydet()};
@@ -1458,7 +1461,43 @@ dag:`<circle cx="30" cy="48" r="13" ${dB}/><path ${dA} d="M0 116 34 70l18 22 24-
 balon:`<path ${dB} d="M56 34c20 0 32 14 32 30 0 16-18 26-24 38H48c-6-12-24-22-24-38 0-16 12-30 32-30zM48 108h16v10H48z"/><path fill="none" stroke="var(--a)" stroke-width="2.500" stroke-dasharray="6 5" d="M56 36v64M42 40c-8 18-4 40 8 60M70 40c8 18 4 40-8 60"/>`,
 bisiklet:`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="94" r="18"/><circle cx="80" cy="94" r="18"/><path d="M32 94 44 68h28L54 94zM44 68l10 26M80 94 69 60h10M38 62h12"/></g>`};
 const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatro|konser|muzikal|stand up|festival|opera|dans|sirk|soylesi/.test(n)?'sahne':/muze|sergi/.test(n)?'tarih':/jet|sorf|raft|kano|kayik|tekne|mavi tur|dalis|snorkel|yuz|parasail|sup$|banana|fly|yunus|balik|aqua|yelken/.test(n)?'su':/yuruyus|kamp|cadir|tirman|zip|atv|safari|kayak|snow|kizak|at bin|deve|off|kanyon|magara|yildiz|kuzey|fidan/.test(n)?'dag':'balon'};const sahneAd=p=>p.tip==='aktivite'?aktS(gezi[p.id]?.tr||p.sh||p.ad):p.hb?/bisiklet|triatlon/.test(p.hb)?'bisiklet':isKol(p.hb)?'kol':p.tip==='yaris'?'yaris':'esya':p.kat==='t'?'tatli':p.kat==='i'||p.tip==='bar'?'icecek':/^(il|ilce|semt)$/.test(p.tip)?'sehir':SAHNE[p.tip]?p.tip:'esya';
-const kapak=(p,cls='')=>{const C=pal(p),f=gezi[p.id]?.ft?.[0];return `<span class="yk ${cls}${GENIS.test(sahneAd(p))?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SAHNE[sahneAd(p)]}</svg>${f?`<span class="fo" data-ft="${esc(f)}"></span>`:''}</span>`};
+/* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
+let MES=new Map();const YF=LS.get('raf-yerf',{}),yfYok=new Set(),yfQ=new Set();let yfT;
+const yfK=id=>/^c:..:Merkez$/.test(id)&&!MES.has(id)?'i:'+id.slice(2,4):id;
+const yfIyi=(p,d)=>p&&!p.missing&&p.thumbnail&&/^https:/.test(p.thumbnail.source)&&p.thumbnail.width>=200&&!/\.svg|\bmap|harita|locat|konum|logo|amblem|seal|m[üu]hr|flag|bayra[kğ]|belediye|district|k[öo]e?hler|thom[eé]_|illustration|medizinal|plan[_.]/i.test(p.pageimage||'')&&(!d||/ilçe/i.test(p.description||''));
+const yfW=p=>wiki('tr',{prop:'pageimages|description',piprop:'thumbnail|name',pithumbsize:500,pilicense:'free',...p}).then(j=>j.query||{});
+const yfKoy=(id,p,m)=>{YF[id]=[p.thumbnail.source,p.pageimage,m];yfYaz(id)};
+const yfYaz=id=>{if(YF[id]&&gyY[gyY.length-1]?.s==='yer'&&yfK(gyY[gyY.length-1].id||'')===id)yfKim(id);for(const e of document.querySelectorAll('[data-yf]:empty'))if(yfK(e.dataset.yf)===id&&YF[id]){const i=new Image();i.alt='';i.decoding='async';i.src=YF[id][0];i.onerror=()=>i.remove();e.append(i)}};
+async function yfGetir(){
+  const L=[...yfQ].filter(id=>!YF[id]&&!yfYok.has(id)&&yer(id));yfQ.clear();if(!L.length||!navigator.onLine)return;
+  L.forEach(id=>yfYok.add(id)); /* bu açılışta bir kez denenir */
+  const oz=p=>p.tip==='il'?[p.ad+' (il)',p.ad]:[p.ad+', '+p.ust,p.ad],sor=async(S,m)=>{ /* S: [kimlik, başlıklar] */
+    const A=[...new Set(S.flatMap(x=>x[1]))];
+    for(let i=0;i<A.length;i+=50){
+      const q=await yfW({titles:A.slice(i,i+50).join('|')}),M={};for(const p of q.pages||[])M[p.title]=p;
+      const to=t=>{for(const m of [q.normalized,q.redirects])for(const r of m||[])if(r.from===t)t=r.to;return t};
+      for(const [id,B] of S)if(!YF[id])for(const t of B){const p=M[to(t)];if(yfIyi(p,!m&&id[0]==='c')){yfKoy(id,p,m);break}}
+    }
+  };
+  try{
+    const U=L.filter(id=>MES.has(id));if(U.length)await sor(U.map(id=>[id,[MES.get(id)[1]]]),1);
+    for(const id of U)if(!YF[id]){
+      const a=MES.get(id)[0],p=yer(id),W=norm(a).split(' ').filter(w=>w.length>3),q=await yfW({generator:'search',gsrsearch:a+' '+(p.tip==='il'?p.ad:p.ust),gsrlimit:4});
+      const h=(q.pages||[]).sort((a,b)=>a.index-b.index).find(x=>yfIyi(x)&&norm(x.title).split(' ').some(t=>W.some(w=>t.startsWith(w.slice(0,5)))));if(h)yfKoy(id,h,1);
+    }
+    const K=L.filter(id=>!YF[id]);if(K.length)await sor(K.map(id=>[id,oz(yer(id))]),0);
+  }catch(e){L.forEach(id=>YF[id]||yfYok.delete(id))}
+  try{LS.set('raf-yerf',YF)}catch(e){}
+}
+const yfG='IntersectionObserver' in window?new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){yfG.unobserve(e.target);const id=yfK(e.target.dataset.yf);if(YF[id])yfYaz(id);else{yfQ.add(id);clearTimeout(yfT);yfT=setTimeout(yfGetir,120)}}},{rootMargin:'250px'}):null;
+const yfBak=()=>{if(yfG)for(const e of document.querySelectorAll('[data-yf]:empty:not([data-yg])')){e.dataset.yg=1;yfG.observe(e)}};
+if(yfG){const o=new MutationObserver(yfBak);for(const k of ['view','gyl','dlg'])o.observe($(k),{childList:true,subtree:true})}
+/* fotoğrafı çeken ve lisansı */
+async function yfKim(id){
+  const e=$('yfk'),f=YF[id];if(!e||!f)return;const L='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f[1]),yaz=t=>{if(e.isConnected)e.innerHTML=`<a href="${esc(L)}" target="_blank" rel="noopener">Fotoğraf: ${esc(t)}</a>`};yaz('Wikimedia Commons');
+  try{const j=await wiki('tr',{titles:'Dosya:'+f[1],prop:'imageinfo',iiprop:'extmetadata',iiextmetadatafilter:'Artist|LicenseShortName'}),m=j.query.pages[0].imageinfo[0].extmetadata,d=new DOMParser().parseFromString(m.Artist?.value||'','text/html').body.textContent.replace(/\s+/g,' ').trim().slice(0,60);yaz([d||'Wikimedia Commons',m.LicenseShortName?.value].filter(Boolean).join(' · '))}catch(e){}
+}
+const kapak=(p,cls='')=>{const C=pal(p),f=gezi[p.id]?.ft?.[0];return `<span class="yk ${cls}${GENIS.test(sahneAd(p))?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SAHNE[sahneAd(p)]}</svg>${f?`<span class="fo" data-ft="${esc(f)}"></span>`:p.tip==='il'||p.tip==='ilce'?`<span class="fo" data-yf="${esc(p.id)}"></span>`:''}</span>`};
 const pal=p=>{const h=hash(p.id);return /^(su|deniz)$/.test(sahneAd(p))?PAL[[1,2,6][h%3]]:PAL[h%8]};
 const yerAlt=p=>etkT(gezi[p.id])&&gezi[p.id].ad!==etkT(gezi[p.id])?etkT(gezi[p.id]):(p.tip==='aktivite'||p.tip==='atolye')&&(!p.ust||p.ust==='Kendi eklediğin')?gezi[p.id]?.yl||GT[p.tip][0]:p.tip==='ulke'||p.tip==='il'?GT[p.tip][0]:p.hb?gezi[p.id]?.tr||hobi(p.hb).ad:String(p.ust||'').split(/ · |, /).pop()||GT[p.tip][0];
 const yerT=p=>`<button class="tile yt" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p)}<span class="ytx"><b>${esc(p.ad)}</b><i>${esc(yerAlt(p))}</i></span></button>`;
