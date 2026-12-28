@@ -79,7 +79,7 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .renk{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}.renk button{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:var(--ust)}.renk [aria-pressed=true]{outline:3px solid var(--act);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 16px}
 .chips button,.seg button,.duyg button{min-height:44px;border-radius:22px;background:var(--linen);font-weight:600;padding:0 16px;overflow-wrap:anywhere;text-align:start;box-shadow:inset 0 1px 0 #ffffff26}
-.tur button{position:relative;overflow:hidden;isolation:isolate}.tur .fo{z-index:-1}.tur .fo:has(img)::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0007)}.tur button:has(.fo img),.tur button:has(.fo img) small{color:#fff}
+.tur button{position:relative;overflow:hidden;isolation:isolate}.tur .fo{z-index:-1}.tur .fo:has(img)::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0004)}.tur button:has(.fo img),.tur button:has(.fo img) small{color:#fff}
 .chips .cf{display:flex;align-items:center;gap:9px;padding-left:5px}.yk.cp{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:none}
 .chips .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act)}
 .chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--act);color:var(--on);box-shadow:inset 0 1px 0 #fff8}
@@ -829,7 +829,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=11');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=12');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -1466,7 +1466,7 @@ bisiklet:`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="roun
 const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatro|konser|muzikal|stand up|festival|opera|dans|sirk|soylesi/.test(n)?'sahne':/muze|sergi/.test(n)?'tarih':/jet|sorf|raft|kano|kayik|tekne|mavi tur|dalis|snorkel|yuz|parasail|sup$|banana|fly|yunus|balik|aqua|yelken/.test(n)?'su':/yuruyus|kamp|cadir|tirman|zip|atv|safari|kayak|snow|kizak|at bin|deve|off|kanyon|magara|yildiz|kuzey|fidan/.test(n)?'dag':'balon'};const sahneAd=p=>p.tip==='aktivite'?aktS(gezi[p.id]?.tr||p.sh||p.ad):p.hb?/bisiklet|triatlon/.test(p.hb)?'bisiklet':isKol(p.hb)?'kol':p.tip==='yaris'?'yaris':'esya':p.kat==='t'?'tatli':p.kat==='i'||p.tip==='bar'?'icecek':/^(il|ilce|semt)$/.test(p.tip)?'sehir':SAHNE[p.tip]?p.tip:'esya';
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
 let MES=new Map();const YF=LS.get('raf-yerf3',{}),yfYok=new Set(),yfQ=new Set();let yfT;
-if(LS.get('raf-yerfv',0)!==10){for(const k in YF)if(/^[bh]:|^u:TR/.test(k)||k[0]==='w'&&LS.get('raf-yerfv',0)<9||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',10)}catch(e){}}
+if(LS.get('raf-yerfv',0)!==11){for(const k in YF)if(/^k:|^d:|^u:TR/.test(k)||LS.get('raf-yerfv',0)<10&&/^[bh]:/.test(k)||k[0]==='w'&&LS.get('raf-yerfv',0)<9||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',11)}catch(e){}}
 const yfOz=id=>/^[aqywbhe]:/.test(id);
 /* yemek adından fotoğraf başlığı: [başlıklar, kendisi mi (1) türü mü (0)] */
 const YR=[],yfEk=(w,k)=>k.length<4?w===k||w.startsWith(k)&&/^(i|u|si|su)$/.test(w.slice(k.length)):w.startsWith(k);
@@ -1548,7 +1548,7 @@ async function yfAl(L){
     const K=L.filter(id=>!YF[id]&&/^[ic]:/.test(id));if(K.length)await sor(K.map(id=>[id,oz(yer(id))]),0);
     const N=L.filter(id=>!YF[id]&&!yfOz(id)&&!/^[ic]:/.test(id)&&yfYt(id));
     if(N.length)await sor(N.map(id=>{const p=yer(id),i=p.il&&Y.M.get('i:'+p.il)?.ad,c=p.ic&&Y.M.get(p.ic)?.ad;return [id,p.tip==='sehir'?[p.ad+' (şehir)',p.ad+', '+p.ust,p.ad]:[c&&p.ad+', '+c,i&&p.ad+', '+i,p.ad].filter(Boolean)]}),1,'tr',(id,p,t)=>yfYu(yfYt(id)+':',p,t));
-    for(const id of N)if(!YF[id]&&yfYt(id)!=='m'){
+    for(const id of N)if(!YF[id]&&yfYt(id)==='s'){
       const p=yer(id),W=norm(p.ad).split(' ').filter(w=>w.length>3),q=W.length?await yfW({generator:'search',gsrsearch:p.ad+' '+p.ust,gsrlimit:5}):{};
       const h=(q.pages||[]).sort((a,b)=>a.index-b.index).find(x=>yfIyi(x)&&!yfKisi.test((x.description||'')+' '+x.title)&&norm(x.title).split(' ').some(t=>t.startsWith(W[0].slice(0,6))));if(h)yfKoy(id,h,1);
     }

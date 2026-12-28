@@ -923,7 +923,6 @@ k:35:Sığacık||Sığacık
 k:10:Cunda Adası||Cunda Island
 k:10:Akçay||Akçay, Edremit
 k:10:Altınoluk||Altınoluk
-k:10:Avşa Adası||Avşa
 k:33:Narlıkuyu||Narlıkuyu
 k:33:Kızkalesi Plajı||Kızkalesi
 k:31:Arsuz||Arsuz
