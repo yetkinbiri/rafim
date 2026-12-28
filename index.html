@@ -2082,7 +2082,7 @@ $('yyuk').onclick=()=>$('yf').click();
 $('yf').onchange=async()=>{const f=$('yf').files[0];$('yf').value='';if(!f)return;try{const n=load(await f.text());toast(`${n} kayıt okundu, ${load.yeni} yeni eklendi`)}catch(e){toast('Bu dosya okunamadı')}};
 items=LS.get('raf-kayit',[]);if(!Array.isArray(items))items=[];
 for(const x of items)if(x.puan==null){x.puan=(x.stars|0)*2;delete x.stars}
-boya();loaded=true;$('add').disabled=false;render();setTimeout(()=>loadCat().then(eksik),400);if(Object.keys(gezi).length)setTimeout(yerYukle,200);
+boya();loaded=true;rozSor(1500);$('add').disabled=false;render();setTimeout(()=>loadCat().then(eksik),400);if(Object.keys(gezi).length)setTimeout(yerYukle,200);
 const ios=/iPhone|iPad/.test(navigator.userAgent),inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 $('kur').hidden=!ios||inst;
 navigator.storage?.persist?.().catch(()=>{});
