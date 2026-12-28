@@ -827,7 +827,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=8');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[aw]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=9');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[aw]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -1463,7 +1463,7 @@ bisiklet:`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="roun
 const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatro|konser|muzikal|stand up|festival|opera|dans|sirk|soylesi/.test(n)?'sahne':/muze|sergi/.test(n)?'tarih':/jet|sorf|raft|kano|kayik|tekne|mavi tur|dalis|snorkel|yuz|parasail|sup$|banana|fly|yunus|balik|aqua|yelken/.test(n)?'su':/yuruyus|kamp|cadir|tirman|zip|atv|safari|kayak|snow|kizak|at bin|deve|off|kanyon|magara|yildiz|kuzey|fidan/.test(n)?'dag':'balon'};const sahneAd=p=>p.tip==='aktivite'?aktS(gezi[p.id]?.tr||p.sh||p.ad):p.hb?/bisiklet|triatlon/.test(p.hb)?'bisiklet':isKol(p.hb)?'kol':p.tip==='yaris'?'yaris':'esya':p.kat==='t'?'tatli':p.kat==='i'||p.tip==='bar'?'icecek':/^(il|ilce|semt)$/.test(p.tip)?'sehir':SAHNE[p.tip]?p.tip:'esya';
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
 let MES=new Map();const YF=LS.get('raf-yerf3',{}),yfYok=new Set(),yfQ=new Set();let yfT;
-if(LS.get('raf-yerfv',0)!==7){for(const k in YF)if(k[0]==='y')delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',7)}catch(e){}}
+if(LS.get('raf-yerfv',0)!==9){for(const k in YF)if(k[0]==='w'||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',9)}catch(e){}}
 const yfOz=id=>/^[aqyw]:/.test(id);
 /* yemek adından fotoğraf başlığı: [başlıklar, kendisi mi (1) türü mü (0)] */
 const YR=[],yfEk=(w,k)=>k.length<4?w===k||w.startsWith(k)&&/^(i|u|si|su)$/.test(w.slice(k.length)):w.startsWith(k);

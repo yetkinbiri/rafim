@@ -476,10 +476,10 @@ a:Meyve toplama|Meyve toplama|Fruit picking
 a:Kan bağışı|Kan bağışı|Bloodmobile~Blood bank~Apheresis
 a:Fidan dikme|Fidan dikme|Tree planting
 a:Dövme yaptırma|Dövme yaptırma|Tattoo artist
-w:Seramik|Seramik|Ceramic art~Pottery
+w:Seramik|Seramik|Studio pottery~Pottery
 w:Çömlek|Çömlek|Potter's wheel~Pottery
 w:Ebru|Ebru|Paper marbling
-w:Resim|Resim|Easel~Painting
+w:Resim|Resim|Palette (painting)~Paintbrush~Acrylic painting techniques
 w:Yağlı boya|Yağlı boya|Oil paint~Palette (painting)
 w:Suluboya|Suluboya|Watercolor painting~Watercolor paint
 w:Akrilik boya|Akrilik boya|Acrylic paint~Acrylic painting techniques
@@ -488,15 +488,15 @@ w:Nakış|Nakış|Embroidery~Cross-stitch
 w:Punch nakış|Punch nakış|Rug hooking~Embroidery hoop~Embroidery
 w:Örgü|Örgü|Knitting
 w:Makrome|Makrome|Macramé
-w:Dikiş|Dikiş|Sewing machine~Sewing
+w:Dikiş|Dikiş|Sewing needle~Tailor~Sewing
 w:Keçe|Keçe|Felt~Needle felting
-w:Dokuma|Dokuma|Weaving~Loom
+w:Dokuma|Dokuma|Kilim~Tapestry~Loom
 w:Batik|Batik|Batik
 w:Takı tasarımı|Takı tasarımı|Jewellery~Bead
-w:Gümüş işleme|Gümüş işleme|Silversmith~Goldsmith~Filigree
-w:Mum yapımı|Mum yapımı|Candle making~Candle
+w:Gümüş işleme|Gümüş işleme|Filigree~Goldsmith
+w:Mum yapımı|Mum yapımı|Candle~Votive candle
 w:Sabun yapımı|Sabun yapımı|Soap~Handmade soap
-w:Parfüm yapımı|Parfüm yapımı|Perfume
+w:Parfüm yapımı|Parfüm yapımı|Perfume bottle~Eau de Cologne~Essential oil~Lavender oil
 w:Mozaik|Mozaik|Mosaic
 w:Vitray|Vitray|Stained glass
 w:Cam üfleme|Cam üfleme|Glassblowing
@@ -514,7 +514,7 @@ w:Kintsugi|Kintsugi|Kintsugi
 w:Origami|Origami|Origami
 w:Epoksi|Epoksi|Resin casting~Epoxy
 w:Teraryum|Teraryum|Terrarium
-w:Çiçek aranjmanı|Çiçek aranjmanı|Floral design~Flower bouquet
+w:Çiçek aranjmanı|Çiçek aranjmanı|Flower bouquet~Ikebana
 w:Bahçecilik|Bahçecilik|Gardening
 w:Fotoğrafçılık|Fotoğrafçılık|Photographer~Photography
 w:Video ve kurgu|Video ve kurgu|Video editing~Professional video camera
@@ -522,7 +522,7 @@ w:Kısa film|Kısa film|Filmmaking~Film crew
 w:Senaryo yazarlığı|Senaryo yazarlığı|Screenplay~Typewriter
 w:Yaratıcı yazarlık|Yaratıcı yazarlık|Fountain pen~Creative writing
 w:Hikâye anlatıcılığı|Hikâye anlatıcılığı|Storytelling
-w:Drama ve tiyatro|Drama ve tiyatro|Rehearsal~Drama~Theatre
+w:Drama ve tiyatro|Drama ve tiyatro|Acting~Auditorium~Musical theatre
 w:Doğaçlama|Doğaçlama|Improvisational theatre
 w:Diksiyon|Diksiyon|Microphone
 w:Şan|Şan|Singing~Choir
@@ -534,7 +534,7 @@ w:Salsa|Salsa|Salsa (dance)
 w:Tango|Tango|Argentine tango~Tango
 w:Yoga|Yoga|Yoga as exercise~Yoga
 w:Nefes|Nefes|Lotus position~Pranayama
-w:Meditasyon|Meditasyon|Meditation
+w:Meditasyon|Meditasyon|Zazen~Mindfulness~Buddhist meditation~Lotus position
 w:Pilates|Pilates|Pilates
 w:Yemek|Yemek|Cooking
 w:Pasta ve kurabiye|Pasta ve kurabiye|Cake decorating~Baking
@@ -543,19 +543,19 @@ w:Makarna yapımı|Makarna yapımı|Fettuccine~Pasta
 w:Suşi yapımı|Suşi yapımı|Sushi
 w:Çikolata|Çikolata|Chocolate truffle~Chocolate
 w:Kahve ve barista|Kahve ve barista|Latte art~Barista
-w:Şarap tadımı|Şarap tadımı|Wine tasting
+w:Şarap tadımı|Şarap tadımı|Red wine~Wine glass
 w:Peynir yapımı|Peynir yapımı|Cheesemaking~Cheese
 w:Kokteyl|Kokteyl|Cocktail~Bartender
-w:Yazılım|Yazılım|Computer programming~Laptop
+w:Yazılım|Yazılım|Laptop~Programmer~Computer keyboard
 w:Yapay zekâ|Yapay zekâ|Humanoid robot~Robot
 w:Oyun geliştirme|Oyun geliştirme|Game controller~Video game development
 w:3D tasarım|3D tasarım|3D modeling~Blender (software)
 w:3D baskı|3D baskı|3D printing
-w:Robotik|Robotik|Robotics~Robot kit
+w:Robotik|Robotik|Arduino~Lego Mindstorms~Robot kit
 w:Grafik tasarım|Grafik tasarım|Graphics tablet~Graphic design
 w:Girişimcilik|Girişimcilik|Startup company~Coworking
 w:Dijital pazarlama|Dijital pazarlama|Social media~Smartphone
-w:Sunum ve hitabet|Sunum ve hitabet|Public speaking
+w:Sunum ve hitabet|Sunum ve hitabet|Lectern~TED (conference)~Presentation
 w:Finansal okuryazarlık|Finansal okuryazarlık|Coin~Piggy bank
 w:İlk yardım|İlk yardım|First aid~Cardiopulmonary resuscitation
 w:Kampçılık|Kampçılık|Bushcraft~Campfire~Camping
