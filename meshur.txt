@@ -478,25 +478,25 @@ a:Fidan dikme|Fidan dikme|Tree planting
 a:Dövme yaptırma|Dövme yaptırma|Tattoo artist
 f:kebab,kebap|Kebab
 f:doner|Doner kebab
-f:durum|Dürüm
+f:durum|Wrap (food)~Shawarma~Dürüm
 f:lahmacun|Lahmacun
-f:pide|Pide~Pita
-f:ramazan pide|Ramazan pidesi~Pide
+f:pide|tr:Karadeniz pidesi~tr:Bafra pidesi~tr:Pide~Lahmacun~Pide
+f:ramazan pide|tr:Ramazan pidesi~Pide
 f:kokorec|Kokoretsi
 f:midye dolma|Stuffed mussels~Mussel
 f:midye|Mussel
 f:midye tava|Midye tava~Stuffed mussels
 f:moules marinieres,midye ve patates|Moules-frites~Mussel
-f:kofte|Kofta
-f:kofte ekmek|Kofta
-f:kasap kofte,izgara kofte,sis kofte|Kofta
-f:cig kofte|Çiğ köfte
+f:kofte|tr:Köfte~İnegöl köfte~Meatball~Kofta
+f:kofte ekmek|tr:Köfte ekmek~İnegöl köfte~Meatball
+f:kasap kofte,izgara kofte,sis kofte|İnegöl köfte~tr:Köfte~Meatball
+f:cig kofte|tr:Çiğ köfte~Çiğ köfte
 f:icli kofte|Kibbeh
 f:inegol kofte|İnegöl köfte~Kofta
 f:izmir kofte,sulu kofte,eksili kofte|İzmir köfte~Meatball
-f:kuzu tandir,kuzu cevirme|Lamb and mutton~Roast lamb
-f:kuzu pirzola|Lamb and mutton~Meat chop
-f:kuzu|Lamb and mutton
+f:kuzu tandir,kuzu cevirme|Méchoui~Roast lamb~Lamb and mutton
+f:kuzu pirzola|Rack of lamb~Lamb and mutton
+f:kuzu|Roast lamb~Rack of lamb~Méchoui~Lamb and mutton
 f:pirzola|Meat chop
 f:hunkar begendi|Hünkârbeğendi~Hünkâr beğendi
 f:karniyarik|Karnıyarık
@@ -545,7 +545,7 @@ f:kisir|Kısır~Tabbouleh
 f:mercimek kofte|Mercimek köftesi
 f:mucver|Mücver
 f:keskek|Keşkek
-f:eriste|Noodle
+f:eriste|tr:Erişte~Tagliatelle~Noodle
 f:gozleme|Gözleme
 f:borek,boreg|Börek
 f:bosnak borek|Burek~Börek
@@ -586,11 +586,11 @@ f:tulumba|Tulumba
 f:sekerpare|Şekerpare
 f:trilece|Tres leches cake
 f:helva|Halva
-f:irmik helva|Semolina pudding~Halva
+f:irmik helva|tr:İrmik helvası~Halva
 f:kagit helva|Kağıt helva~Wafer
 f:pismaniye,cekme helva,tel helva|Pişmaniye
-f:kabak tatli|Candied pumpkin~Pumpkin
-f:ayva tatli|Quince
+f:kabak tatli|tr:Kabak tatlısı~Candied pumpkin~Pumpkin
+f:ayva tatli|tr:Ayva tatlısı~Quince cheese
 f:lokum|Turkish delight
 f:lokum bonfile|Beef tenderloin~Steak
 f:turk kahve,osmanli kahve,dibek kahve,sutlu turk kahve,bosna kahve,damla sakizli kahve|Turkish coffee
@@ -614,9 +614,9 @@ f:raki|Rakı
 f:musakka|Moussaka
 f:nohut|Chickpea
 f:nohutlu pilav,tavuklu pilav|Pilaf
-f:bamya|Okra
+f:bamya|tr:Bamya yemeği~Bamia~Okra
 f:turlu|Ratatouille
-f:guvec|Güveç~Cassoulet
+f:guvec|Cassoulet~Güveç
 f:kavurma|Kavurma~Qovurma
 f:sote|Stir frying
 f:tavuk sote|Stir frying
@@ -1198,3 +1198,7 @@ f:tirit,tirid|Tharid
 f:sekerbura|Shekerbura
 f:ay keki|Mooncake
 f:snitzel|Schnitzel
+f:sucuklu yumurta|tr:Sucuklu yumurta~Fried egg
+f:tarhana corba|tr:Tarhana çorbası~Lentil soup
+f:karides guvec|Gambas al ajillo~Shrimp and prawn as food
+f:enginar|Artichoke
