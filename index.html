@@ -827,7 +827,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=1');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(M.has(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=2');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(M.has(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -1464,10 +1464,20 @@ const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatr
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
 let MES=new Map();const YF=LS.get('raf-yerf',{}),yfYok=new Set(),yfQ=new Set();let yfT;
 const yfK=id=>/^c:..:Merkez$/.test(id)&&!MES.has(id)?'i:'+id.slice(2,4):id;
-const yfIyi=(p,d)=>p&&!p.missing&&p.thumbnail&&/^https:/.test(p.thumbnail.source)&&p.thumbnail.width>=200&&!/\.svg|\bmap|harita|locat|konum|logo|amblem|seal|m[üu]hr|flag|bayra[kğ]|belediye|district|k[öo]e?hler|thom[eé]_|illustration|medizinal|plan[_.]/i.test(p.pageimage||'')&&(!d||/ilçe/i.test(p.description||''));
-const yfW=p=>wiki('tr',{prop:'pageimages|description',piprop:'thumbnail|name',pithumbsize:500,pilicense:'free',...p}).then(j=>j.query||{});
+const yfIyi=(p,d)=>p&&!p.missing&&p.thumbnail&&/^https:/.test(p.thumbnail.source)&&p.thumbnail.width>=200&&!/\.svg|\bmap|harita|locat|konum|logo|amblem|seal|m[üu]hr|flag|bayra[kğ]|belediye|district|k[öo]e?hler|thom[eé]_|illustration|medizinal|plan[_.]|satellite|uydu|landsat|nasa|_iss|from_space|collage|kolaj|montage/i.test(p.pageimage||'')&&(!d||/ilçe/i.test(p.description||''));
+const yfW=p=>wiki('tr',{prop:'pageimages|description',piprop:'thumbnail|name',pithumbsize:330,pilicense:'free',...p}).then(j=>j.query||{});
 const yfKoy=(id,p,m)=>{YF[id]=[p.thumbnail.source,p.pageimage,m];yfYaz(id)};
-const yfYaz=id=>{if(YF[id]&&gyY[gyY.length-1]?.s==='yer'&&yfK(gyY[gyY.length-1].id||'')===id)yfKim(id);for(const e of document.querySelectorAll('[data-yf]:empty'))if(yfK(e.dataset.yf)===id&&YF[id]){const i=new Image();i.alt='';i.decoding='async';i.src=YF[id][0];i.onerror=()=>i.remove();e.append(i)}};
+const yfR=gate(3),yfBuyuk=u=>u.replace('/330px-','/960px-');
+/* aynı anda en çok üç fotoğraf; açılmazsa biraz bekleyip yeniden dener */
+const yfImg=(e,u)=>{if(e.dataset.yy)return;e.dataset.yy=1;const L=e.closest('.yfb')&&yfBuyuk(u)!==u?[yfBuyuk(u),u,u]:[u,u,u];(async()=>{
+  for(let n=0;n<L.length&&e.isConnected;n++){
+    if(n)await nap(L[n]!==L[n-1]?300:n*4500);
+    const i=await yfR(()=>e.isConnected?new Promise(ok=>{const i=new Image();i.alt='';i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=L[n]}):Promise.resolve(null));
+    if(i){if(!e.firstChild)e.append(i);return}
+  }
+  delete e.dataset.yy;
+})()};
+const yfYaz=id=>{if(YF[id]&&gyY[gyY.length-1]?.s==='yer'&&yfK(gyY[gyY.length-1].id||'')===id)yfKim(id);for(const e of document.querySelectorAll('[data-yf]:empty'))if(yfK(e.dataset.yf)===id&&YF[id]){yfImg(e,YF[id][0])}};
 async function yfGetir(){
   const L=[...yfQ].filter(id=>!YF[id]&&!yfYok.has(id)&&yer(id));yfQ.clear();if(!L.length||!navigator.onLine)return;
   L.forEach(id=>yfYok.add(id)); /* bu açılışta bir kez denenir */

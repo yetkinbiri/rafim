@@ -40,7 +40,7 @@ i:39|Dupnisa Mağarası
 i:40|Cacabey Medresesi
 i:41|Kartepe
 i:42|Mevlana Müzesi
-i:43|Kütahya çinisi|Kütahya
+i:43|Kütahya Kalesi
 i:44|Kayısı
 i:45|Mesir Macunu|Mesir macunu
 i:46|Maraş dondurması
@@ -72,8 +72,8 @@ i:71|Çeşnigir Köprüsü
 i:72|Hasankeyf
 i:73|Cudi Dağı
 i:74|Amasra
-i:75|Çıldır Gölü
-i:76|Tuzluca Tuz Mağaraları|Iğdır
+i:75|Şeytan Kalesi
+i:76|Ağrı Dağı manzarası|Iğdır
 i:77|Yürüyen Köşk
 i:78|Safranbolu evleri|Safranbolu
 i:79|Ravanda Kalesi
@@ -388,7 +388,7 @@ c:73:Beytüşşebap|Beytüşşebap
 c:74:Amasra|Amasra Kalesi
 c:74:Ulus|Uluyayla|Ulus, Bartın
 c:74:Kurucaşile|Kapısuyu|Kurucaşile
-c:75:Çıldır|Çıldır Gölü
+c:75:Çıldır|Şeytan Kalesi
 c:75:Posof|Posof
 c:76:Tuzluca|Tuzluca
 c:77:Çınarcık|Çınarcık
