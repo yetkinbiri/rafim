@@ -1866,16 +1866,16 @@ function rozSay(n,S){ /* n: puanlar() içindeki sayılar; eksik olanları ekler 
     if(x.kind==='kitap'){say(ya,x.by);(x.gt||[]).forEach(g=>kt.add(g));const p=x.p2|0;s.sayfa+=Math.min(1500,p);if(p>=600)s.tugla++;if(p>=1000)s.g6=1;A.kitap.add(norm(x.title));continue}
     (x.gt||[]).forEach(g=>{tu.add(g);const k={h:'korku',k:'komedi',o:'belgesel',n:'cizgi'}[g];if(k)s[k]++});const h=String(x.title||'').trim()[0];if(h&&/\p{L}/u.test(h))hf.add(h.toLocaleUpperCase('tr'));
     if(x.kind==='film'){say(yo,x.by);A.film.add(norm(x.title));const y=parseInt(x.yr);if(y>1880){oy.add(y/10|0);if(y<1960)s.eski++}if(x.dk>=180)s.uzun++;if(x.puan===1)s.g1=1}}
-  const bo=new Set(),ki=new Set(),mu=new Set(),kd=new Set(),K={},D=new Set();let bl=0,as=0,ad=0,ah=0,oc=0;
+  const bo=new Set(),ki=new Set(),mu=new Set(),kd=new Set(),K={},D=new Set();let tk=0,bl=0,as=0,ad=0,ah=0,oc=0;
   for(const id in gezi){const x=gezi[id];if(x.f)s.fav++;if(x.g)Z.push(x.g);if(x.g&&x.p>=10)s.on++}
   for(const id of S){const p=yer(id);if(!p)continue;
     if(p.tip==='il')bo.add(BOLGE[p.il]);else if(p.tip==='ulke'){if(p.ul!=='TR')ki.add(p.ust);if(BALKAN.has(p.ul))bl++}
     else if(p.tip==='deniz'){if(/^(Karadeniz|Marmara Denizi|Ege Denizi|Akdeniz)$/.test(p.ad))D.add(p.ad)}
-    else if(p.tip==='yemek'){if(p.kat){K[p.kat]=(K[p.kat]||0)+1;kd.add(p.kat)}if(p.ul&&p.ul!=='TR')mu.add(p.ul)}
+    else if(p.tip==='yemek'){if(norm(p.ad)==='turk kahvesi')tk=1;if(p.kat){K[p.kat]=(K[p.kat]||0)+1;kd.add(p.kat)}if(p.ul&&p.ul!=='TR')mu.add(p.ul)}
     else if(p.tip==='aktivite'){const a=aktS(gezi[id]?.tr||p.sh||p.ad);a==='su'?as++:a==='dag'?ad++:a==='sahne'?ah++:0}}
   const mx=m=>Math.max(0,...Object.values(m)),z=Z.filter(t=>t>1e12).map(t=>new Date(t)),gz=n.il+n.ulke+n.ilce+n.sehir+n.tarih+n.koy+n.deniz+n.semt,hb=hepsi().length;
   return {...n,...s,yonet:mx(yo),yazar:mx(ya),tur:tu.size,ktur:kt.size,onyil:oy.size,bolge:bo.size,kita:ki.size,balkan:bl,deniz4:D.size,mutfak:mu.size,kc:K.c||0,kt:K.t||0,ks:K.s||0,ke:K.e||0,ki:K.i||0,kturu:kd.size,asu:as,adag:ad,asahne:ah,hobi:hb,
-    alan:[n.film+n.dizi,n.kitap,gz,n.yemek+n.mekan,n.aktivite+n.atolye+n.parca+n.yaris+hb].filter(Boolean).length,g2:s.on>=10?1:0,g3:z.some(t=>t.getHours()>=2&&t.getHours()<5)?1:0,g4:z.some(t=>!t.getMonth()&&t.getDate()===1)?1:0,g5:[...A.film].some(t=>t&&A.kitap.has(t))?1:0,g7:S.has('i:22')&&S.has('i:36')?1:0,g8:S.has('y:Türk kahvesi')?1:0,g9:ki.has('Okyanusya')?1:0,g10:hf.size>=20?1:0};
+    alan:[n.film+n.dizi,n.kitap,gz,n.yemek+n.mekan,n.aktivite+n.atolye+n.parca+n.yaris+hb].filter(Boolean).length,g2:s.on>=10?1:0,g3:z.some(t=>t.getHours()>=2&&t.getHours()<5)?1:0,g4:z.some(t=>!t.getMonth()&&t.getDate()===1)?1:0,g5:[...A.film].some(t=>t&&A.kitap.has(t))?1:0,g7:S.has('i:22')&&S.has('i:36')?1:0,g8:tk,g9:ki.has('Okyanusya')?1:0,g10:hf.size>=20?1:0};
 }
 const rozHes=(n,S)=>{const m=rozSay(n,S);return ROZ.map(r=>{const v=m[r.k]||0,t=r.T.filter(([h])=>v>=h).length,[h]=r.T[Math.min(t,r.T.length-1)];return {...r,v,t,h,ok:t>0,son:t===r.T.length,puan:r.T.slice(0,t).reduce((a,x)=>a+x[1],0)}})};
 /* “… gez” → “… gezdim” */
