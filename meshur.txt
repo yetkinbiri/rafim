@@ -12,7 +12,7 @@ i:11|Şeyh Edebali Türbesi
 i:12|Yüzen adalar|Bingöl
 i:13|Nemrut Krater Gölü|Nemrut Gölü
 i:14|Abant Gölü
-i:15|Salda Gölü
+i:15|Sagalassos
 i:16|Ulu Camii|Bursa Ulu Camii
 i:17|Şehitler Abidesi|Çanakkale Şehitleri Anıtı
 i:18|Tuz Mağarası|Çankırı Tuz Mağarası
@@ -137,7 +137,7 @@ c:14:Göynük|Göynük
 c:14:Mudurnu|Mudurnu
 c:14:Yeniçağa|Yeniçağa Gölü
 c:15:Ağlasun|Sagalassos
-c:15:Yeşilova|Salda Gölü
+c:15:Yeşilova|Salda Gölü|Yeşilova, Burdur
 c:15:Bucak|Kremna
 c:15:Gölhisar|Kibyra
 c:16:Osmangazi|Yeşil Türbe

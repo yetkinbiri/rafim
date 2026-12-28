@@ -827,7 +827,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=2');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(M.has(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=3');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(M.has(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -1462,7 +1462,7 @@ balon:`<path ${dB} d="M56 34c20 0 32 14 32 30 0 16-18 26-24 38H48c-6-12-24-22-24
 bisiklet:`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="94" r="18"/><circle cx="80" cy="94" r="18"/><path d="M32 94 44 68h28L54 94zM44 68l10 26M80 94 69 60h10M38 62h12"/></g>`};
 const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatro|konser|muzikal|stand up|festival|opera|dans|sirk|soylesi/.test(n)?'sahne':/muze|sergi/.test(n)?'tarih':/jet|sorf|raft|kano|kayik|tekne|mavi tur|dalis|snorkel|yuz|parasail|sup$|banana|fly|yunus|balik|aqua|yelken/.test(n)?'su':/yuruyus|kamp|cadir|tirman|zip|atv|safari|kayak|snow|kizak|at bin|deve|off|kanyon|magara|yildiz|kuzey|fidan/.test(n)?'dag':'balon'};const sahneAd=p=>p.tip==='aktivite'?aktS(gezi[p.id]?.tr||p.sh||p.ad):p.hb?/bisiklet|triatlon/.test(p.hb)?'bisiklet':isKol(p.hb)?'kol':p.tip==='yaris'?'yaris':'esya':p.kat==='t'?'tatli':p.kat==='i'||p.tip==='bar'?'icecek':/^(il|ilce|semt)$/.test(p.tip)?'sehir':SAHNE[p.tip]?p.tip:'esya';
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
-let MES=new Map();const YF=LS.get('raf-yerf',{}),yfYok=new Set(),yfQ=new Set();let yfT;
+let MES=new Map();const YF=LS.get('raf-yerf3',{}),yfYok=new Set(),yfQ=new Set();let yfT;
 const yfK=id=>/^c:..:Merkez$/.test(id)&&!MES.has(id)?'i:'+id.slice(2,4):id;
 const yfIyi=(p,d)=>p&&!p.missing&&p.thumbnail&&/^https:/.test(p.thumbnail.source)&&p.thumbnail.width>=200&&!/\.svg|\bmap|harita|locat|konum|logo|amblem|seal|m[üu]hr|flag|bayra[kğ]|belediye|district|k[öo]e?hler|thom[eé]_|illustration|medizinal|plan[_.]|satellite|uydu|landsat|nasa|_iss|from_space|collage|kolaj|montage/i.test(p.pageimage||'')&&(!d||/ilçe/i.test(p.description||''));
 const yfW=p=>wiki('tr',{prop:'pageimages|description',piprop:'thumbnail|name',pithumbsize:330,pilicense:'free',...p}).then(j=>j.query||{});
@@ -1497,7 +1497,7 @@ async function yfGetir(){
     }
     const K=L.filter(id=>!YF[id]);if(K.length)await sor(K.map(id=>[id,oz(yer(id))]),0);
   }catch(e){L.forEach(id=>YF[id]||yfYok.delete(id))}
-  try{LS.set('raf-yerf',YF)}catch(e){}
+  try{LS.set('raf-yerf3',YF)}catch(e){}
 }
 const yfG='IntersectionObserver' in window?new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){yfG.unobserve(e.target);const id=yfK(e.target.dataset.yf);if(YF[id])yfYaz(id);else{yfQ.add(id);clearTimeout(yfT);yfT=setTimeout(yfGetir,120)}}},{rootMargin:'250px'}):null;
 const yfBak=()=>{if(yfG)for(const e of document.querySelectorAll('[data-yf]:empty:not([data-yg])')){e.dataset.yg=1;yfG.observe(e)}};
