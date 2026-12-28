@@ -985,7 +985,6 @@ d::Mercan Denizi||Whitsunday Islands~Whitehaven Beach
 d::Arktik Okyanusu||Polar bear~Drift ice
 d::Lut Gölü||Dead Sea~Ein Bokek
 d:65:Van Gölü||Lake Van
-d:15:Salda Gölü||Lake Salda
 d:68:Tuz Gölü||Lake Tuz
 d:32:Eğirdir Gölü||Lake Eğirdir
 d:42:Beyşehir Gölü||Lake Beyşehir
