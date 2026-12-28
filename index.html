@@ -79,6 +79,7 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .renk{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}.renk button{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:var(--ust)}.renk [aria-pressed=true]{outline:3px solid var(--act);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 16px}
 .chips button,.seg button,.duyg button{min-height:44px;border-radius:22px;background:var(--linen);font-weight:600;padding:0 16px;overflow-wrap:anywhere;text-align:start;box-shadow:inset 0 1px 0 #ffffff26}
+.chips .cf{display:flex;align-items:center;gap:9px;padding-left:5px}.yk.cp{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:none}
 .chips .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act)}
 .chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--act);color:var(--on);box-shadow:inset 0 1px 0 #fff8}
 .duyg{display:flex;flex-wrap:wrap;gap:8px}.duyg button{display:flex;align-items:center;gap:9px;min-height:48px;border-radius:24px}
@@ -102,7 +103,7 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .fot{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.fot button{flex:none;width:104px;height:104px;padding:0;border-radius:14px;overflow:hidden;background:var(--linen)}.fot img{width:100%;height:100%;object-fit:cover;display:block}.fot .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act);font-weight:600;font-size:14px;line-height:1.25;padding:6px}
 .deg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}.deg span{border-radius:14px;background:var(--field);text-align:center;padding:10px 3px;font-size:13.5px;line-height:1.25;color:var(--mute)}.deg b{display:block;font-size:18px;line-height:1.25}.deg .ok{background:var(--act);color:var(--on)}
 #ftv{position:fixed;inset:0;z-index:5;background:#000e;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(14px + env(safe-area-inset-bottom,0px));gap:12px}#ftv img{width:100%;height:100%;object-fit:contain}#ftv .acts button{background:#fff2;color:#fff;font-weight:700;min-height:50px;border-radius:25px}
-.hob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;padding:14px 16px;margin-bottom:10px}.hob strong{display:block;font-weight:700;font-size:18px;line-height:1.25}.kft{display:flex;gap:5px}.kft span{width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--linen)}.kft img{width:100%;height:100%;object-fit:cover;display:block}
+.hob{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:start;padding:14px 16px;margin-bottom:10px}.hob strong{display:block;font-weight:700;font-size:18px;line-height:1.25}.kft{display:flex;gap:5px}.kft span{width:48px;height:48px;border-radius:10px;overflow:hidden;background:var(--linen)}.kft img{width:100%;height:100%;object-fit:cover;display:block}
 .mds{display:flex;gap:2px}.mds svg,.mdl svg{width:26px;height:32px;flex:none}
 .mdl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-weight:700}.mdl span{display:flex;align-items:center;gap:6px}.yer .mds{justify-self:end;padding-inline-end:10px}.uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.uc input{padding-inline:10px}.chips.sec{margin-bottom:0}.sil{color:#ffb0a8;font-weight:600;margin-top:26px;width:100%}
 #warn{background:#b3261e;color:#fff;padding:10px 16px;text-align:center;margin:0}
@@ -203,7 +204,7 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
     <div class="acts"><button class="next" id="yal">Yedek al</button><button class="next" id="yyuk">Yedek yükle</button></div>
     <input id="yf" type="file" accept=".json,application/json,text/plain" hidden>
     <p>Afiş, süre ve sayfa bilgileri aradığın anda Vikipedi, Wikidata, TVmaze (CC BY-SA) ve Open Library'den gelir; aradığın adlar bu sitelere gönderilir. Hakları sahiplerine aittir.</p>
-    <p>İl, ilçe, aktivite, workshop ve yemek fotoğrafları: Wikimedia Commons. Çeken kişi ve lisans, kaydın sayfasında yazar.</p>
+    <p>Yer, yemek, hobi ve aktivite fotoğrafları: Wikimedia Commons. Çeken kişi ve lisans, kaydın sayfasında yazar. <span id="yfAna"></span></p>
     <p>Katalog: Wikidata ve Movie Scene Map (CC0), BeyazPerde Movie Reviews (turkish-nlp-suite, CC BY-SA 4.0; adlar, yönetmenler ve türler alındı), Türk dizileri listesi (birtohum), Turkish Books Dataset (mseroglu).</p>
     <p>Haritalar: Natural Earth ve Turkey-Maps-GeoJSON (alpers, Apache 2.0). İlçeler: CommonDataForDevelopment (CC BY 4.0). Mahalleler: il_ilce_mahalle (Neşet Demir, MIT; kaynak PTT). Mekân araması: © OpenStreetMap katkıcıları (ODbL), Nominatim ve Photon; yazdığın mekân adı, düğmeye bastığında bu servislere gönderilir.</p>
   </div></details>
@@ -827,7 +828,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=9');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[aw]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=10');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -964,7 +965,7 @@ function harita(S){
   const U=Object.entries(Y.d.ul);
   return `<svg viewBox="${hr==='av'?'462 62 164 118':'0 0 1000 480'}" role="img" aria-label="${hr==='av'?'Avrupa':'Dünya'} haritası"><path d="${Y.d.digr}" style="cursor:default"/>${U.filter(u=>typeof u[1][1]==='string').map(([k,[a,d]])=>`<path d="${d}" class="${c('u:'+k)}" data-y="u:${k}"><title>${a}</title></path>`).join('')}${U.filter(u=>typeof u[1][1]!=='string').map(([k,[a,q]])=>`<circle cx="${q[0]}" cy="${q[1]}" r="${hr==='av'?1.1:2.4}" class="${c('u:'+k)}" data-y="u:${k}"><title>${a}</title></circle>`).join('')}</svg>`;
 }
-const cip=L=>`<div class="chips">${L.map(p=>`<button type="button" data-gy="${gyV({s:'yer',id:p.id})}">${esc(p.ad)}</button>`).join('')}</div>`;
+const cip=L=>`<div class="chips">${L.map(p=>`<button type="button" class="cf" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'cp')}<span>${esc(p.ad)}</span></button>`).join('')}</div>`;
 const gezL=k=>Object.keys(gezi).filter(id=>gezi[id][k]).sort((a,b)=>gezi[b][k]-gezi[a][k]).map(yer).filter(Boolean);
 function gezGorunum(){
   if(!Y)return `<div class="empty"><p>${yerDurum==='hata'?'Harita açılamadı. İnternetini kontrol edip tekrar dene.':'Harita açılıyor…'}</p>${yerDurum==='hata'?'<button class="main" data-gez>Tekrar dene</button>':''}</div>`;
@@ -981,7 +982,7 @@ function gezGorunum(){
 }
 function gezProfil(){
   const var_=Object.values(gezi).some(x=>x.g||x.f);
-  const ev=gezL('f').filter(p=>FVT.includes(p.tip)).sort((a,b)=>FVT.indexOf(a.tip)-FVT.indexOf(b.tip)),semt=`<h2 style="margin-top:20px;display:block">Favori il, ilçe ve semtlerim${adet(ev)}</h2><div class="chips">${ev.map(p=>`<button type="button" data-gy="${gyV({s:'yer',id:p.id})}">${esc(p.ad)} <small style="font-weight:400">${low(GT[p.tip][0])}</small></button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',b:'gez',fav:1})}">+ İl, ilçe veya semt ekle</button></div>`;
+  const ev=gezL('f').filter(p=>FVT.includes(p.tip)).sort((a,b)=>FVT.indexOf(a.tip)-FVT.indexOf(b.tip)),semt=`<h2 style="margin-top:20px;display:block">Favori il, ilçe ve semtlerim${adet(ev)}</h2><div class="chips">${ev.map(p=>`<button type="button" class="cf" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'cp')}<span>${esc(p.ad)} <small style="font-weight:400">${low(GT[p.tip][0])}</small></span></button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',b:'gez',fav:1})}">+ İl, ilçe veya semt ekle</button></div>`;
   if(!var_)return '<section><h2>Gezdiklerim ve tattıklarım</h2><div class="chips"><button class="art" data-gez="gez">+ Gittiğin yerler</button><button class="art" data-gez="tat">+ Tattıkların</button></div>'+semt+'</section>';
   if(!Y){yerYukle();return ''}
   const n=gezSay(gidilen()),F=gezL('f'),f=g=>F.filter(p=>grp(p.tip)===g),blok=(b,L)=>L.length?`<h2 style="margin-top:20px">${b}${adet(L)}</h2>${cip(L.slice(0,20))}`:'';
@@ -1183,44 +1184,45 @@ function etiketCiz(o,l){
   ${D.length?`<h3>Diğer ${esc(m)} modelleri</h3><div class="chips">${D.map(x=>etCip(o.h,'esya',x.ad)).join('')}</div>`:''}`;
 }
 function hobiProfil(){
-  return `<section><h2>Hobilerim</h2>${prof.hobi.map(k=>{const c=hobi(k),A=hobL(k,'esya'),B=hobL(k,'yaris').filter(p=>gezi[p.id].g),su=A.filter(p=>!gezi[p.id].d),M=mdSay(B);return `<button class="hob" data-gy="${gyV({s:'hobi',h:k})}"><span><strong>${esc(c.ad)}</strong><span class="meta">${esc([su.slice(0,2).map(p=>p.ad).join(', ')+(su.length>2?` ve ${su.length-2} tane daha`:''),B.length&&`${B.length} ${low(c.bs)}`].filter(Boolean).join(' · ')||'Dokun, ayrıntılarını ekle')}</span></span><span class="mds">${M.map(([m])=>mdSvg(m)).join('')}</span></button>`}).join('')}<div class="chips"><button class="art" data-gy="${gyV({s:'hsec'})}">+ Hobi ekle</button></div></section>`;
+  return `<section><h2>Hobilerim</h2>${prof.hobi.map(k=>{const c=hobi(k),A=hobL(k,'esya'),B=hobL(k,'yaris').filter(p=>gezi[p.id].g),su=A.filter(p=>!gezi[p.id].d),M=mdSay(B);return `<button class="hob" data-gy="${gyV({s:'hobi',h:k})}">${kapak({id:k,hb:k,tip:'esya',ad:c.ad},'mini')}<span><strong>${esc(c.ad)}</strong><span class="meta">${esc([su.slice(0,2).map(p=>p.ad).join(', ')+(su.length>2?` ve ${su.length-2} tane daha`:''),B.length&&`${B.length} ${low(c.bs)}`].filter(Boolean).join(' · ')||'Dokun, ayrıntılarını ekle')}</span></span><span class="mds">${M.map(([m])=>mdSvg(m)).join('')}</span></button>`}).join('')}<div class="chips"><button class="art" data-gy="${gyV({s:'hsec'})}">+ Hobi ekle</button></div></section>`;
 }
 function kolProfil(){
-  return `<section><h2>Koleksiyonlarım</h2>${prof.kol.map(k=>{const c=hobi(k),A=hobL(k,'esya'),n=A.filter(p=>gezi[p.id].g&&dI(gezi[p.id])!==3).length,ar=A.filter(p=>dI(gezi[p.id])===1).length,F=A.flatMap(p=>gezi[p.id].ft||[]).slice(0,2);return `<button class="hob" data-gy="${gyV({s:'hobi',h:k})}"><span><strong>${esc(c.ad)}</strong><span class="meta">${[n&&`${say(n)} parça`,ar&&`${say(ar)} aranıyor`].filter(Boolean).join(' · ')||'Dokun, parçalarını ekle'}</span></span><span class="kft">${F.map(f=>`<span data-ft="${esc(f)}"></span>`).join('')}</span></button>`}).join('')}<div class="chips"><button class="art" data-gy="${gyV({s:'hsec',kol:1})}">+ Koleksiyon ekle</button></div></section>`;
+  return `<section><h2>Koleksiyonlarım</h2>${prof.kol.map(k=>{const c=hobi(k),A=hobL(k,'esya'),n=A.filter(p=>gezi[p.id].g&&dI(gezi[p.id])!==3).length,ar=A.filter(p=>dI(gezi[p.id])===1).length,F=A.flatMap(p=>gezi[p.id].ft||[]).slice(0,2);return `<button class="hob" data-gy="${gyV({s:'hobi',h:k})}">${kapak({id:k,hb:k,tip:'esya',ad:c.ad},'mini')}<span><strong>${esc(c.ad)}</strong><span class="meta">${[n&&`${say(n)} parça`,ar&&`${say(ar)} aranıyor`].filter(Boolean).join(' · ')||'Dokun, parçalarını ekle'}</span></span><span class="kft">${F.map(f=>`<span data-ft="${esc(f)}"></span>`).join('')}</span></button>`}).join('')}<div class="chips"><button class="art" data-gy="${gyV({s:'hsec',kol:1})}">+ Koleksiyon ekle</button></div></section>`;
 }
 function hobiCiz(o,l){
   const c=hobi(o.h),A=hobL(o.h,'esya'),B=hobL(o.h,'yaris'),M=mdSay(B);$('gyt').textContent=c.ad;
-  const st=p=>{const x=gezi[p.id];return `<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([x.tr,x.sr,x.sn&&(isKol(p.hb)?x.sn+' adet':'Sıra: '+x.sn),x.yl,p.ust,x.p&&x.p+'/10',x.f&&'Favori'].filter(Boolean).join(' · '))}</span></button><span class="mds">${x.md&&x.g&&MDL[x.md]?mdSvg(x.md):''}</span></div>`};
+  const st=p=>{const x=gezi[p.id];return `<div class="yer"><button type="button" class="ac rs" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'mini')}<b>${esc(p.ad)}</b><span class="meta">${esc([x.tr,x.sr,x.sn&&(isKol(p.hb)?x.sn+' adet':'Sıra: '+x.sn),x.yl,p.ust,x.p&&x.p+'/10',x.f&&'Favori'].filter(Boolean).join(' · '))}</span></button><span class="mds">${x.md&&x.g&&MDL[x.md]?mdSvg(x.md):''}</span></div>`};
   const gr=(b,L)=>L.length?`${b?`<p class="meta" style="margin:12px 0 0;font-weight:700">${b}</p>`:''}${L.map(st).join('')}`:'',ek=(t,b)=>`<button type="button" class="next" data-gy="${gyV({s:'hekle',h:o.h,t})}" style="width:100%;margin-top:12px">+ ${b} ekle</button>`;
-  l.innerHTML=(M.length?`<div class="mdl">${M.map(([k,n])=>`<span>${mdSvg(k)}${n} ${low(MDL[k][0])}</span>`).join('')}</div>`:'')
+  l.innerHTML=`<div class="yfb"><span class="fo" data-yf="${esc('h:'+o.h)}"></span></div><div class="yfa"><span class="meta" id="yfk"></span></div>`+(M.length?`<div class="mdl">${M.map(([k,n])=>`<span>${mdSvg(k)}${n} ${low(MDL[k][0])}</span>`).join('')}</div>`:'')
    +(c.a||c.kol?`${c.a?`<h3>${c.a}</h3>`:`<p class="meta" style="margin:14px 0 0">${A.length?`${say(A.filter(p=>gezi[p.id].g&&dI(gezi[p.id])!==3).length)} parça sende, ${say(A.filter(p=>dI(gezi[p.id])===1).length)} parça arıyorsun.`:'Parçalarını ekle, aradıklarını da işaretle.'}</p>`}${c.ad_.map((b,i)=>gr(b,A.filter(p=>dI(gezi[p.id])===i))).join('')}${ek('esya',c.as)}`:'')
    +(c.b?`<h3>${c.b}</h3>${gr('',B.filter(p=>gezi[p.id].g))}${gr('Katılmak istediklerim',B.filter(p=>!gezi[p.id].g))}${ek('yaris',c.bs)}`:'')
    +(T=>T.length||MODEL[o.h]||c.kol?`<h3>Etiketler</h3>${c.kol?`<div class="chips">${etCip(o.h,'esya',c.ad)}</div>`:''}${T.length?`<p class="meta">Takip ettiklerin</p><div class="chips">${T.map(e=>etCip(o.h,hobi(o.h).bo.includes(e)?'yaris':'esya',e)).join('')}</div>`:''}${MODEL[o.h]?`<button type="button" class="next" data-gy="${gyV({s:'hmod',h:o.h})}" style="width:100%;margin-top:8px">Modelleri keşfet</button>`:''}`:'')(prof.takip.filter(t=>t.startsWith(o.h+'|')).map(t=>t.slice(o.h.length+1)).filter(t=>!c.kol||t!==c.ad))
    +(c.kol||A.length?'':`<p class="meta" style="margin:26px 0 8px">Bu senin hobin değil de bir kez denediğin bir şey mi?</p><button type="button" class="next" data-ha="1" style="width:100%">Aktivitelerime taşı</button>`)
-   +'<button type="button" class="sil" data-hx>'+(c.kol?'Koleksiyonlarımdan':'Hobilerimden')+' çıkar</button>';
+   +'<button type="button" class="sil" data-hx>'+(c.kol?'Koleksiyonlarımdan':'Hobilerimden')+' çıkar</button>';if(YF['h:'+o.h])yfKim('h:'+o.h);
 }
+const hSec=c=>`<button type="button" class="tile yt" data-hk="${esc(c.k)}">${kapak({id:c.k,hb:c.k,tip:'esya',ad:c.ad})}<span class="ytx"><b>${esc(c.ad)}</b></span></button>`,hEk=(h,a,v)=>`<button type="button" class="tile yt" data-hy="${esc(a)}"${v?' aria-pressed="true"':''}>${kapak({id:'+'+a,hb:h,tip:'esya',ad:a})}<span class="ytx"><b>${v?'✓ ':''}${esc(a)}</b></span></button>`;
 function hobiSec(o,l){
   const q=$('gys').value.trim(),W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),uy=s=>{const n=' '+norm(s);return W.every(w=>n.includes(w))};o.q=q;let h='';
   if(o.s==='hmod'||o.t==='esya'&&MODEL[o.h]){
     const L=MODEL[o.h],ek=o.s==='hekle';$('gyt').textContent=ek?hobi(o.h).as+' ekle':'Modeller';$('gys').placeholder='Marka veya model';$('gys').setAttribute('aria-label','Marka veya model');
     if(ek&&q&&!L.some(x=>x.n===' '+norm(q)+' '))h+=`<button type="button" class="main" data-hy="${esc(q)}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” ekle</button>`;
-    if(W.length){const V=L.filter(x=>W.every(w=>x.n.includes(w))||bit(q).length>2&&bit(x.ad).includes(bit(q)));h+=V.length?`<div class="chips" style="margin-top:16px">${V.slice(0,60).map(x=>ek?`<button type="button" class="art" data-hy="${esc(x.ad)}">+ ${esc(x.ad)}</button>`:etCip(o.h,'esya',x.ad)).join('')}</div>`:ek?'':'<p class="meta" style="margin-top:16px">Bu adla model bulunamadı.</p>'}
+    if(W.length){const V=L.filter(x=>W.every(w=>x.n.includes(w))||bit(q).length>2&&bit(x.ad).includes(bit(q)));h+=V.length?`<div class="${ek?'akg':'chips'}" style="margin-top:16px">${V.slice(0,60).map(x=>ek?hEk(o.h,x.ad):etCip(o.h,'esya',x.ad)).join('')}</div>`:ek?'':'<p class="meta" style="margin-top:16px">Bu adla model bulunamadı.</p>'}
     else h+=`<p class="meta" style="margin-top:14px">Model adını yaz ya da markasını seç.</p><div class="chips">${L.marka.map(m=>`<button type="button" data-mk="${esc(m)}">${esc(m)}</button>`).join('')}</div>`;
     l.innerHTML=h;return;
   }
   if(o.s==='hsec'&&o.kol){
     $('gyt').textContent='Koleksiyon ekle';$('gys').placeholder='Ne biriktiriyorsun?';const V=[...KOL.values()].filter(c=>!prof.kol.includes(c.k)&&uy(c.ad));
     if(norm(q)&&![...KOL.values()].some(c=>norm(c.ad)===norm(q)))h+=`<button type="button" class="main" data-hk="${esc('k:+'+q.slice(0,36))}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” koleksiyonunu ekle</button>`;
-    h+=`<div class="chips" style="margin-top:16px">${V.map(c=>`<button type="button" class="art" data-hk="${c.k}">+ ${esc(c.ad)}</button>`).join('')}</div>`;
+    h+=`<div class="akg" style="margin-top:16px">${V.map(hSec).join('')}</div>`;
   }else if(o.s==='hsec'){
     $('gyt').textContent='Hobi ekle';$('gys').placeholder='Hobi adı';const V=[...HOB.values()].filter(c=>!prof.hobi.includes(c.k)&&c.k!=='koleksiyon'&&uy(c.ad));
     if(norm(q)&&![...HOB.values()].some(c=>norm(c.ad)===norm(q)))h+=`<button type="button" class="main" data-hk="${esc('+'+q.slice(0,40))}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” hobisini ekle</button>`;
-    h+=`<div class="chips" style="margin-top:16px">${V.map(c=>`<button type="button" class="art" data-hk="${c.k}">+ ${esc(c.ad)}</button>`).join('')}</div>`;
+    h+=`<div class="akg" style="margin-top:16px">${V.map(hSec).join('')}</div>`;
   }else{
     const c=hobi(o.h),es=o.t==='esya',V=(es?c.ao:c.bo).filter(uy);$('gyt').textContent=(es?c.as:c.bs)+' ekle';$('gys').placeholder=o.h==='bisiklet'&&es?'Marka ve model':'Adını yaz';
     const vr=c.kol?new Set(hobL(o.h,'esya').map(p=>norm(p.ad))):new Set();if(c.kol)$('gys').placeholder=c.as+' adı';
     if(q&&!V.some(a=>norm(a)===norm(q)))h+=`<button type="button" class="main" data-hy="${esc(q)}" style="width:100%;min-height:52px;border-radius:26px;margin-top:16px">“${esc(q)}” ekle</button>`;
-    h+=V.length?`<p class="meta" style="margin-top:14px">${c.kol?'Art arda dokunarak birden çok parça ekleyebilirsin.':'Adını yaz ya da buradan seç, sonra ayrıntısını ekleyebilirsin.'}</p><div class="chips">${V.map(a=>`<button type="button" class="art" data-hy="${esc(a)}"${vr.has(norm(a))?' aria-pressed="true"':''}>${vr.has(norm(a))?'✓':'+'} ${esc(a)}</button>`).join('')}</div>`:q?'':'<p class="meta" style="margin-top:14px">Yukarıya adını yaz.</p>';
+    h+=V.length?`<p class="meta" style="margin-top:14px">${c.kol?'Art arda dokunarak birden çok parça ekleyebilirsin.':'Adını yaz ya da buradan seç, sonra ayrıntısını ekleyebilirsin.'}</p><div class="akg" style="margin-top:12px">${V.map(a=>hEk(o.h,a,vr.has(norm(a)))).join('')}</div>`:q?'':'<p class="meta" style="margin-top:14px">Yukarıya adını yaz.</p>';
   }
   $('gys').setAttribute('aria-label',$('gys').placeholder);l.innerHTML=h;
 }
@@ -1240,7 +1242,7 @@ function tatGorunum(){
   <section><h2>Türüne göre</h2><div class="chips">${Object.entries(Y.d.kat).map(([c,a])=>`<button data-gy="${gyV({s:'liste',tip:'yemek',kat:c})}">${a}${kt[c][0]?` <small style="font-weight:700;color:var(--act)">${say(kt[c][0])}</small>`:''}</button>`).join('')}</div></section>
   ${ist.length?`<section><h2>Denemek istediklerim${adet(ist)}</h2>${cip(ist.slice(0,30))}</section>`:''}
   ${fav.length?`<section><h2>Favorilerim${adet(fav)}</h2>${cip(fav.slice(0,30))}</section>`:''}
-  ${top.length?`<section><h2>En yüksek puan verdiklerim</h2>${top.map(p=>`<div class="yer"><button type="button" class="ac" data-gy="${gyV({s:'yer',id:p.id})}"><b>${esc(p.ad)}</b><span class="meta">${esc([p.tip!=='yemek'&&GT[p.tip][0],p.ust].filter(Boolean).join(' · '))}</span></button><span class="stars">${gezi[p.id].p}/10</span></div>`).join('')}</section>`:''}`;
+  ${top.length?`<section><h2>En yüksek puan verdiklerim</h2>${top.map(p=>`<div class="yer"><button type="button" class="ac rs" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'mini')}<b>${esc(p.ad)}</b><span class="meta">${esc([p.tip!=='yemek'&&GT[p.tip][0],p.ust].filter(Boolean).join(' · '))}</span></button><span class="stars">${gezi[p.id].p}/10</span></div>`).join('')}</section>`:''}`;
 }
 /* mekân arama: yalnızca düğmeye basınca OpenStreetMap'e sorar */
 const OSMT={restaurant:'restoran',fast_food:'restoran',food_court:'restoran',cafe:'kafe',ice_cream:'kafe',pastry:'kafe',confectionery:'kafe',bakery:'kafe',coffee:'kafe',bar:'bar',pub:'bar',nightclub:'bar',biergarten:'bar'};
@@ -1258,7 +1260,7 @@ async function mekAra(q){
 }
 /* yer penceresi: ara, liste ya da tek yer; gyY geri yığını */
 function gyAc(o,odak){gyY.push({...o,n:60,k:0});if(!o.q)$('gys').value='';show('gy');yerYukle();gyCiz();$('gyl').scrollTop=0;if(odak)$('gys').focus()}
-const satir=(p,S,ust=true,fv)=>`<div class="yer"><button type="button" class="ac${/^(il|ilce|aktivite|yemek|atolye)$/.test(p.tip)?' rs':''}" data-gy="${gyV({s:'yer',id:p.id})}">${/^(il|ilce|aktivite|yemek|atolye)$/.test(p.tip)?kapak(p,'mini'):''}<b>${esc(p.ad)}</b><span class="meta">${esc([fv&&GT[p.tip][0],gezi[p.id]?.ad!==etkT(gezi[p.id])&&etkT(gezi[p.id]),ust&&(fv||p.tip!=='il')&&p.ust,(p.tip==='il'||p.tip==='ilce')&&MES.get(p.id)?.[0],gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&(p.tip==='atolye'?'Katılmak istiyorum':p.tip==='aktivite'?'Yapmak istiyorum':grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum')].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" ${fv?'data-tf':'data-tik'}="${esc(p.id)}" aria-pressed="${fv?!!gezi[p.id]?.f:S.has(p.id)}" aria-label="${esc(p.ad)}, ${fv?'favorim':p.tip==='yemek'?'tattım':p.tip==='atolye'?'katıldım':p.tip==='aktivite'?'yaptım':'gittim'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
+const satir=(p,S,ust=true,fv)=>`<div class="yer"><button type="button" class="ac rs" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'mini')}<b>${esc(p.ad)}</b><span class="meta">${esc([fv&&GT[p.tip][0],gezi[p.id]?.ad!==etkT(gezi[p.id])&&etkT(gezi[p.id]),ust&&(fv||p.tip!=='il')&&p.ust,MES.get(p.id)?.[0],gezi[p.id]?.p&&gezi[p.id].p+'/10',gezi[p.id]?.f&&'Favori',!S.has(p.id)&&gezi[p.id]?.l&&(p.tip==='atolye'?'Katılmak istiyorum':p.tip==='aktivite'?'Yapmak istiyorum':grp(p.tip)==='tat'?'Denemek istiyorum':'Gitmek istiyorum')].filter(Boolean).join(' · '))}</span></button><button type="button" class="tik" ${fv?'data-tf':'data-tik'}="${esc(p.id)}" aria-pressed="${fv?!!gezi[p.id]?.f:S.has(p.id)}" aria-label="${esc(p.ad)}, ${fv?'favorim':p.tip==='yemek'?'tattım':p.tip==='atolye'?'katıldım':p.tip==='aktivite'?'yaptım':'gittim'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></button></div>`;
 const trS=(a,b)=>a.ad.localeCompare(b.ad,'tr');
 function yerAra(q,tip,b){
   const W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),F=W.join(''),O={ulke:0,il:1,sehir:2,ilce:3,semt:3.5,koy:4,tarih:4,deniz:4,atolye:4,aktivite:4,yemek:0,restoran:1,kafe:1,bar:1};
@@ -1340,7 +1342,7 @@ function yerCiz(o,l,S){
   else if(p.tip==='il')h+=alt('İlçeler',A.filter(a=>a.tip==='ilce'&&a.il===p.il).sort(trS))+alt('Tarihi yerler',A.filter(a=>a.tip==='tarih'&&a.il===p.il).sort(trS))+alt('Koylar, plajlar ve göller',A.filter(a=>/koy|deniz/.test(a.tip)&&a.il===p.il).sort(trS))+lez(a=>a.il===p.il)+mk(a=>a.il===p.il);
   else if(p.tip==='ilce')h+=alt('Semtler',A.filter(a=>a.tip==='semt'&&a.ic===p.id).sort(trS))+alt('Gezilecek yerler',A.filter(a=>a.ic===p.id&&a.tip!=='semt'&&grp(a.tip)==='gez').sort(trS))+mk(a=>a.ic===p.id);
   else if(p.tip==='sehir'||p.tip==='semt')h+=mk(a=>a.ic===p.id);
-  const yk=yfK(yfId(p));if(yk&&!(/^(aktivite|yemek|atolye)$/.test(p.tip)&&x.ft?.length)){const m=!yfOz(yk)&&MES.get(yk);h=`<div class="yfb"><span class="fo" data-yf="${esc(yk)}"></span></div><div class="yfa">${m?`<b>Meşhuru: ${esc(m[0])}</b>`:''}<span class="meta" id="yfk"></span></div>`+h}
+  const yk=yfK(yfId(p));if(yk&&!(!/^(il|ilce)$/.test(p.tip)&&x.ft?.length)){const m=!yfOz(yk)&&MES.get(yk)?.[0]&&MES.get(yk);h=`<div class="yfb"><span class="fo" data-yf="${esc(yk)}"></span></div><div class="yfa">${m?`<b>Meşhuru: ${esc(m[0])}</b>`:''}<span class="meta" id="yfk"></span></div>`+h}
   l.innerHTML=h;ftDoldur(l);oyOner();if(YF[yk])yfKim(yk);
 }
 /* boş kalan kaydı siler */
@@ -1464,7 +1466,7 @@ const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatr
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
 let MES=new Map();const YF=LS.get('raf-yerf3',{}),yfYok=new Set(),yfQ=new Set();let yfT;
 if(LS.get('raf-yerfv',0)!==9){for(const k in YF)if(k[0]==='w'||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',9)}catch(e){}}
-const yfOz=id=>/^[aqyw]:/.test(id);
+const yfOz=id=>/^[aqywbhe]:/.test(id);
 /* yemek adından fotoğraf başlığı: [başlıklar, kendisi mi (1) türü mü (0)] */
 const YR=[],yfEk=(w,k)=>k.length<4?w===k||w.startsWith(k)&&/^(i|u|si|su)$/.test(w.slice(k.length)):w.startsWith(k);
 function yfYe(ad){
@@ -1484,9 +1486,10 @@ async function yfYemek(I){
     p=kur(id);if(p)yfKoy(id,p,0);
   }
 }
+const yfYt=id=>({ulke:'u',sehir:'s',tarih:'t',koy:'k',deniz:'d',semt:'m'})[yer(id)?.tip]||'';
 const yfAk=p=>{const x=gezi[p.id]||{},ad=x.tr||p.sh||p.ad,b=bit(ad);if(/^(Doğa yürüyüşü|Müze gezisi)$/.test(ad)&&(x.tr||p.sh)&&p.ad!==ad&&p.ad.length>4)return `q:${p.ad}|${ad}`;const h=ad==='Go-kart'?{a:'Karting'}:AKT.find(k=>bit(k.a)===b)||b.length>3&&AKT.find(k=>{const c=bit(k.a);return c.length>3&&(b.includes(c)||c.includes(b))});return h?'a:'+h.a:''};
 const yfAt=p=>{const b=bit(p.ad),W=norm(p.ad).split(' ');let h=null;for(const k of ATL){const c=bit(k.a),K=norm(k.a).split(' ');if(c===b)return 'w:'+k.a;if((c.length>3?W.some((_,i)=>W.slice(i).join('').startsWith(c)):W.includes(c))||K.length>1&&K.some(x=>x.length>4&&W.some(w=>w.startsWith(x))))if(!h||k.a.length>h.length)h=k.a}return h?'w:'+h:''};
-const yfId=p=>p.tip==='atolye'?yfAt(p):p.tip==='il'||p.tip==='ilce'?p.id:p.tip==='aktivite'?yfAk(p):p.tip==='yemek'?'y:'+p.ad.replace(/\|/g,' '):'';
+const yfId=p=>p.hb?p.id===p.hb?'h:'+p.hb:`e:${p.hb.replace(/\|/g,' ')}|${p.ad.replace(/\|/g,' ')}`:p.tip==='yazi'?'':MEK.includes(p.tip)?`b:${p.tip}${hash(p.id)%3}`:p.tip==='atolye'?yfAt(p):p.tip==='il'||p.tip==='ilce'?p.id:p.tip==='aktivite'?yfAk(p):p.tip==='yemek'?'y:'+p.ad.replace(/\|/g,' '):yer(p.id)?p.id:'';
 const yfK=id=>/^c:..:Merkez$/.test(id)&&!MES.has(id)?'i:'+id.slice(2,4):id;
 const yfIyi=(p,d)=>p&&!p.missing&&p.thumbnail&&/^https:/.test(p.thumbnail.source)&&p.thumbnail.width>=200&&!/\.svg|\bmap|harita|locat|konum|logo|amblem|seal|m[üu]hr|flag|bayra[kğ]|belediye|district|k[öo]e?hler|thom[eé]_|illustration|medizinal|plan[_.]|satellite|uydu|landsat|nasa|_iss|from_space|collage|kolaj|montage/i.test(p.pageimage||'')&&(!d||/ilçe/i.test(p.description||''));
 const yfW=(p,l='tr')=>wiki(l,{prop:'pageimages|description',piprop:'thumbnail|name',pithumbsize:330,pilicense:'free',...p}).then(j=>j.query||{});
@@ -1501,38 +1504,63 @@ const yfImg=(e,u)=>{if(e.dataset.yy)return;e.dataset.yy=1;const L=e.closest('.yf
   }
   delete e.dataset.yy;
 })()};
-const yfSu=()=>{const p=yer(gyY[gyY.length-1]?.id||'');return p?yfK(yfId(p)):''};
-const yfYaz=id=>{if(YF[id]&&gyY[gyY.length-1]?.s==='yer'&&yfSu()===id)yfKim(id);for(const e of document.querySelectorAll('[data-yf]:empty'))if(yfK(e.dataset.yf)===id&&YF[id]){yfImg(e,YF[id][0])}};
+const yfSu=()=>{const o=gyY[gyY.length-1]||{};if(o.s==='hobi')return 'h:'+o.h;const p=o.s==='yer'&&yer(o.id||'');return p?yfK(yfId(p)):''};
+const yfYaz=id=>{if(YF[id]&&yfSu()===id)yfKim(id);for(const e of document.querySelectorAll('[data-yf]:empty'))if(yfK(e.dataset.yf)===id&&YF[id]){yfImg(e,YF[id][0])}};
+/* bulunamayana en yakın fotoğraf: parça → hobisi, semt ve koy → ilçesi, şehir → ülkesi (temsilî) */
+const yfUst=id=>{if(id[0]==='e')return 'h:'+id.slice(2,id.lastIndexOf('|'));if(yfOz(id)||/^[iu]:/.test(id))return '';const p=yer(id);return !p?'':p.tip==='koy'&&!p.ic&&!p.il?'b:koy':p.ic&&p.ic!==id?yfK(p.ic):p.il?'i:'+p.il:p.ul&&p.ul!=='TR'?'u:'+p.ul:p.tip==='koy'||p.tip==='tarih'?'b:'+p.tip:''};
+const yfKisi=/futbol|basketbol|kulüb|oyuncu|şarkıcı|politikacı|yazar|ressam|padişah|albüm|film|dizi|şarkı|soyad|erkek ad|kadın ad|anlam ayrımı|şirket|marka|muharebe|savaş|deprem|üniversite|gazete|ülke\b|takımı|\(\d{4}/i,yfYerT={k:/koy|plaj|köy|mahalle|belde|ada|ilçe|tatil|turi|yerleşim|vadi|burn|semt|göl|deniz|park|kent/i,m:/mahalle|semt|köy|belde|yerleşim|ilçe/i};
+const yfYu=(id,p,t)=>{const D=p.description||'';return yfIyi(p)&&!yfKisi.test(D)&&(D?!yfYerT[id[0]]||yfYerT[id[0]].test(D):id[0]==='m'?t.includes(','):id[0]!=='k'||/ (koyu|plajı|adası|vadisi|burnu)$/i.test(t)||t.includes(','))};
+const yfEn=/film|album|novel|song|series|\bband\b|singer|actor|actress|born|politician|footballer|surname|given name|disambiguation|company|episode|character/i;
 async function yfGetir(){
+  if(!Y&&yerDurum!=='hata'){yerYukle();clearTimeout(yfT);yfT=setTimeout(yfGetir,400);return}
   const L=[...yfQ].filter(id=>!YF[id]&&!yfYok.has(id)&&(yfOz(id)||yer(id)));yfQ.clear();if(!L.length||!navigator.onLine)return;
+  await yfAl(L);try{LS.set('raf-yerf3',YF)}catch(e){}
+}
+async function yfAl(L){
   L.forEach(id=>yfYok.add(id)); /* bu açılışta bir kez denenir */
-  const oz=p=>p.tip==='il'?[p.ad+' (il)',p.ad]:[p.ad+', '+p.ust,p.ad],sor=async(S,m,l)=>{ /* S: [kimlik, başlıklar] */
+  const oz=p=>p.tip==='il'?[p.ad+' (il)',p.ad]:[p.ad+', '+p.ust,p.ad],sor=async(S,m,l,c)=>{ /* S: [kimlik, başlıklar] */
     const A=[...new Set(S.flatMap(x=>x[1]))];
     for(let i=0;i<A.length;i+=50){
       const q=await yfW({titles:A.slice(i,i+50).join('|')},l),M={};for(const p of q.pages||[])M[p.title]=p;
       const to=t=>{for(const m of [q.normalized,q.redirects])for(const r of m||[])if(r.from===t)t=r.to;return t};
-      for(const [id,B] of S)if(!YF[id])for(const t of B){const p=M[to(t)];if(yfIyi(p,!m&&id[0]==='c')){yfKoy(id,p,m);break}}
+      for(const [id,B] of S)if(!YF[id])for(const t of B){const p=M[to(t)];if(p&&(c?c(id,p,t):yfIyi(p,!m&&id[0]==='c'))){yfKoy(id,p,m);break}}
     }
   };
   try{
     const Q=L.filter(id=>id[0]==='q');if(Q.length)await sor(Q.map(id=>[id,[id.slice(2).split('|')[0]]]),1);
     const YE=L.filter(id=>id[0]==='y');if(YE.length)await yfYemek(YE);
-    const E=L.filter(id=>yfOz(id)&&id[0]!=='y'&&!YF[id]);if(E.length)await sor(E.map(id=>[id,MES.get(id[0]==='q'?'a:'+id.split('|')[1]:id)?.[1].split('~')||[]]),1,'en');
-    const U=L.filter(id=>MES.has(id)&&!yfOz(id));if(U.length)await sor(U.map(id=>[id,[MES.get(id)[1]]]),1);
+    const P=L.filter(id=>id[0]==='e').map(id=>{const i=id.lastIndexOf('|');return [id,hobi(id.slice(2,i)),id.slice(i+1)]});
+    if(P.length){
+      const EN=P.filter(([,c,a])=>a.length>4&&/\S \S|\d/.test(a)),TR=P.filter(([,c,a])=>[...c.ao,...c.bo].includes(a));
+      if(EN.length)await sor(EN.map(([id,,a])=>[id,[a]]),1,'en',(id,p)=>yfIyi(p)&&!yfEn.test(p.description||''));
+      const T=TR.filter(([id])=>!YF[id]);if(T.length)await sor(T.map(([id,,a])=>[id,[a]]),1,'tr',(id,p)=>yfIyi(p)&&!yfKisi.test(p.description||''));
+    }
+    const HK=L.filter(id=>id[0]==='h'&&!MES.has(id));if(HK.length)await sor(HK.map(id=>[id,[hobi(id.slice(2)).ad]]),0,'tr',(id,p)=>yfIyi(p)&&!yfKisi.test(p.description||''));
+    const E=L.filter(id=>(yfOz(id)&&!/^[ye]:/.test(id)||MES.get(id)?.[0]==='')&&!YF[id]);if(E.length)await sor(E.map(id=>[id,MES.get(id[0]==='q'?'a:'+id.split('|')[1]:id)?.[1].split('~')||[]]),1,'en');
+    for(const id of E)if(id[0]==='b'&&YF[id])YF[id][2]=0;
+    const U=L.filter(id=>MES.get(id)?.[0]&&!yfOz(id));if(U.length)await sor(U.map(id=>[id,[MES.get(id)[1]]]),1);
     for(const id of U)if(!YF[id]){
       const a=MES.get(id)[0],p=yer(id),W=norm(a).split(' ').filter(w=>w.length>3),q=await yfW({generator:'search',gsrsearch:a+' '+(p.tip==='il'?p.ad:p.ust),gsrlimit:4});
       const h=(q.pages||[]).sort((a,b)=>a.index-b.index).find(x=>yfIyi(x)&&norm(x.title).split(' ').some(t=>W.some(w=>t.startsWith(w.slice(0,5)))));if(h)yfKoy(id,h,1);
     }
-    const K=L.filter(id=>!YF[id]&&!yfOz(id));if(K.length)await sor(K.map(id=>[id,oz(yer(id))]),0);
+    const K=L.filter(id=>!YF[id]&&/^[ic]:/.test(id));if(K.length)await sor(K.map(id=>[id,oz(yer(id))]),0);
+    const N=L.filter(id=>!YF[id]&&!yfOz(id)&&!/^[ic]:/.test(id)&&yfYt(id));
+    if(N.length)await sor(N.map(id=>{const p=yer(id),i=p.il&&Y.M.get('i:'+p.il)?.ad,c=p.ic&&Y.M.get(p.ic)?.ad;return [id,p.tip==='sehir'?[p.ad+' (şehir)',p.ad+', '+p.ust,p.ad]:[c&&p.ad+', '+c,i&&p.ad+', '+i,p.ad].filter(Boolean)]}),1,'tr',(id,p,t)=>yfYu(yfYt(id)+':',p,t));
+    for(const id of N)if(!YF[id]&&yfYt(id)!=='m'){
+      const p=yer(id),W=norm(p.ad).split(' ').filter(w=>w.length>3),q=W.length?await yfW({generator:'search',gsrsearch:p.ad+' '+p.ust,gsrlimit:5}):{};
+      const h=(q.pages||[]).sort((a,b)=>a.index-b.index).find(x=>yfIyi(x)&&!yfKisi.test((x.description||'')+' '+x.title)&&norm(x.title).split(' ').some(t=>t.startsWith(W[0].slice(0,6))));if(h)yfKoy(id,h,1);
+    }
+    const G=L.filter(id=>!YF[id]&&yfUst(id)),B=[...new Set(G.map(yfUst))].filter(id=>!YF[id]&&!yfYok.has(id));if(B.length)await yfAl(B);
+    for(const id of G){const u=YF[yfUst(id)];if(u){YF[id]=[u[0],u[1],0];yfYaz(id)}}
   }catch(e){L.forEach(id=>YF[id]||yfYok.delete(id))}
-  try{LS.set('raf-yerf3',YF)}catch(e){}
 }
 const yfG='IntersectionObserver' in window?new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){yfG.unobserve(e.target);const id=yfK(e.target.dataset.yf);if(YF[id])yfYaz(id);else{yfQ.add(id);clearTimeout(yfT);yfT=setTimeout(yfGetir,120)}}},{rootMargin:'250px'}):null;
 const yfBak=()=>{if(yfG)for(const e of document.querySelectorAll('[data-yf]:empty:not([data-yg])')){e.dataset.yg=1;yfG.observe(e)}};
 if(yfG){const o=new MutationObserver(yfBak);for(const k of ['view','gyl','dlg'])o.observe($(k),{childList:true,subtree:true})}
+$('ayar').addEventListener('toggle',()=>{const L=['raf','gez','tat','yap'].map(k=>YF['b:'+k]).filter(Boolean);$('yfAna').innerHTML=L.length?'Ana ekrandakiler: '+L.map((f,i)=>`<a href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(f[1]))}" target="_blank" rel="noopener">${i+1}. fotoğraf</a>`).join(', ')+'.':''});
 /* fotoğrafı çeken ve lisansı */
 async function yfKim(id){
-  const e=$('yfk'),f=YF[id];if(!e||!f)return;const L='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f[1]),yaz=t=>{if(e.isConnected)e.innerHTML=`<a href="${esc(L)}" target="_blank" rel="noopener">${id[0]==='y'&&!f[2]?'Temsilî fotoğraf':'Fotoğraf'}: ${esc(t)}</a>`};yaz('Wikimedia Commons');
+  const e=$('yfk'),f=YF[id];if(!e||!f)return;const L='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f[1]),yaz=t=>{if(e.isConnected)e.innerHTML=`<a href="${esc(L)}" target="_blank" rel="noopener">${!f[2]&&!/^[ic]:/.test(id)?'Temsilî fotoğraf':'Fotoğraf'}: ${esc(t)}</a>`};yaz('Wikimedia Commons');
   try{const j=await wiki('tr',{titles:'Dosya:'+f[1],prop:'imageinfo',iiprop:'extmetadata',iiextmetadatafilter:'Artist|LicenseShortName'}),m=j.query.pages[0].imageinfo[0].extmetadata,d=new DOMParser().parseFromString(m.Artist?.value||'','text/html').body.textContent.replace(/\s+/g,' ').trim().slice(0,60);yaz([d||'Wikimedia Commons',m.LicenseShortName?.value].filter(Boolean).join(' · '))}catch(e){}
 }
 const kapak=(p,cls='')=>{const C=pal(p),f=gezi[p.id]?.ft?.[0];return `<span class="yk ${cls}${GENIS.test(sahneAd(p))?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SAHNE[sahneAd(p)]}</svg>${f?`<span class="fo" data-ft="${esc(f)}"></span>`:yfId(p)?`<span class="fo" data-yf="${esc(yfId(p))}"></span>`:''}</span>`};
@@ -1572,7 +1600,7 @@ function alanlar(){
   for(const id in gezi){const x=gezi[id];if(!x.g||x.hb)continue;const t=grp(x.tip||{y:'yemek'}[id[0]]||'il');if(t in G)G[t]++}
   return [['İzledim, okudum',yz([[n('film'),'film'],[n('dizi'),'dizi'],[n('kitap'),'kitap']]),'data-raf=""','data-add="tur-"','kitap'],['Gezdim',yz([[G.gez,'yer']]),'data-gez="gez"','data-gez="gez"','koy'],['Tattım',yz([[G.tat,'lezzet ve mekân']]),'data-gez="tat"','data-gez="tat"','yemek'],['Yaptım',yz([[N.hob,'hobi'],[N.akt,'aktivite'],[N.kol,'koleksiyon'],[N.atl,'workshop']].filter(a=>a[0]).slice(0,2)),'data-bol="yap"','data-bol="yap"','bisiklet']];
 }
-const alanT=([ad,n,ac,ek,s],i)=>{const C=PAL[[3,1,0,6][i]],m={film:'esya',dizi:'atolye'}[s]||s;return `<button class="tile yt" ${n?ac:ek}><span class="yk${GENIS.test(s)?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s==='kitap'?`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linejoin="round"><path d="M56 62c-10-8-24-9-34-6v48c10-3 24-2 34 6 10-8 24-9 34-6V56c-10-3-24-2-34 6zM56 62v48"/></g>`:SAHNE[m]}</svg></span><span class="ytx"><b>${ad}</b><i>${n||'Başla'}</i></span></button>`};
+const alanT=([ad,n,ac,ek,s],i)=>{const C=PAL[[3,1,0,6][i]],m={film:'esya',dizi:'atolye'}[s]||s;return `<button class="tile yt" ${n?ac:ek}><span class="yk${GENIS.test(s)?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s==='kitap'?`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linejoin="round"><path d="M56 62c-10-8-24-9-34-6v48c10-3 24-2 34 6 10-8 24-9 34-6V56c-10-3-24-2-34 6zM56 62v48"/></g>`:SAHNE[m]}</svg><span class="fo" data-yf="b:${['raf','gez','tat','yap'][i]}"></span></span><span class="ytx"><b>${ad}</b><i>${n||'Başla'}</i></span></button>`};
 /* ---- Kısa tur: on soruluk, biten bir hatırlama destesi; geçilenler tekrar sorulmaz ---- */
 let KTUR=null,turD='';
 const turG=()=>new Set(LS.get('raf-tur',[]));

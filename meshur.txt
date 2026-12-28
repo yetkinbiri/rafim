@@ -405,6 +405,602 @@ c:29:Kürtün|Örümcek Ormanları|Kürtün
 c:29:Torul|Karaca Mağarası
 c:30:Yüksekova|Cilo Dağları|Cilo Dağı
 c:12:Solhan|Yüzen adalar|Solhan
+s:GR:Atina||Parthenon
+s:GR:Selanik||White Tower of Thessaloniki
+s:GR:Kavala||Kavala
+s:GR:Halkidiki||Sithonia~Chalkidiki
+s:GR:Rodos||Palace of the Grand Master of the Knights of Rhodes~Rhodes (city)
+s:GR:Kos||Asclepeion of Kos~Kos
+s:GR:Meis||Kastellorizo
+s:GR:Santorini||Santorini
+s:GR:Mikonos||Mykonos
+s:GR:Girit||Chania~Balos
+s:GR:Korfu||Corfu (city)~Old Fortress, Corfu
+s:GR:Zakintos||Navagio
+s:GR:Simi||Symi
+s:GR:Midilli||Molyvos~Mytilene
+s:GR:Sakız||Pyrgi, Chios~Chios
+s:BG:Sofya||Alexander Nevsky Cathedral, Sofia
+s:BG:Filibe||Plovdiv Roman theatre~Plovdiv
+s:BG:Varna||Dormition of the Mother of God Cathedral, Varna~Varna, Bulgaria
+s:BG:Nesebar||Nesebar
+s:RO:Bükreş||Palace of the Parliament
+s:RO:Braşov||Biserica Neagră~Brașov
+s:RO:Sinaia||Peleș Castle
+s:RO:Sibiu||Sibiu
+s:MK:Üsküp||Stone Bridge (Skopje)
+s:MK:Ohri||Church of St. John at Kaneo~Ohrid
+s:MK:Manastır||Heraclea Lyncestis~Bitola
+s:MK:Kalkandelen||Šarena Džamija~Tetovo
+s:AL:Tiran||Et'hem Bej Mosque~Skanderbeg Square
+s:AL:Berat||Berat
+s:AL:İşkodra||Rozafa Castle
+s:AL:Sarande||Sarandë
+s:AL:Ergiri||Gjirokastër
+s:ME:Kotor||Kotor
+s:ME:Budva||Budva~Sveti Stefan
+s:RS:Belgrad||Belgrade Fortress
+s:RS:Novi Sad||Petrovaradin Fortress
+s:RS:Niş||Niš Fortress~Skull Tower
+s:BA:Saraybosna||Sebilj in Sarajevo~Baščaršija
+s:BA:Mostar||Stari Most
+s:BA:Konjic||Stara Ćuprija~Konjic
+s:XK:Prizren||Sinan Pasha Mosque (Prizren)~Prizren
+s:XK:Priştine||National Library of Kosovo
+s:HR:Dubrovnik||Walls of Dubrovnik~Dubrovnik
+s:HR:Split||Diocletian's Palace
+s:HR:Zagreb||Zagreb Cathedral~St. Mark's Church, Zagreb
+s:HR:Zadar||Church of St. Donatus
+s:HR:Pula||Pula Arena
+s:SI:Ljubljana||Triple Bridge~Dragon Bridge (Ljubljana)
+s:SI:Bled||Lake Bled
+s:HU:Budapeşte||Hungarian Parliament Building
+s:AT:Viyana||Schönbrunn Palace
+s:AT:Salzburg||Hohensalzburg Fortress
+s:AT:Innsbruck||Goldenes Dachl~Innsbruck
+s:AT:Hallstatt||Hallstatt
+s:AT:Graz||Schlossberg (Graz)~Graz
+s:CZ:Prag||Charles Bridge
+s:CZ:Cesky Krumlov||Český Krumlov Castle~Český Krumlov
+s:CZ:Karlovy Vary||Karlovy Vary
+s:SK:Bratislava||Bratislava Castle
+s:PL:Varşova||Royal Castle, Warsaw~Palace of Culture and Science
+s:PL:Krakow||Kraków Cloth Hall~Wawel Castle
+s:PL:Gdansk||Długi Targ~Gdańsk
+s:PL:Wroclaw||Market Square, Wrocław~Wrocław Town Hall
+s:DE:Berlin||Brandenburg Gate
+s:DE:Münih||New Town Hall (Munich)~Marienplatz
+s:DE:Hamburg||Elbphilharmonie~Speicherstadt
+s:DE:Köln||Cologne Cathedral
+s:DE:Frankfurt||Römer~Main Tower
+s:DE:Stuttgart||New Palace (Stuttgart)
+s:DE:Düsseldorf||Rheinturm
+s:DE:Dortmund||Westfalenstadion
+s:DE:Dresden||Dresden Frauenkirche
+s:DE:Leipzig||Monument to the Battle of the Nations
+s:DE:Nürnberg||Nuremberg Castle
+s:DE:Bremen||Bremen Roland~Bremen City Hall
+s:DE:Heidelberg||Heidelberg Castle
+s:DE:Hannover||New Town Hall (Hanover)
+s:CH:Zürih||Grossmünster
+s:CH:Cenevre||Jet d'Eau
+s:CH:Bern||Zytglogge
+s:CH:Basel||Basel Minster
+s:CH:Luzern||Kapellbrücke
+s:CH:Interlaken||Interlaken~Jungfrau
+s:CH:Zermatt||Zermatt
+s:CH:Lugano||Lake Lugano~Lugano
+s:IT:Roma||Colosseum
+s:IT:Milano||Milan Cathedral
+s:IT:Venedik||Grand Canal (Venice)~Rialto Bridge
+s:IT:Floransa||Florence Cathedral
+s:IT:Napoli||Castel dell'Ovo~Mount Vesuvius
+s:IT:Bologna||Two Towers, Bologna~Piazza Maggiore
+s:IT:Torino||Mole Antonelliana
+s:IT:Verona||Verona Arena
+s:IT:Pisa||Leaning Tower of Pisa
+s:IT:Siena||Piazza del Campo
+s:IT:Palermo||Palermo Cathedral
+s:IT:Katanya||Catania Cathedral~Mount Etna
+s:IT:Bari||Basilica of Saint Nicholas, Bari~Bari Cathedral
+s:IT:Como||Como Cathedral~Lake Como
+s:IT:Bergamo||Santa Maria Maggiore, Bergamo~Bergamo
+s:IT:Positano||Positano
+s:IT:Amalfi||Amalfi Cathedral~Amalfi, Campania
+s:IT:Sorrento||Sorrento
+s:IT:Capri||Faraglioni~Capri
+s:IT:Matera||Sassi di Matera~Matera
+s:IT:Cinque Terre||Vernazza~Cinque Terre
+s:IT:Trieste||Miramare Castle~Piazza Unità d'Italia
+s:IT:Cenova||Porto Antico~Boccadasse
+s:IT:Rimini||Tempio Malatestiano~Rimini
+s:VA:Vatikan||St. Peter's Basilica
+s:SM:San Marino||Guaita
+s:MT:Valletta||Valletta
+s:MT:Gozo||Cittadella (Gozo)~Gozo
+s:FR:Paris||Eiffel Tower
+s:FR:Nice||Promenade des Anglais~Nice
+s:FR:Lyon||Basilica of Notre-Dame de Fourvière
+s:FR:Marsilya||Notre-Dame de la Garde
+s:FR:Strazburg||Petite France, Strasbourg~Strasbourg Cathedral
+s:FR:Bordeaux||Place de la Bourse~Pont de pierre (Bordeaux)
+s:FR:Cannes||Cannes
+s:FR:Toulouse||Capitole de Toulouse
+s:FR:Lille||Grand Place (Lille)~Vieille Bourse
+s:FR:Colmar||Colmar
+s:FR:Annecy||Palais de l'Isle~Annecy
+s:FR:Chamonix||Mont Blanc~Aiguille du Midi
+s:FR:Avignon||Palais des Papes
+s:FR:Nantes||Château des ducs de Bretagne
+s:MC:Monte Carlo||Monte Carlo Casino
+s:ES:Barselona||Sagrada Família
+s:ES:Madrid||Royal Palace of Madrid
+s:ES:Sevilla||Plaza de España, Seville
+s:ES:Valencia||City of Arts and Sciences
+s:ES:Granada||Alhambra
+s:ES:Malaga||Alcazaba of Málaga
+s:ES:Bilbao||Guggenheim Museum Bilbao
+s:ES:San Sebastian||Beach of La Concha
+s:ES:İbiza||Ibiza Town~Es Vedrà
+s:ES:Mallorca||Palma Cathedral
+s:ES:Cordoba||Mosque–Cathedral of Córdoba
+s:ES:Toledo||Alcázar of Toledo~Toledo, Spain
+s:ES:Tenerife||Teide
+s:ES:Zaragoza||Cathedral-Basilica of Our Lady of the Pillar
+s:ES:Gran Canaria||Roque Nublo~Maspalomas Dunes
+s:PT:Lizbon||Belém Tower
+s:PT:Porto||Dom Luís I Bridge
+s:PT:Sintra||Pena Palace
+s:PT:Lagos||Ponta da Piedade
+s:PT:Madeira||Funchal~Madeira
+s:PT:Faro||Faro, Portugal
+s:PT:Azor Adaları||Lagoa das Sete Cidades~Mount Pico
+s:NL:Amsterdam||Rijksmuseum~Canals of Amsterdam
+s:NL:Rotterdam||Erasmusbrug
+s:NL:Lahey||Binnenhof
+s:NL:Utrecht||Dom Tower of Utrecht
+s:NL:Delft||Delft City Hall~Delft
+s:NL:Maastricht||Vrijthof~Maastricht
+s:BE:Brüksel||Grand-Place
+s:BE:Brugge||Belfry of Bruges
+s:BE:Gent||Gravensteen
+s:BE:Anvers||Cathedral of Our Lady (Antwerp)
+s:LU:Lüksemburg||Adolphe Bridge~Grund, Luxembourg
+s:GB:Londra||Tower Bridge
+s:GB:Edinburgh||Edinburgh Castle
+s:GB:Manchester||Manchester Town Hall
+s:GB:Liverpool||Royal Liver Building
+s:GB:Oxford||Radcliffe Camera
+s:GB:Cambridge||King's College Chapel, Cambridge
+s:GB:Glasgow||Kelvingrove Art Gallery and Museum
+s:GB:Bristol||Clifton Suspension Bridge
+s:GB:Bath||Roman Baths (Bath)
+s:GB:Brighton||Royal Pavilion
+s:GB:Birmingham||Library of Birmingham
+s:GB:York||York Minster
+s:GB:Belfast||Belfast City Hall
+s:GB:Cardiff||Cardiff Castle
+s:GB:Leeds||Leeds Town Hall
+s:IE:Dublin||Ha'penny Bridge~Trinity College Dublin
+s:IE:Galway||Galway
+s:IE:Cork||Saint Fin Barre's Cathedral
+s:DK:Kopenhag||Nyhavn
+s:SE:Stockholm||Gamla stan~Stockholm City Hall
+s:SE:Malmö||Turning Torso
+s:SE:Göteborg||Gothenburg
+s:NO:Oslo||Oslo Opera House
+s:NO:Bergen||Bryggen
+s:NO:Tromso||Arctic Cathedral
+s:NO:Stavanger||Preikestolen
+s:NO:Trondheim||Nidaros Cathedral
+s:NO:Lofoten||Reine, Norway~Lofoten
+s:FI:Helsinki||Helsinki Cathedral
+s:FI:Rovaniemi||Santa Claus Village
+s:IS:Reykjavik||Hallgrímskirkja
+s:IS:Vik||Reynisfjara~Vík í Mýrdal
+s:EE:Tallinn||Alexander Nevsky Cathedral, Tallinn~Tallinn Old Town
+s:LV:Riga||House of the Blackheads (Riga)
+s:LT:Vilnius||Gediminas' Tower~Vilnius Cathedral
+s:LT:Kaunas||Kaunas Castle
+s:UA:Kiev||Kyiv Pechersk Lavra
+s:UA:Lviv||Lviv Theatre of Opera and Ballet
+s:UA:Odessa||Odessa Opera and Ballet Theater
+s:RU:Moskova||Saint Basil's Cathedral
+s:RU:St. Petersburg||Church of the Savior on Blood
+s:RU:Kazan||Kul Sharif Mosque
+s:RU:Soçi||Rosa Khutor Alpine Resort~Sochi
+s:GE:Tiflis||Narikala~Bridge of Peace
+s:GE:Batum||Batumi
+s:GE:Kutaisi||Bagrati Cathedral
+s:GE:Mestia||Mestia~Ushguli
+s:GE:Kazbegi||Gergeti Trinity Church
+s:AZ:Bakü||Flame Towers
+s:AZ:Şeki||Palace of Shaki Khans
+s:AZ:Gence||Nizami Mausoleum~Ganja, Azerbaijan
+s:AZ:Nahçıvan||Momine Khatun Mausoleum
+s:AZ:Şuşa||Yukhari Govhar Agha Mosque~Shusha
+s:AM:Erivan||Yerevan Cascade~Republic Square, Yerevan
+s:CY:Baf||Tombs of the Kings (Paphos)~Paphos
+s:CY:Larnaka||Hala Sultan Tekke
+s:CY:Ayia Napa||Ayia Napa
+s:CY:Limasol||Limassol Castle
+s:XC:Lefkoşa||Büyük Han
+s:XC:Girne||Kyrenia Castle
+s:XC:Gazimağusa||Lala Mustafa Pasha Mosque
+s:XC:Karpaz||Karpas Peninsula
+s:AE:Dubai||Burj Khalifa
+s:AE:Abu Dabi||Sheikh Zayed Grand Mosque
+s:QA:Doha||Museum of Islamic Art, Doha
+s:KW:Kuveyt||Kuwait Towers
+s:OM:Maskat||Sultan Qaboos Grand Mosque
+s:SA:Mekke||Masjid al-Haram
+s:SA:Medine||Al-Masjid an-Nabawi
+s:SA:Riyad||Kingdom Centre
+s:SA:Cidde||Al-Balad, Jeddah
+s:SA:El-Ula||Hegra (Mada'in Salih)
+s:JO:Amman||Roman Theatre (Amman)~Amman Citadel
+s:JO:Petra||Al-Khazneh
+s:JO:Wadi Rum||Wadi Rum
+s:LB:Beyrut||Mohammad Al-Amin Mosque~Pigeon Rocks
+s:LB:Byblos||Byblos Castle~Byblos
+s:LB:Trablusşam||Citadel of Raymond de Saint-Gilles~Tripoli, Lebanon
+s:IL:Tel Aviv||Azrieli Center~Tel Aviv
+s:IL:Hayfa||Baháʼí gardens~Terraces (Baháʼí)
+s:IL:Yafa||Jaffa
+s:PS:Kudüs||Dome of the Rock
+s:PS:Beytüllahim||Church of the Nativity
+s:PS:El Halil||Cave of the Patriarchs
+s:SY:Şam||Umayyad Mosque
+s:SY:Halep||Citadel of Aleppo
+s:IQ:Erbil||Citadel of Erbil
+s:IQ:Bağdat||Al-Kadhimiya Mosque~Al-Shaheed Monument
+s:IR:Tahran||Azadi Tower
+s:IR:İsfahan||Shah Mosque (Isfahan)~Naqsh-e Jahan Square
+s:IR:Şiraz||Nasir-ol-Molk Mosque
+s:IR:Tebriz||Blue Mosque, Tabriz~El Goli
+s:IR:Meşhed||Imam Reza shrine
+s:IR:Yezd||Amir Chakhmaq Complex
+s:EG:Kahire||Al-Azhar Mosque~Giza pyramid complex
+s:EG:İskenderiye||Citadel of Qaitbay
+s:EG:Luksor||Luxor Temple
+s:EG:Asvan||Philae temple complex~Aswan
+s:EG:Şarm El Şeyh||Sharm El Sheikh
+s:EG:Hurgada||Hurghada
+s:EG:Dahab||Blue Hole (Red Sea)~Dahab
+s:MA:Marakeş||Jemaa el-Fnaa~Kutubiyya Mosque
+s:MA:Fas||Bou Inania Madrasa~Chouara Tannery
+s:MA:Kazablanka||Hassan II Mosque
+s:MA:Rabat||Hassan Tower
+s:MA:Şafşavan||Chefchaouen
+s:MA:Tanca||Tangier
+s:MA:Essaouira||Essaouira
+s:MA:Merzouga||Merzouga~Erg Chebbi
+s:TN:Tunus||Al-Zaytuna Mosque
+s:TN:Susa||Ribat of Sousse~Sousse
+s:TN:Sidi Bu Said||Sidi Bou Said
+s:TN:Cerbe||El Ghriba Synagogue~Djerba
+s:DZ:Cezayir||Casbah of Algiers~Algiers
+s:DZ:Konstantin||Sidi M'Cid Bridge~Constantine, Algeria
+s:LY:Trablus||Red Castle of Tripoli~Arch of Marcus Aurelius
+s:ZA:Cape Town||Table Mountain
+s:TZ:Zanzibar||Stone Town
+s:TZ:Serengeti||Serengeti National Park~Serengeti
+s:KE:Masai Mara||Maasai Mara
+s:KE:Nairobi||Kenyatta International Convention Centre~Nairobi
+s:ET:Lalibela||Church of Saint George, Lalibela
+s:NA:Sossusvlei||Sossusvlei
+s:ZW:Victoria Şelaleleri||Victoria Falls
+s:SN:Dakar||African Renaissance Monument
+s:NG:Lagos||Lagos Island~Lekki-Ikoyi Link Bridge
+s:SC:Praslin||Anse Lazio~Praslin
+s:IN:Delhi||Red Fort~India Gate
+s:IN:Mumbai||Gateway of India
+s:IN:Agra||Taj Mahal
+s:IN:Jaipur||Hawa Mahal
+s:IN:Varanasi||Dashashwamedh Ghat~Varanasi
+s:IN:Udaipur||Lake Palace~City Palace, Udaipur
+s:IN:Kerala||Kerala backwaters~Kettuvallam
+s:IN:Goa||Basilica of Bom Jesus~Palolem Beach
+s:IN:Kalküta||Victoria Memorial, Kolkata
+s:NP:Katmandu||Boudhanath
+s:NP:Pokhara||Phewa Lake
+t:35:Efes||Library of Celsus
+t:35:Meryem Ana Evi||House of the Virgin Mary
+t:35:Şirince||Şirince
+t:35:Bergama Akropolü||Pergamon
+t:35:Teos||Teos
+t:35:Klaros||Claros
+t:35:Erythrai||Erythrae
+t:35:Smyrna Agorası||Agora of Smyrna~Smyrna
+t:35:Metropolis||Metropolis (Anatolia)
+t:35:Birgi||Birgi
+t:35:Foça Kalesi||Foça~Phocaea
+t:17:Truva||Troy
+t:17:Assos||Assos
+t:17:Aleksandria Troas||Alexandria Troas
+t:17:Parion||Parium
+t:17:Gelibolu Şehitlikleri||Çanakkale Martyrs' Memorial
+t:63:Göbeklitepe||Göbekli Tepe
+t:63:Karahantepe||Karahan Tepe
+t:63:Harran||Harran
+t:63:Balıklıgöl||Balıklıgöl~Pool of Abraham
+t:02:Nemrut Dağı||Mount Nemrut
+t:27:Zeugma||Zeugma Mosaic Museum~Zeugma, Commagene
+t:27:Rumkale||Rumkale
+t:27:Gaziantep Kalesi||Gaziantep Castle
+t:27:Yesemek||Yesemek Quarry and Sculpture Workshop~Yesemek
+t:20:Hierapolis ve Pamukkale||Pamukkale
+t:20:Laodikeia||Laodicea on the Lycus
+t:20:Tripolis||Tripolis on the Meander
+t:09:Afrodisias||Aphrodisias
+t:09:Milet||Miletus
+t:09:Didyma Apollon Tapınağı||Didyma
+t:09:Priene||Priene
+t:09:Magnesia||Magnesia on the Maeander
+t:09:Nysa||Nysa on the Maeander
+t:09:Alinda||Alinda
+t:09:Alabanda||Alabanda
+t:09:Tralleis||Tralles
+t:45:Sardes||Sardis
+t:45:Aigai||Aigai (Aeolis)
+t:07:Aspendos||Aspendos
+t:07:Perge||Perga
+t:07:Side Antik Kenti||Side, Turkey
+t:07:Selge||Selge, Pisidia~Selge
+t:07:Termessos||Termessos
+t:07:Phaselis||Phaselis
+t:07:Olympos||Olympos (Lycia)
+t:07:Myra||Myra
+t:07:Simena||Kaleköy~Simena
+t:07:Patara||Patara (Lycia)
+t:07:Xanthos||Xanthos
+t:07:Antiphellos||Antiphellus
+t:07:Arykanda||Arycanda
+t:07:Limyra||Limyra
+t:07:Syedra||Syedra
+t:07:Alanya Kalesi||Alanya Castle
+t:07:Hadrian Kapısı||Hadrian's Gate
+t:48:Letoon||Letoon
+t:48:Tlos||Tlos
+t:48:Pınara||Pinara
+t:48:Kaunos||Kaunos
+t:48:Knidos||Knidos
+t:48:Stratonikeia||Stratonicea (Caria)
+t:48:Lagina||Lagina
+t:48:Halikarnas Mozolesi||Mausoleum at Halicarnassus
+t:48:Bodrum Kalesi||Bodrum Castle
+t:48:Labraunda||Labraunda
+t:48:Iasos||Iasos
+t:48:Euromos||Euromus
+t:48:Herakleia Latmos||Heraclea at Latmus
+t:48:Beçin Kalesi||Beçin Castle~Beçin
+t:48:Kayaköy||Kayaköy
+t:48:Telmessos||Telmessos
+t:48:Amos||Amos (ancient city)
+t:15:Sagalassos||Sagalassos
+t:15:Kibyra||Cibyra
+t:32:Pisidia Antiokheia||Antioch of Pisidia
+t:32:Adada||Adada (Pisidia)
+t:19:Hattuşa||Hattusa
+t:19:Yazılıkaya||Yazılıkaya
+t:19:Alacahöyük||Alaca Höyük
+t:19:Şapinuva||Shapinuwa
+t:06:Gordion||Gordion
+t:06:Ankara Kalesi||Ankara Castle
+t:06:Anıtkabir||Anıtkabir
+t:42:Çatalhöyük||Çatalhöyük
+t:42:Mevlana Müzesi||Mevlâna Museum
+t:42:Sille||Sille, Konya~Sille
+t:38:Kültepe||Kültepe
+t:26:Midas Anıtı||Midas Monument~Yazılıkaya, Eskişehir
+t:26:Pessinus||Pessinus
+t:43:Aizanoi||Aizanoi
+t:64:Blaundos||Blaundus
+t:36:Ani Harabeleri||Ani
+t:50:Göreme Açık Hava Müzesi||Churches of Göreme~Göreme
+t:50:Kaymaklı Yeraltı Şehri||Kaymaklı Underground City
+t:50:Uçhisar Kalesi||Uçhisar
+t:50:Derinkuyu Yeraltı Şehri||Derinkuyu underground city
+t:50:Zelve||Zelve Monastery~Zelve
+t:68:Ihlara Vadisi||Ihlara Valley
+t:72:Hasankeyf||Hasankeyf
+t:47:Dara||Dara (Mesopotamia)
+t:47:Eski Mardin||Mardin
+t:47:Deyrulzafaran Manastırı||Mor Hananyo Monastery
+t:47:Midyat Eski Şehir||Midyat
+t:47:Mor Gabriel Manastırı||Mor Gabriel Monastery
+t:21:Zerzevan Kalesi||Zerzevan Castle
+t:21:Diyarbakır Surları||Diyarbakır Fortress
+t:44:Arslantepe||Arslantepe~Melid
+t:58:Divriği Ulu Camii||Divriği Great Mosque and Hospital
+t:65:Akdamar Adası||Cathedral of the Holy Cross, Aght'amar~Akdamar Island
+t:65:Van Kalesi||Van Fortress
+t:65:Çavuştepe Kalesi||Çavuştepe
+t:13:Ahlat Selçuklu Mezarlığı||Ahlat
+t:04:İshak Paşa Sarayı||Ishak Pasha Palace
+t:23:Harput||Harput Castle~Harput
+t:25:Çifte Minareli Medrese||Çifte Minareli Medrese
+t:61:Sümela Manastırı||Sumela Monastery
+t:61:Trabzon Ayasofyası||Hagia Sophia, Trabzon
+t:78:Safranbolu Evleri||Safranbolu
+t:78:Hadrianopolis||Hadrianopolis in Paphlagonia
+t:74:Amasra Kalesi||Amasra
+t:05:Amasya Kral Kaya Mezarları||Tombs of the kings of Pontus~Amasya
+t:81:Prusias ad Hypium||Prusias ad Hypium~Konuralp, Düzce
+t:37:Pompeiopolis||Pompeiopolis
+t:60:Sebastapolis||Sulusaray~Sebastopolis in Pontus
+t:01:Anavarza||Anazarbus
+t:01:Misis||Mopsuestia
+t:80:Karatepe Aslantaş||Karatepe
+t:80:Kastabala||Hierapolis (Cilicia)~Castabala (city)
+t:33:Elaiussa Sebaste||Elaiussa Sebaste
+t:33:Kanlıdivane||Kanlıdivane
+t:33:Kızkalesi||Kızkalesi (castle)~Kızkalesi
+t:33:Cennet ve Cehennem||Cennet and Cehennem
+t:33:Uzuncaburç||Diokaisareia~Uzuncaburç
+t:33:Soli Pompeiopolis||Soli, Cilicia
+t:33:Anemurium||Anemurium
+t:33:Mamure Kalesi||Mamure Castle
+t:31:St. Pierre Kilisesi||Church of Saint Peter, Antakya~Church of Saint Peter
+t:31:Titus Tüneli||Vespasianus Titus Tunnel
+t:16:İznik Surları||Walls of Nicaea~Nicaea
+t:16:Cumalıkızık||Cumalıkızık
+t:16:Ulu Cami Bursa||Grand Mosque of Bursa
+t:10:Kyzikos||Cyzicus
+t:10:Daskyleion||Dascylium
+t:22:Selimiye Camii||Selimiye Mosque, Edirne
+t:34:Ayasofya||Hagia Sophia
+t:34:Sultanahmet Camii||Blue Mosque, Istanbul
+t:34:Topkapı Sarayı||Topkapı Palace
+t:34:Yerebatan Sarnıcı||Basilica Cistern
+t:34:Kapalıçarşı||Grand Bazaar, Istanbul
+t:34:Süleymaniye Camii||Süleymaniye Mosque
+t:34:Yedikule Hisarı||Yedikule Fortress
+t:34:Galata Kulesi||Galata Tower
+t:34:Dolmabahçe Sarayı||Dolmabahçe Palace
+t:34:Rumeli Hisarı||Rumelihisarı
+t:34:Kız Kulesi||Maiden's Tower
+t:IT:Kolezyum||Colosseum
+t:IT:Pompei||Pompeii
+t:IT:Pisa Kulesi||Leaning Tower of Pisa
+t:GR:Atina Akropolü||Acropolis of Athens
+t:GR:Delfi||Delphi
+t:GR:Knossos||Knossos
+t:GR:Meteora||Meteora
+t:GR:Olympia||Olympia, Greece
+t:EG:Giza Piramitleri||Giza pyramid complex
+t:EG:Karnak Tapınağı||Karnak
+t:EG:Abu Simbel||Abu Simbel
+t:JO:Petra||Petra
+t:JO:Ceraş||Jerash
+t:LB:Baalbek||Baalbek
+t:IR:Persepolis||Persepolis
+t:IN:Tac Mahal||Taj Mahal
+t:KH:Angkor Vat||Angkor Wat
+t:ID:Borobudur||Borobudur
+t:CN:Çin Seddi||Great Wall of China
+t:CN:Yasak Şehir||Forbidden City
+t:PE:Maçu Piçu||Machu Picchu
+t:MX:Chichen Itza||Chichen Itza
+t:MX:Teotihuacan||Teotihuacan
+t:GT:Tikal||Tikal
+t:GB:Stonehenge||Stonehenge
+t:ES:Elhamra Sarayı||Alhambra
+t:FR:Versay Sarayı||Palace of Versailles
+t:FR:Mont Saint-Michel||Mont-Saint-Michel
+t:BA:Mostar Köprüsü||Stari Most
+t:UZ:Registan Meydanı||Registan
+t:TN:Kartaca||Carthage
+t:MM:Bagan||Bagan
+k:48:Ölüdeniz||Ölüdeniz
+k:48:Kelebekler Vadisi||Butterfly Valley, Fethiye
+k:48:Gemiler Koyu||Gemiler Island
+k:48:İztuzu Plajı||İztuzu Beach
+k:48:Sedir Adası||Sedir Island
+k:48:Akyaka||Akyaka, Muğla
+k:48:Turunç||Turunç, Marmaris
+k:48:İçmeler||İçmeler
+k:48:Bozburun||Bozburun
+k:48:Gümüşlük||Gümüşlük~Myndos
+k:48:Türkbükü||Göltürkbükü
+k:48:Yalıkavak||Yalıkavak
+k:07:Kaputaş Plajı||Kaputaş Beach
+k:07:Patara Plajı||Patara Beach~Patara (Lycia)
+k:07:Kalkan||Kalkan
+k:07:Kekova||Kekova
+k:07:Adrasan||Adrasan
+k:07:Olimpos Plajı||Olympos (Lycia)
+k:07:Çıralı||Çıralı
+k:07:Phaselis Koyu||Phaselis
+k:07:Konyaaltı||Konyaaltı
+k:07:Lara Plajı||Lara, Antalya
+k:07:Kleopatra Plajı||Cleopatra Beach~Alanya
+k:09:Dilek Yarımadası||Dilek Peninsula-Büyük Menderes Delta National Park
+k:09:Kadınlar Denizi||Kuşadası
+k:35:Ilıca||Ilıca, Çeşme
+k:35:Alaçatı||Alaçatı
+k:35:Sığacık||Sığacık
+k:10:Cunda Adası||Cunda Island
+k:10:Akçay||Akçay, Edremit
+k:10:Altınoluk||Altınoluk
+k:10:Avşa Adası||Avşa
+k:33:Narlıkuyu||Narlıkuyu
+k:33:Kızkalesi Plajı||Kızkalesi
+k:31:Arsuz||Arsuz
+k:34:Ağva||Ağva
+k:34:Şile Plajları||Şile
+k:34:Kilyos||Kilyos
+k:34:Riva||Riva, Istanbul
+k:34:Büyükada||Büyükada
+k:41:Kerpe||Kerpe
+k:41:Kefken||Kefken Island
+k:57:Hamsilos Koyu||Hamsilos Bay~Hamsilos Nature Park
+k:39:İğneada||İğneada
+k:39:Kıyıköy||Kıyıköy
+k:07:Suluada||Suluada
+k:GR:Navagio Plajı||Navagio
+k:GR:Balos||Balos
+k:GR:Elafonisi||Elafonisi
+k:GR:Myrtos||Myrtos Beach
+k:MT:Mavi Lagün||Blue Lagoon (Malta)~Comino
+k:HR:Zlatni Rat||Zlatni Rat
+k:AL:Ksamil||Ksamil
+k:TH:Maya Bay||Ko Phi Phi Le~Maya Bay
+k:ID:Kelingking Plajı||Nusa Penida~Kelingking Beach
+k:BR:Copacabana||Copacabana, Rio de Janeiro
+k:AU:Bondi Plajı||Bondi Beach
+k:US:Miami Beach||Miami Beach, Florida~South Beach
+k:US:Waikiki||Waikiki
+k:CU:Varadero||Varadero
+k:TZ:Zanzibar Nungwi||Nungwi
+k:IT:Cala Goloritzé||Cala Goloritzé
+k:IT:Tavşan Adası Lampedusa||Spiaggia dei Conigli~Lampedusa
+k:PT:Praia da Marinha||Praia da Marinha
+k:ES:Escorca Sa Calobra||Sa Calobra
+k:CY:Fig Tree Bay||Protaras
+d::Ege Denizi||Cape Sounion~Santorini
+d::Akdeniz||Positano~Mediterranean Sea
+d::Marmara Denizi||Princes' Islands~Büyükada
+d::Karadeniz||Swallow's Nest~Amasra
+d::Adriyatik Denizi||Dubrovnik~Zlatni Rat
+d::İyon Denizi||Navagio
+d::Tiren Denizi||Faraglioni~Stromboli
+d::Ligurya Denizi||Vernazza~Portofino
+d::Balear Denizi||Es Vedrà~Cala d'Or
+d::Kızıldeniz||Coral reef~Ras Muhammad National Park
+d::Basra Körfezi||Palm Jumeirah
+d::Umman Denizi||Musandam Peninsula~Sur, Oman
+d::Hazar Denizi||Baku Boulevard~Caspian seal
+d::Atlas Okyanusu||Cabo da Roca~Étretat
+d::Hint Okyanusu||Le Morne Brabant~La Digue
+d::Büyük Okyanus||Bora Bora~Big Sur
+d::Kuzey Denizi||Heligoland~North Sea
+d::Baltık Denizi||Jasmund National Park~Curonian Spit
+d::Manş Denizi||White Cliffs of Dover
+d::Karayip Denizi||Tulum~Seven Mile Beach, Grand Cayman
+d::Meksika Körfezi||Clearwater Beach~Dry Tortugas National Park
+d::Andaman Denizi||Phi Phi Islands~Railay Beach
+d::Güney Çin Denizi||Hạ Long Bay
+d::Japon Denizi||Tottori Sand Dunes~Oki Islands
+d::Mercan Denizi||Whitsunday Islands~Whitehaven Beach
+d::Arktik Okyanusu||Polar bear~Drift ice
+d::Lut Gölü||Dead Sea~Ein Bokek
+d:65:Van Gölü||Lake Van
+d:15:Salda Gölü||Lake Salda
+d:68:Tuz Gölü||Lake Tuz
+d:32:Eğirdir Gölü||Lake Eğirdir
+d:42:Beyşehir Gölü||Lake Beyşehir
+d:54:Sapanca Gölü||Lake Sapanca
+d:14:Abant Gölü||Lake Abant
+d:16:İznik Gölü||Lake İznik
+d:61:Uzungöl||Uzungöl
+d:48:Köyceğiz Gölü||Lake Köyceğiz
+d:48:Bafa Gölü||Lake Bafa
+d:IT:Como Gölü||Lake Como
+d:IT:Garda Gölü||Lake Garda
+d:SI:Bled Gölü||Lake Bled
+d:MK:Ohri Gölü||Lake Ohrid
+d:RU:Baykal Gölü||Lake Baikal
 a:Jet ski|Jet ski|Personal watercraft
 a:Yamaç paraşütü|Yamaç paraşütü|Paragliding
 a:Paraşütle atlama|Paraşütle atlama|Parachuting
@@ -562,6 +1158,295 @@ w:Kampçılık|Kampçılık|Bushcraft~Campfire~Camping
 w:Dalış|Dalış|Scuba diving
 w:Yelken|Yelken|Sailing
 w:Kaya tırmanışı|Kaya tırmanışı|Rock climbing
+h:bisiklet||Road cycling~Racing bicycle~Bicycle
+h:kosu||Trail running~Marathon~Running
+h:triatlon||Triathlon~Ironman Triathlon
+h:yuzme||Front crawl~Swimming (sport)
+h:fitness||Weight training~Dumbbell~Gym
+h:futbol||Football (ball)~Association football
+h:basketbol||Basketball (ball)~Slam dunk~Basketball
+h:voleybol||Beach volleyball~Volleyball
+h:tenis||Tennis ball~Tennis
+h:dovus||Boxing~Muay Thai~Karate
+h:yoga||Yoga as exercise~Yoga
+h:kayak||Freeskiing~Skiing
+h:dalis||Scuba diving
+h:sorf||Windsurfing~Kitesurfing~Surfing
+h:yelken||Sailing
+h:tirmanis||Mountaineering~Rock climbing
+h:yuruyus||Backpacking (hiking)~Hiking
+h:kamp||Campervan~Camping
+h:motosiklet||Motorcycle touring~Motorcycle~Motorcycling
+h:otomobil||Classic car~Sports car
+h:balik||Fly fishing~Angling
+h:kus||Birdwatching~Common kingfisher
+h:muzik||Classical guitar~Piano~Musical instrument
+h:dans||Dance
+h:fotograf||Photographer~Digital single-lens reflex camera
+h:resim||Palette (painting)~Paintbrush
+h:elisi||Embroidery~Cross-stitch
+h:maket||Scale model~Lego
+h:ahsap||Wood carving~Woodworking
+h:oyun||Game controller~PlayStation 5
+h:masaoyunu||Board game~Catan~Chess
+h:bahce||Houseplant~Gardening
+h:hayvan||Labrador Retriever~Cat~Dog
+h:mutfak||Chef~Cooking
+h:kahve||Latte art~Espresso
+h:yazi||Fountain pen~Typewriter
+h:kod||Arduino~Raspberry Pi
+h:gokyuzu||Amateur astronomy~Telescope~Milky Way
+h:gonullu||Volunteering~Tree planting
+h:koleksiyon||Collecting~Coin collecting
+h:k:lego||Lego~Lego minifigure
+h:k:hotwheels||Die-cast toy~Hot Wheels~Matchbox (brand)
+h:k:labubu||Designer toy~Teddy bear~Stuffed toy
+h:k:popmart||Gashapon~Designer toy~Figurine
+h:k:funko||Bobblehead~Figurine~Action figure
+h:k:figur||Action figure~Figurine~Gunpla
+h:k:modelaraba||Model car~Die-cast toy
+h:k:plak||Phonograph record~LP record~Phonograph
+h:k:kaset||Cassette tape~Compact disc
+h:k:kitap||Antiquarian book trade~First edition~Rare books~Bookbinding
+h:k:cizgi||Comic book~Manga~Comic book collecting
+h:k:kart||Playing card~Baseball card~Trading card
+h:k:cikartma||Sticker album~Sticker~Panini Group
+h:k:para||Coin collecting~Coin
+h:k:pul||Stamp collecting~Postage stamp
+h:k:saat||Watch~Pocket watch
+h:k:sneaker||Sneakers~Chuck Taylor All-Stars
+h:k:forma||Scarf~Kit (association football)~Jersey (clothing)
+h:k:parfum||Essential oil~Perfume bottle~Perfume
+h:k:kalem||Fountain pen~Ballpoint pen
+h:k:tesbih||Misbaha~Worry beads
+h:k:magnet||Refrigerator magnet
+h:k:kartpostal||Postcard
+h:k:kupa||Mug~Teacup
+h:k:rozet||Lapel pin~Pin-back button~Badge
+h:k:anahtarlik||Keychain
+h:k:bilet||Ticket (admission)~Playbill~Film poster
+h:k:konsol||Game Boy~Nintendo Entertainment System~Atari 2600
+h:k:kamera||Folding camera~Leica Camera~Twin-lens reflex camera
+h:k:bebek||Doll~Matryoshka doll~Porcelain doll
+h:k:pelus||Teddy bear~Stuffed toy
+h:k:antika||Antique~Antique shop~Flea market
+h:k:tas||Amethyst~Mineral collecting~Quartz
+h:k:sapka||Fedora~Panama hat~Hat
+b:raf||Library~Bookcase
+b:gez||Göreme National Park~Göreme~Cappadocia
+b:tat||Meze~Turkish cuisine
+b:yap||Paragliding~Hot air balloon
+b:restoran0||Restaurant
+b:restoran1||Bistro~Trattoria
+b:restoran2||Table setting~Tableware
+b:kafe0||Coffeehouse
+b:kafe1||Viennese coffee house~Latte art
+b:kafe2||Pastry shop~Pâtisserie~Cake
+b:bar0||Bar~Pub
+b:bar1||Nightclub~Disc jockey
+b:bar2||Cocktail
+b:koy||Cove~Bay~Beach
+b:tarih||Ruins~Ancient theatre
+u:AF||Band-e Amir National Park
+u:AO||Luanda~Kalandula Falls
+u:AL||Berat~Gjirokastër
+u:AD||Andorra la Vella
+u:AE||Burj Khalifa
+u:AR||Perito Moreno Glacier~Iguazu Falls
+u:AM||Khor Virap~Tatev Monastery
+u:AG||English Harbour~Antigua
+u:AU||Sydney Opera House
+u:AT||Hallstatt~Schönbrunn Palace
+u:AZ||Flame Towers~Baku
+u:BI||Bujumbura~Lake Tanganyika
+u:BE||Grand-Place~Bruges
+u:BJ||Ganvie~Cotonou
+u:BF||Ouagadougou~Sindou Peaks
+u:BD||Sundarbans~Cox's Bazar
+u:BG||Rila Monastery
+u:BH||Bahrain World Trade Center~Manama
+u:BS||Exuma~Nassau, Bahamas
+u:BA||Stari Most
+u:BY||Mir Castle Complex
+u:BZ||Great Blue Hole~Caye Caulker
+u:BO||Salar de Uyuni
+u:BR||Christ the Redeemer (statue)~Rio de Janeiro
+u:BB||Bridgetown~Bathsheba, Barbados
+u:BN||Omar Ali Saifuddien Mosque
+u:BT||Paro Taktsang
+u:BW||Okavango Delta
+u:CF||Bangui~Dzanga-Sangha Special Reserve
+u:CA||Moraine Lake~Niagara Falls
+u:CH||Matterhorn
+u:CL||Torres del Paine National Park~Easter Island
+u:CN||Great Wall of China
+u:CI||Basilica of Our Lady of Peace~Abidjan
+u:CM||Mount Cameroon~Yaoundé
+u:CD||Kinshasa~Virunga National Park
+u:CG||Brazzaville
+u:CO||Cartagena, Colombia~Guatapé
+u:KM||Moroni, Comoros~Mount Karthala
+u:CV||Mindelo~Sal, Cape Verde
+u:CR||Arenal Volcano
+u:CU||Old Havana~Havana
+u:CY||Petra tou Romiou~Kyrenia Castle
+u:CZ||Charles Bridge~Prague Castle
+u:DE||Neuschwanstein Castle
+u:DJ||Lake Assal (Djibouti)
+u:DM||Roseau~Morne Trois Pitons National Park
+u:DK||Nyhavn
+u:DO||Punta Cana~Santo Domingo
+u:DZ||Algiers~Djémila~Tassili n'Ajjer
+u:EC||Cotopaxi~Quito
+u:EG||Giza pyramid complex~Great Pyramid of Giza
+u:ER||Asmara
+u:ES||Sagrada Família~Alhambra
+u:EE||Tallinn
+u:ET||Church of Saint George, Lalibela~Lalibela
+u:FI||Helsinki Cathedral
+u:FJ||Fiji~Mamanuca Islands~Yasawa Islands
+u:FR||Eiffel Tower
+u:FM||Nan Madol
+u:GA||Loango National Park~Libreville
+u:GB||Big Ben~Tower Bridge
+u:GE||Gergeti Trinity Church
+u:GH||Cape Coast Castle~Accra
+u:GN||Conakry
+u:GM||Banjul~Gambia River
+u:GW||Bissau
+u:GQ||Malabo
+u:GR||Santorini~Parthenon
+u:GD||St. George's, Grenada
+u:GT||Tikal~Antigua Guatemala
+u:GY||Kaieteur Falls
+u:HK||Victoria Harbour
+u:HN||Copán~Roatán
+u:HR||Dubrovnik~Plitvice Lakes National Park
+u:HT||Citadelle Laferrière
+u:HU||Hungarian Parliament Building
+u:ID||Borobudur~Mount Bromo
+u:IN||Taj Mahal
+u:IE||Cliffs of Moher
+u:IR||Nasir-ol-Molk Mosque~Persepolis
+u:IQ||Citadel of Erbil~Great Mosque of Samarra
+u:IS||Skógafoss~Kirkjufell
+u:IL||Western Wall~Tel Aviv
+u:IT||Colosseum
+u:JM||Dunn's River Falls~Blue Mountains (Jamaica)
+u:JO||Al-Khazneh~Petra
+u:JP||Mount Fuji
+u:KZ||Charyn Canyon~Bayterek Tower
+u:KE||Maasai Mara
+u:KG||Issyk-Kul~Burana Tower
+u:KH||Angkor Wat
+u:KI||Tarawa
+u:KN||Brimstone Hill Fortress National Park~Basseterre
+u:KR||Gyeongbokgung
+u:XK||Prizren
+u:KW||Kuwait Towers
+u:LA||Kuang Si Falls~Pha That Luang
+u:LB||Baalbek~Pigeon Rocks
+u:LR||Monrovia
+u:LY||Leptis Magna
+u:LC||Pitons (Saint Lucia)~Gros Piton
+u:LI||Vaduz Castle
+u:LK||Sigiriya
+u:LS||Maletsunyane Falls~Sani Pass
+u:LT||Trakai Island Castle
+u:LU||Luxembourg City~Vianden Castle
+u:LV||House of the Blackheads (Riga)~Riga
+u:MO||Ruins of Saint Paul's
+u:MA||Chefchaouen~Hassan II Mosque
+u:MC||Monte Carlo~Port Hercules
+u:MD||Orheiul Vechi~Soroca Fort
+u:MG||Avenue of the Baobabs
+u:MV||Malé~Baa Atoll~Maldives
+u:MX||Chichen Itza
+u:MH||Majuro
+u:MK||Church of St. John at Kaneo~Ohrid
+u:ML||Great Mosque of Djenné
+u:MT||Valletta
+u:MM||Bagan~Shwedagon Pagoda
+u:ME||Kotor~Sveti Stefan
+u:MN||Gorkhi-Terelj National Park~Equestrian statue of Genghis Khan
+u:MZ||Bazaruto Archipelago~Maputo
+u:MR||Chinguetti~Nouakchott
+u:MU||Le Morne Brabant
+u:MW||Lake Malawi~Mount Mulanje
+u:MY||Petronas Towers
+u:NA||Sossusvlei~Deadvlei
+u:NE||Agadez~Agadez Mosque
+u:NG||Zuma Rock~Lagos
+u:NI||Granada, Nicaragua~Ometepe
+u:NL||Kinderdijk~Zaanse Schans
+u:NO||Preikestolen~Geirangerfjord
+u:NP||Mount Everest~Boudhanath
+u:NR||Nauru~Buada Lagoon
+u:NZ||Milford Sound~Aoraki / Mount Cook
+u:OM||Sultan Qaboos Grand Mosque
+u:PK||Badshahi Mosque~Hunza Valley
+u:PA||Panama Canal~Panama City
+u:PE||Machu Picchu
+u:PH||Chocolate Hills~El Nido, Palawan
+u:PW||Rock Islands
+u:PG||Mount Hagen~Port Moresby
+u:PL||Wawel Castle~Main Square, Kraków
+u:KP||Ryugyong Hotel~Pyongyang
+u:PT||Belém Tower~Pena Palace
+u:PY||La Santísima Trinidad de Paraná~Asunción
+u:PS||Dome of the Rock~Church of the Nativity
+u:QA||Museum of Islamic Art, Doha~Doha
+u:RO||Bran Castle
+u:RU||Saint Basil's Cathedral
+u:RW||Volcanoes National Park~Kigali
+u:SA||Hegra (Mada'in Salih)~Masjid al-Haram
+u:SD||Meroë~Pyramids of Meroë
+u:SN||Lake Retba~African Renaissance Monument
+u:SG||Marina Bay Sands
+u:SB||Honiara~Marovo Lagoon
+u:SL||Freetown
+u:SV||Santa Ana Volcano~San Salvador
+u:SM||Guaita~Three Towers of San Marino
+u:SO||Mogadishu~Laas Geel
+u:RS||Church of Saint Sava~Belgrade Fortress
+u:SS||Juba
+u:ST||Pico Cão Grande
+u:SR||Paramaribo
+u:SK||Spiš Castle~Bratislava Castle
+u:SI||Lake Bled
+u:SE||Gamla stan~Stockholm Palace
+u:SZ||Mbabane~Mantenga Falls
+u:SC||Anse Source d'Argent~La Digue
+u:SY||Palmyra~Umayyad Mosque
+u:TD||Ennedi Plateau~Lakes of Ounianga
+u:TG||Koutammakou~Lomé
+u:TH||Wat Arun~Phi Phi Islands
+u:TJ||Iskanderkul~Pamir Mountains
+u:TM||Darvaza gas crater
+u:TL||Cristo Rei of Dili~Dili
+u:TO||Nukuʻalofa~Vavaʻu
+u:TT||Maracas Beach~Port of Spain
+u:TN||Sidi Bou Said~Amphitheatre of El Jem
+u:TR||Göreme National Park~Pamukkale
+u:TV||Funafuti
+u:TW||Taipei 101
+u:TZ||Mount Kilimanjaro
+u:UG||Bwindi Impenetrable National Park~Murchison Falls
+u:UA||Saint Sophia Cathedral, Kyiv~Kyiv Pechersk Lavra
+u:UY||Punta del Este~Colonia del Sacramento
+u:US||Statue of Liberty
+u:UZ||Registan
+u:VA||St. Peter's Basilica
+u:VC||Kingstown~Bequia
+u:VE||Angel Falls
+u:VN||Hạ Long Bay
+u:VU||Mount Yasur~Port Vila
+u:WS||To Sua Ocean Trench~Apia
+u:YE||Shibam~Socotra
+u:ZA||Table Mountain
+u:ZM||Victoria Falls
+u:ZW||Great Zimbabwe
+u:XC||Kyrenia~Bellapais Abbey
 f:kebab,kebap|Kebab
 f:doner|Doner kebab
 f:durum|Wrap (food)~Shawarma~Dürüm
