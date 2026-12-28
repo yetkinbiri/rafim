@@ -476,3 +476,725 @@ a:Meyve toplama|Meyve toplama|Fruit picking
 a:Kan bağışı|Kan bağışı|Bloodmobile~Blood bank~Apheresis
 a:Fidan dikme|Fidan dikme|Tree planting
 a:Dövme yaptırma|Dövme yaptırma|Tattoo artist
+f:kebab,kebap|Kebab
+f:doner|Doner kebab
+f:durum|Dürüm
+f:lahmacun|Lahmacun
+f:pide|Pide~Pita
+f:ramazan pide|Ramazan pidesi~Pide
+f:kokorec|Kokoretsi
+f:midye dolma|Stuffed mussels~Mussel
+f:midye|Mussel
+f:midye tava|Midye tava~Stuffed mussels
+f:moules marinieres,midye ve patates|Moules-frites~Mussel
+f:kofte|Kofta
+f:kofte ekmek|Kofta
+f:kasap kofte,izgara kofte,sis kofte|Kofta
+f:cig kofte|Çiğ köfte
+f:icli kofte|Kibbeh
+f:inegol kofte|İnegöl köfte~Kofta
+f:izmir kofte,sulu kofte,eksili kofte|İzmir köfte~Meatball
+f:kuzu tandir,kuzu cevirme|Lamb and mutton~Roast lamb
+f:kuzu pirzola|Lamb and mutton~Meat chop
+f:kuzu|Lamb and mutton
+f:pirzola|Meat chop
+f:hunkar begendi|Hünkârbeğendi~Hünkâr beğendi
+f:karniyarik|Karnıyarık
+f:mercimek corba,suzme mercimek|Lentil soup
+f:yesil mercimek|Lentil
+f:ezogelin corba|Ezogelin soup~Lentil soup
+f:iskembe corba|Tripe soups~Tripe soup
+f:tuzlama|Tripe soups~Tripe soup
+f:kelle paca,paca,ayak paca|Khash (dish)
+f:yayla corba|Yogurt soup~Spas (soup)
+f:lebeniye corba,lebeni|Yogurt soup~Spas (soup)
+f:!tarhana|Tarhana
+f:balik corba|Fish soup
+f:domates corba|Tomato soup
+f:mantar corba|Cream of mushroom soup~Mushroom soup
+f:sebze corba|Vegetable soup
+f:brokoli corba|Broccoli
+f:kabak corba|Squash soup~Pumpkin soup
+f:sehriye corba|Noodle soup~Chicken soup
+f:ispanak corba|Spinach soup
+f:tavuk corba,tavuk suyu corba,kremali tavuk corba|Chicken soup
+f:misir corba|Corn soup
+f:lahana corba|Cabbage soup
+f:pancar corba|Borscht
+f:corba|Soup
+f:sogan corba|French onion soup
+f:miso corba|Miso soup
+f:wonton corba|Wonton
+f:kuru fasulye|Kuru fasulye~Baked beans
+f:fasulye|Green bean
+f:imam bayildi|İmam bayıldı
+f:yaprak sarma|Sarma (food)~Dolma
+f:sarma,sarmasi|Sarma (food)~Cabbage roll
+f:lahana sarma|Cabbage roll
+f:dolma|Dolma
+f:biber dolma|Stuffed peppers
+f:kabak dolma|Stuffed squash
+f:!kabak cicegi|Squash blossom
+f:enginar|Artichoke
+f:saksuka|Şakşuka~Shakshouka
+f:haydari|Haydari (appetizer)~Labneh
+f:cacik|Tzatziki
+f:tzatziki,tarator bulgar|Tzatziki~Tarator
+f:fava|Vicia faba
+f:kisir|Kısır~Tabbouleh
+f:mercimek kofte|Mercimek köftesi
+f:mucver|Mücver
+f:keskek|Keşkek
+f:eriste|Noodle
+f:gozleme|Gözleme
+f:borek,boreg|Börek
+f:bosnak borek|Burek~Börek
+f:cig borek,ciborek|Chiburekki
+f:!sigara borek|Sigara böreği~Börek
+f:!laz borek|Laz böreği~Galaktoboureko
+f:simit,simid,gevrek|Simit
+f:pogaca|Pogača
+f:acma|Açma~Simit
+f:pisi|Boortsog
+f:menemen|Menemen (food)
+f:cilbir|Çılbır~Poached egg
+f:sucuk,sucug|Sujuk
+f:kaymak,kaymag|Kaymak
+f:kahvalti|Full breakfast~Breakfast
+f:serpme kahvalti,koy kahvalti,van kahvalti|Kaymak~Breakfast
+f:ingiliz kahvalti|Full breakfast
+f:cipura|Gilt-head bream
+f:levrek|European bass
+f:lufer,cinekop|Bluefish
+f:kalkan|Turbot
+f:istavrit|Atlantic horse mackerel
+f:lakerda|Lakerda~Atlantic bonito
+f:ahtapot|Octopus as food
+f:ahtapot salata|Octopus as food
+f:kalamar|Fried calamari~Squid as food
+f:karides|Shrimp and prawn as food~Shrimp cocktail
+f:baklava,paklava|Baklava
+f:sutlac|Rice pudding
+f:kazandibi|Kazandibi
+f:tavuk gogsu|Tavuk göğsü~Tavukgöğsü
+f:keskul|Keşkül
+f:asure|Ashure
+f:gullac|Güllaç
+f:revani|Basbousa
+f:sambali,sam tatli|Basbousa
+f:tulumba|Tulumba
+f:sekerpare|Şekerpare
+f:trilece|Tres leches cake
+f:helva|Halva
+f:irmik helva|Semolina pudding~Halva
+f:kagit helva|Kağıt helva~Wafer
+f:pismaniye,cekme helva,tel helva|Pişmaniye
+f:kabak tatli|Candied pumpkin~Pumpkin
+f:ayva tatli|Quince
+f:lokum|Turkish delight
+f:lokum bonfile|Beef tenderloin~Steak
+f:turk kahve,osmanli kahve,dibek kahve,sutlu turk kahve,bosna kahve,damla sakizli kahve|Turkish coffee
+f:kahve,kahvesi|Coffee
+f:cay,cayi|Turkish tea~Tea
+f:rize cay|Turkish tea
+f:seylan cay|Ceylon tea
+f:masala cay,karak cay|Masala chai
+f:!nane cay|Maghrebi mint tea
+f:bes cay|Tea (meal)
+f:!papatya|Chamomile
+f:!kusburnu|Rose hip
+f:adacay|Salvia officinalis
+f:ihlamur|Tilia
+f:!elma cay|Apple cider~Apple
+f:ayran|Ayran
+f:salep|Salep
+f:boza|Boza
+f:limonata|Lemonade
+f:raki|Rakı
+f:musakka|Moussaka
+f:nohut|Chickpea
+f:nohutlu pilav,tavuklu pilav|Pilaf
+f:bamya|Okra
+f:turlu|Ratatouille
+f:guvec|Güveç~Cassoulet
+f:kavurma|Kavurma~Qovurma
+f:sote|Stir frying
+f:tavuk sote|Stir frying
+f:et sote|Stir frying
+f:tavuk sis|Shish taouk
+f:sis,sisi|Shish kebab
+f:kanat|Buffalo wing
+f:tavuk kanat|Buffalo wing
+f:tavuk|Roast chicken~Chicken as food
+f:karisik izgara|Mixed grill
+f:antrikot|Rib eye steak~Steak
+f:biftek,bifteg|Steak
+f:floransa biftek|Beefsteak~T-bone steak
+f:!t bone|T-bone steak
+f:!tomahawk|Rib steak~Rib eye steak
+f:kaburga|Ribs (food)~Pork ribs
+f:bbq kaburga|Pork ribs~Ribs (food)
+f:ciger|Liver (food)
+f:!hindi|Roast turkey~Turkey as food
+f:yahni|Stew
+f:ispanak|Spinach
+f:kete|Gata (food)
+f:bazlama|Bazlama~Flatbread
+f:!yufka|Yufka
+f:lavas|Lavash
+f:manti,mantisi|Manti (food)
+f:ay corek|Kifli~Croissant
+f:paskalya corek|Tsoureki
+f:corek,coreg|Tsoureki~Sweet roll
+f:pilav|Pilaf
+f:ic pilav|Pilaf
+f:pirinc pilav|Pilaf
+f:bulgur|Bulgur
+f:siyez|Einkorn
+f:firik|Freekeh
+f:makarna|Pasta
+f:firin makarna|Pastitsio
+f:kiymali makarna|Bolognese sauce
+f:kuskus|Couscous
+f:barbunya|Pinto bean~Common bean
+f:pirasa|Leek
+f:kereviz|Celeriac
+f:bakla|Vicia faba
+f:pazi|Chard
+f:patlican|Eggplant
+f:patlican salata,mutabbel,baba ganus|Baba ghanoush
+f:abugannus|Baba ghanoush
+f:kizartma|Deep frying
+f:ezme|Ezme~Salsa (food)
+f:pilaki|Fasolada
+f:piyaz|Piyaz
+f:coban salata|Shepherd's salad~Shopska salad
+f:mevsim salata,salata|Salad
+f:sezar salata|Caesar salad
+f:rus salata,olivier salata|Olivier salad
+f:patates salata|Potato salad
+f:yunan salata,horiatiki|Greek salad
+f:sopska salata|Shopska salad
+f:caprese salata|Caprese salad
+f:nicoise salata|Salade niçoise
+f:cobb salata|Cobb salad
+f:!semizotu|Portulaca oleracea
+f:!roka|Eruca vesicaria
+f:havuc tarator|Carrot
+f:havuc|Carrot
+f:!karnabahar|Cauliflower
+f:kapuska|Kapuska~Cabbage
+f:bezelye|Pea
+f:patates|Potato
+f:patates pure|Mashed potato
+f:firin patates|Baked potato
+f:kumpir|Baked potato
+f:kizarmis patates,belcika patates,hollanda patates|French fries
+f:!mantar|Edible mushroom
+f:cintar|Lactarius deliciosus
+f:peynir|Cheese
+f:peynir tabag|Cheese
+f:beyaz peynir,edirne peynir,ezine peynir|Beyaz peynir~Feta
+f:tursu|Pickling~Torshi
+f:tursu suyu|Pickle juice~Torshi
+f:topik|Topik (food)~Hummus
+f:hamsi|Anchovies as food~European anchovy
+f:hamsi tava,hamsi kizartma,hamsi izgara,hamsi bugulama,hamsi kusu|Anchovies as food~European anchovy
+f:ancuez|Anchovies as food
+f:palamut|Atlantic bonito
+f:barbun|Mullus barbatus~Red mullet
+f:tekir|Mullus surmuletus
+f:mezgit|Merlangius
+f:sardalya|Sardines as food
+f:uskumru|Atlantic mackerel
+f:dil balig|Common sole
+f:lagos,orfoz|Dusky grouper~Grouper
+f:mercan|Red porgy~Common pandora
+f:karagoz|Diplodus vulgaris
+f:akya|Leerfish
+f:minekop|Shi drum
+f:alabalig,alabalik|Rainbow trout
+f:somon|Salmon as food
+f:somon fume|Smoked salmon
+f:gravlax|Gravlax
+f:istakoz|Lobster
+f:yengec|Crab meat~Crab
+f:kral yengec|Red king crab
+f:tarama|Taramasalata
+f:fener balig|Lophius
+f:inci kefal|Alburnus tarichi
+f:papalina|European sprat
+f:balik,balig|Fish as food
+f:balik ekmek|Balık ekmek
+f:ringa|Herring as food~Herring
+f:tost|Grilled cheese
+f:karisik tost,kasarli tost|Grilled cheese
+f:fransiz tost,yumurtali ekmek|French toast
+f:sandvic|Sandwich
+f:sosisli sandvic|Hot dog
+f:islak hamburger|Hamburger
+f:hamburger,burger|Hamburger
+f:misir|Corn on the cob
+f:haslanmis misir,kozde misir|Corn on the cob
+f:patlamis misir|Popcorn
+f:kestane|Chestnut~Roasted chestnut
+f:kestane kebap|Roasted chestnut~Chestnut
+f:kestane seker|Marron glacé
+f:pamuk seker|Cotton candy
+f:meyve suyu|Juice
+f:nar suyu|Pomegranate juice~Pomegranate
+f:portakal suyu|Orange juice
+f:leblebi|Leblebi~Chickpea
+f:cekirdek,cigdem|Sunflower seed
+f:omlet|Omelette
+f:sahanda yumurta|Fried egg
+f:haslanmis yumurta|Boiled egg
+f:yumurta|Fried egg
+f:yuzyillik yumurta|Century egg
+f:!pastirma|Pastirma
+f:mihlama,muhlama,kuymak,guymak|Kuymak~Fondue
+f:kasar|Kashkaval
+f:kasar peynir|Kashkaval
+f:!tulum|Tulum cheese
+f:cokelek,lor|Cottage cheese~Curd
+f:otlu peynir|Van herbed cheese~Cheese
+f:kuflu peynir|Blue cheese
+f:orgu peynir,civil peynir|String cheese
+f:!gravyer|Gruyère cheese
+f:!hellim|Halloumi
+f:!gouda|Gouda cheese
+f:!manchego|Manchego
+f:tahin|Tahini
+f:pekmez|Pekmez
+f:recel|Fruit preserves
+f:gul recel|Rose jam~Fruit preserves
+f:bal,bali|Honey
+f:bal kaymak|Kaymak
+f:zeytin|Olive
+f:!zeytinyag|Olive oil
+f:tereyag|Butter
+f:kadayif|Kadayif~Kanafeh
+f:ekmek kadayif|Ekmek kadayıfı
+f:muhallebi|Muhallebi
+f:supangle|Chocolate pudding
+f:magnolia|Banana pudding
+f:lokma|Lokma
+f:kemalpasa tatli|Kemalpaşa (dessert)
+f:mozaik pasta|Chocolate salami
+f:yas pasta|Birthday cake~Cake
+f:alman pasta|Berliner (doughnut)~Cream bun
+f:berliner,bombolino|Berliner (doughnut)
+f:islak kek|Chocolate brownie~Chocolate cake
+f:havuclu kek|Carrot cake
+f:red velvet|Red velvet cake
+f:kek|Cake
+f:kurabiye|Cookie~Butter cookie
+f:un kurabiye|Kourabiedes
+f:acibadem kurabiye|Amaretti di Saronno~Macaroon
+f:cikolata parcacikli|Chocolate chip cookie
+f:dondurma|Dondurma~Ice cream
+f:maras dondurma|Dondurma
+f:matcha dondurma|Green tea ice cream
+f:incir|Common fig~Fig
+f:zerde|Zerde
+f:pelte|Pudding
+f:hosaf,komposto|Kompot
+f:akide|Akide candy~Hard candy
+f:badem ezme|Marzipan
+f:badem|Almond
+f:pestil|Fruit leather
+f:kome|Churchkhela
+f:curchela,curcela|Churchkhela
+f:sufle|Soufflé
+f:cikolatali sufle|Molten chocolate cake
+f:filtre kahve|Drip coffee~Brewed coffee
+f:latte|Latte
+f:cappuccino|Cappuccino
+f:americano|Caffè Americano
+f:espresso|Espresso
+f:cold brew|Cold brew coffee
+f:buzlu kahve|Iced coffee
+f:irlanda kahve|Irish coffee
+f:viyana kahve|Vienna coffee
+f:vietnam buzlu|Vietnamese iced coffee
+f:!dalgona|Dalgona coffee
+f:frappe|Frappé coffee
+f:sicak cikolata|Hot chocolate
+f:cikolata|Chocolate
+f:dubai cikolata|Dubai chocolate
+f:belcika cikolata|Belgian chocolate
+f:isvicre cikolata|Swiss chocolate
+f:serbet|Sharbat (drink)~Sherbet (drink)
+f:sira|Must
+f:gazoz|Lemon-lime drink~Carbonated drink
+f:maden suyu|Mineral water
+f:sarab,sarap|Wine
+f:!porto sarab|Port wine
+f:bordeaux sarab|Bordeaux wine
+f:!malbec|Malbec
+f:!tokaji|Tokaji
+f:bira,birasi|Beer
+f:belcika bira|Beer in Belgium~Beer
+f:kok bira|Root beer
+f:hosmerim,peynir helva|Hoşmerim
+f:yogurd,yogurt|Yogurt
+f:tost ayvalik|Grilled cheese
+f:!iskender|İskender kebap
+f:cag kebab|Cağ kebabı
+f:!buryan|Büryan~Lamb and mutton
+f:adana kebap|Adana kebabı
+f:urfa kebab|Urfa kebabı~Adana kebabı
+f:!beyti|Beyti kebab
+f:ali nazik|Ali nazik kebabı
+f:!testi kebab|Testi kebabı~Kebab
+f:tokat kebab|Tokat kebabı
+f:!lule kebab|Lula kebab
+f:findig,findik|Hazelnut
+f:sarimsag|Garlic
+f:karpuz|Watermelon
+f:elma|Apple
+f:elmali|Apple
+f:kayisi|Apricot
+f:ceviz|Walnut
+f:mandalina|Mandarin orange
+f:uzum|Grape
+f:hurma|Date palm
+f:trabzon hurma|Persimmon
+f:yer fistig|Peanut
+f:antep fistig|Pistachio
+f:karalahana,lahana|Kale~Cabbage
+f:kunefe|Knafeh~Kanafeh
+f:katmer|Katmer
+f:oruk|Kibbeh
+f:humus|Hummus
+f:zahter|Za'atar
+f:tantuni|Tantuni
+f:cezerye|Cezerye
+f:!salgam|Şalgam~Turnip
+f:bici bici|Bici bici~Shaved ice
+f:karsambac|Shaved ice
+f:sirdan|Şırdan~Tripe
+f:uykuluk|Sweetbread
+f:profiterol|Profiterole
+f:hiyar|Cucumber
+f:boyoz|Boyoz
+f:kumru|Kumru (sandwich)~Sandwich
+f:deniz borulce|Salicornia europaea~Salicornia
+f:radika|Dandelion~Chicory
+f:muhammara|Muhammara
+f:!menengic|Pistacia terebinthus
+f:etliekmek,etli ekmek|Etli ekmek~Lahmacun
+f:!mesir|Mesir macunu
+f:isot|Urfa biber
+f:biber|Chili pepper
+f:mirra|Arabic coffee
+f:hardaliye|Hardaliye~Grape juice
+f:!kaz,kazi|Roast goose~Goose as food
+f:piti|Piti (food)
+f:hingel,hangel|Khinkali
+f:cerkez tavug|Circassian chicken
+f:perde pilav|Perde pilavı~Pilaf
+f:misir ekmeg|Cornbread
+f:ekmek,ekmeg|Bread
+f:soda ekmeg|Soda bread
+f:buhar|Steaming
+f:cennet camur|Knafeh~Kanafeh
+f:bostana|Shepherd's salad~Salad
+f:bat|Lentil
+f:batirik|Kısır~Tabbouleh
+f:yuvalama|Kofta
+f:anali kizli,anali|Kofta
+f:hunkar|Hünkârbeğendi
+f:pizza,pizzasi|Pizza
+f:napoli pizza|Neapolitan pizza
+f:!margherita|Pizza Margherita
+f:pepperoni|Pepperoni roll~Pizza
+f:chicago pizza|Chicago-style pizza
+f:new york pizza|New York–style pizza
+f:detroit pizza|Detroit-style pizza
+f:roma usulu pizza|Pizza al taglio
+f:lazanya|Lasagna
+f:pesto|Pesto
+f:cacio e pepe|Cacio e pepe
+f:norma|Pasta alla Norma
+f:arrabbiata|Arrabbiata sauce
+f:vongole|Spaghetti alle vongole
+f:amatriciana|Amatriciana sauce
+f:trufl,trufu|Truffle
+f:mantarli risotto,milano risotto|Risotto
+f:siyah risotto,crni rizot|Arròs negre~Risotto
+f:gnocchi|Gnocchi
+f:snitzel|Schnitzel~Wiener schnitzel
+f:viyana snitzel|Wiener schnitzel
+f:milano snitzel|Cotoletta~Veal Milanese
+f:granita|Granita
+f:cantucci|Cantucci~Biscotti
+f:prosciutto e melone|Prosciutto
+f:parmigiana|Parmigiana
+f:supply,suppli|Supplì
+f:sushi|Sushi
+f:okonomiyaki|Okonomiyaki
+f:katsu kori|Japanese curry~Tonkatsu
+f:kori|Curry
+f:yesil kori|Green curry
+f:kirmizi kori|Red curry
+f:massaman kori|Massaman curry
+f:panang kori|Phanaeng curry
+f:unagi|Unagi
+f:sabu sabu,shabu shabu|Shabu-shabu
+f:tamago sando|Egg sandwich
+f:natto|Nattō
+f:omurice|Omurice
+f:melonpan|Melonpan
+f:japon cheesecake|Japanese cheesecake
+f:san sebastian cheesecake|Basque cheesecake~Cheesecake
+f:new york cheesecake|Cheesecake
+f:cheesecake|Cheesecake
+f:japon viski|Japanese whisky
+f:viski|Whisky
+f:votka|Vodka
+f:rom|Rum
+f:havyar|Caviar
+f:kruvasan|Croissant
+f:baget|Baguette
+f:ordek confit|Duck confit
+f:pekin ordeg|Peking duck
+f:ratatuy|Ratatouille
+f:kis loren|Quiche Lorraine~Quiche
+f:krep|Crêpe
+f:makaron|Macaron
+f:krem brule|Crème brûlée
+f:ekler|Éclair
+f:salyangoz|Snails as food~Escargot
+f:biftek tartar|Steak tartare
+f:istiridye|Oyster
+f:gratin dauphinois|Gratin dauphinois
+f:galette|Buckwheat galette~Galette
+f:mille feuille|Mille-feuille
+f:madeleine|Madeleine (cake)
+f:sampanya|Champagne
+f:canele|Canelé
+f:uzo|Ouzo
+f:dolmades|Dolma
+f:tapas|Tapas
+f:jamon iberico|Jamón ibérico~Jamón
+f:tortilla espanola|Spanish omelette
+f:pintxos|Pincho
+f:cava|Cava (Spanish wine)
+f:horchata|Horchata
+f:turron|Turrón
+f:bacalhau|Bacalhau
+f:piri piri|Piri piri
+f:ginjinha|Ginjinha
+f:kara orman|Black Forest gateau
+f:weisswurst|Weisswurst
+f:kasespatzle|Käsespätzle~Spätzle
+f:apfelstrudel|Apple strudel
+f:linzer torte|Linzer torte
+f:peynir fondu|Fondue
+f:rosti|Rösti
+f:waffle|Waffle~Belgian waffle
+f:kroket|Croquette
+f:coban turta|Shepherd's pie
+f:scone|Scone
+f:sunday roast|Sunday roast
+f:ale|Ale
+f:elmali turta|Apple pie
+f:balkabag turta|Pumpkin pie
+f:turta|Pie
+f:isvec kofte|Swedish meatballs~Meatball
+f:kanelbulle,korvapuusti,cinnamon roll|Cinnamon roll
+f:danish pastry|Danish pastry
+f:prenses pasta,princess|Princess cake
+f:!ren geyig|Reindeer~Sautéed reindeer
+f:karjalan|Karelian pasty
+f:gulas|Goulash
+f:trdelnik|Trdelník
+f:kurtoskalacs|Kürtőskalács
+f:dobos|Dobos torte
+f:!paprikash|Chicken paprikash
+f:bors|Borscht
+f:sci|Shchi
+f:pirosk|Pirozhki
+f:saslik|Shashlik
+f:kurk altinda|Dressed herring
+f:kiev tavug|Chicken Kiev
+f:vareniki|Varenyky~Pierogi
+f:salo|Salo (food)
+f:hacapuri|Khachapuri
+f:adjaruli|Khachapuri
+f:hinkali|Khinkali
+f:harts|Kharcho
+f:hartso|Kharcho
+f:lobio|Lobio
+f:pkhali|Pkhali
+f:mtsvadi|Shashlik
+f:skmeruli|Shkmeruli
+f:badrijani|Badrijani~Eggplant
+f:kutab|Qutab
+f:dusbere|Dushbara
+f:azerbaycan pilav,sah pilav|Shah plov~Pilaf
+f:ozbek pilav|Pilaf
+f:ozbek ekmeg|Tandyr nan
+f:!lagman|Lagman~Laghman (food)
+f:surpa|Shorpa
+f:norin|Naryn (dish)
+f:besbarmak|Beshbarmak
+f:kimiz|Kumis
+f:bavirsak|Boortsog
+f:kurt|Qurut
+f:cevapi,kebapce|Ćevapi
+f:rakija|Rakia
+f:mamaliga|Mămăligă
+f:banitsa|Banitsa
+f:tabule|Tabbouleh
+f:fettus|Fattoush
+f:kibbe|Kibbeh
+f:savurma|Shawarma
+f:manakis|Manakish
+f:labne|Labneh~Strained yogurt
+f:kafta|Kofta
+f:mucaddara|Mujaddara
+f:arak|Arak (drink)
+f:magluba|Maqluba
+f:shakshuka|Shakshouka
+f:halep kebab|Kebab
+f:celo kebap|Chelow kabab
+f:fesenjan|Fesenjān
+f:as reste|Ash reshteh
+f:zeresk polo|Zereshk polo
+f:dizi|Dizi (food)~Abgoosht
+f:gaz sekerleme|Gaz (candy)
+f:!safranli dondurma|Bastani sonnati
+f:mazguf|Masgouf
+f:mandi|Mandi (food)
+f:deve et|Camel~Camel meat
+f:machboos|Kabsa
+f:luqaimat|Lokma
+f:ful medames|Ful medames
+f:taameya|Falafel
+f:om ali|Umm Ali
+f:karkade|Hibiscus tea
+f:hamam mahsi|Squab as food
+f:tajin|Tajine
+f:nane|Mentha
+f:injera|Injera
+f:etiyopya kahve|Coffee ceremony of Ethiopia and Eritrea~Coffee
+f:shiro|Shiro (food)
+f:tandoori tavuk|Tandoori chicken
+f:masala dosa|Masala dosa
+f:momo|Momo (food)
+f:hopper|Appam
+f:kung pao|Kung Pao chicken
+f:hot pot|Hot pot
+f:bao|Baozi
+f:tatli eksi tavuk|Sweet and sour pork~Sweet and sour
+f:kizarmis pilav|Fried rice
+f:cin mantisi|Jiaozi
+f:lanzhou eriste|Lanzhou beef noodle soup~Lamian
+f:uygur lagman|Laghman (food)
+f:dan dan|Dandan noodles
+f:bahar rulo,vietnam borek|Spring roll
+f:ay kek|Mooncake
+f:yumurtali tart,makao yumurtali|Egg tart
+f:hong kong waffle|Egg waffle
+f:hong kong sutlu|Hong Kong-style milk tea
+f:ananas corek|Pineapple bun
+f:ananasli kek|Pineapple cake
+f:wonton eriste|Wonton noodles
+f:xiao long bao|Xiaolongbao
+f:tayvan dana|Beef noodle soup
+f:!kokulu tofu|Stinky tofu
+f:tayvan kizarmis|Taiwanese fried chicken
+f:kizarmis tavug,kizarmis tavuk|Fried chicken
+f:kore kizarmis|Korean fried chicken
+f:kore barbeku|Korean barbecue
+f:kore hot|Corn dog
+f:japchae|Japchae
+f:yesil|Green curry
+f:thai buzlu|Thai tea
+f:ananasli pilav|Fried rice
+f:khao pad|Thai fried rice
+f:yumurtali kahve|Vietnamese egg coffee
+f:goi cuon|Gỏi cuốn
+f:banh mi|Bánh mì
+f:banh xeo|Bánh xèo
+f:cha ca|Chả cá Lã Vọng
+f:!hainan|Hainanese chicken rice
+f:chili crab|Chilli crab
+f:kaya tost|Kaya toast
+f:adobo|Philippine adobo
+f:balut|Balut (food)
+f:avokado tost|Avocado toast
+f:meat pie,avustralya|Meat pie
+f:barramundi|Barramundi
+f:kanguru|Kangaroo meat
+f:chicken parmi|Chicken parmigiana
+f:hokey pokey|Hokey pokey (ice cream)
+f:hangi|Hāngī
+f:hot dog|Hot dog
+f:texas brisket|Brisket
+f:buffalo kanat|Buffalo wing
+f:mac and cheese|Macaroni and cheese
+f:donut|Doughnut
+f:smash burger,tavuk burger,cheeseburger|Cheeseburger
+f:sogan halka|Onion ring
+f:club sandvic|Club sandwich
+f:reuben sandvic|Reuben sandwich
+f:pastrami sandvic|Pastrami on rye~Pastrami
+f:blt sandvic|BLT
+f:kuba sandvic|Cuban sandwich
+f:fistik ezmeli|Peanut butter and jelly sandwich
+f:s mores|S'more
+f:poke bowl|Poke (dish)
+f:akcaagac|Maple syrup
+f:montreal fume|Montreal-style smoked meat
+f:montreal bagel|Montreal-style bagel
+f:caesar kokteyl|Caesar (cocktail)
+f:beavertails|BeaverTails
+f:balik taco|Fish taco~Taco
+f:!birria|Birria
+f:mole|Mole (sauce)
+f:paloma|Paloma (cocktail)
+f:tamales|Tamale
+f:tortilla corba|Tortilla soup
+f:tostada|Tostada (tortilla)
+f:kuba kahve|Cuban espresso
+f:causa|Causa limeña
+f:arjantin asado|Asado
+f:empanada|Empanada
+f:mate|Mate (drink)
+f:acai|Açaí palm~Açaí na tigela
+f:pastel|Pastel (food)
+f:guarana|Guarana
+f:kolombiya kahve|Coffee production in Colombia~Coffee
+f:bandeja paisa|Bandeja paisa
+f:sili sarab|Chilean wine
+f:gurcu sarab|Georgian wine
+f:kapadokya sarab,suryani sarab,bozcaada sarab,turk sarab|Turkish wine~Wine
+f:!jollof|Jollof rice
+f:!egusi|Egusi
+f:suya|Suya
+f:braai|Barbecue
+f:!chapli|Chapli kebab
+f:!seekh|Seekh kebab
+f:!hilsa|Ilish
+f:amok|Fish amok
+f:cay yaprag salata|Lahpet
+f:!jerk|Jerk (cooking)
+f:!ackee|Ackee and saltfish
+f:chivito|Chivito (sandwich)
+f:tavsan guvec|Stuffat tal-fenek~Rabbit stew
+f:seftali kebab|Sheftalia
+f:molehiya|Mulukhiyah
+f:ceviz macun|Walnut
+f:!kremsnit|Cremeschnitte
+f:!falafel|Falafel
+f:kabak|Zucchini
+f:kefir|Kefir
+f:lahmacun mersin|Lahmacun
+f:afyon keskeg,keskeg|Keşkek
+f:tirit,tirid|Tharid
+f:sekerbura|Shekerbura
+f:ay keki|Mooncake
+f:snitzel|Schnitzel
