@@ -1160,21 +1160,21 @@ w:Yelken|Yelken|Sailing
 w:Kaya tırmanışı|Kaya tırmanışı|Rock climbing
 h:bisiklet||Road cycling~Racing bicycle~Bicycle
 h:kosu||Trail running~Marathon~Running
-h:triatlon||Triathlon~Ironman Triathlon
+h:triatlon||Ironman Triathlon~Triathlon
 h:yuzme||Front crawl~Swimming (sport)
 h:fitness||Weight training~Dumbbell~Gym
 h:futbol||Football (ball)~Association football
 h:basketbol||Basketball (ball)~Slam dunk~Basketball
 h:voleybol||Beach volleyball~Volleyball
 h:tenis||Tennis ball~Tennis
-h:dovus||Boxing~Muay Thai~Karate
+h:dovus||Muay Thai~Judo~Boxing
 h:yoga||Yoga as exercise~Yoga
 h:kayak||Freeskiing~Skiing
 h:dalis||Scuba diving
 h:sorf||Windsurfing~Kitesurfing~Surfing
 h:yelken||Sailing
 h:tirmanis||Mountaineering~Rock climbing
-h:yuruyus||Backpacking (hiking)~Hiking
+h:yuruyus||Hiking~Backpacking (hiking)
 h:kamp||Campervan~Camping
 h:motosiklet||Motorcycle touring~Motorcycle~Motorcycling
 h:otomobil||Classic car~Sports car
@@ -1185,21 +1185,21 @@ h:dans||Dance
 h:fotograf||Photographer~Digital single-lens reflex camera
 h:resim||Palette (painting)~Paintbrush
 h:elisi||Embroidery~Cross-stitch
-h:maket||Scale model~Lego
+h:maket||Model aircraft~Lego
 h:ahsap||Wood carving~Woodworking
 h:oyun||Game controller~PlayStation 5
-h:masaoyunu||Board game~Catan~Chess
+h:masaoyunu||Chess~Catan
 h:bahce||Houseplant~Gardening
 h:hayvan||Labrador Retriever~Cat~Dog
-h:mutfak||Chef~Cooking
+h:mutfak||Cooking~Kitchen
 h:kahve||Latte art~Espresso
 h:yazi||Fountain pen~Typewriter
 h:kod||Arduino~Raspberry Pi
 h:gokyuzu||Amateur astronomy~Telescope~Milky Way
-h:gonullu||Volunteering~Tree planting
+h:gonullu||Tree planting~Volunteering
 h:koleksiyon||Collecting~Coin collecting
 h:k:lego||Lego~Lego minifigure
-h:k:hotwheels||Die-cast toy~Hot Wheels~Matchbox (brand)
+h:k:hotwheels||Model car~Hot Wheels
 h:k:labubu||Designer toy~Teddy bear~Stuffed toy
 h:k:popmart||Gashapon~Designer toy~Figurine
 h:k:funko||Bobblehead~Figurine~Action figure
@@ -1212,7 +1212,7 @@ h:k:cizgi||Comic book~Manga~Comic book collecting
 h:k:kart||Playing card~Baseball card~Trading card
 h:k:cikartma||Sticker album~Sticker~Panini Group
 h:k:para||Coin collecting~Coin
-h:k:pul||Stamp collecting~Postage stamp
+h:k:pul||Postage stamp~Stamp collecting
 h:k:saat||Watch~Pocket watch
 h:k:sneaker||Sneakers~Chuck Taylor All-Stars
 h:k:forma||Scarf~Kit (association football)~Jersey (clothing)
@@ -1222,20 +1222,20 @@ h:k:tesbih||Misbaha~Worry beads
 h:k:magnet||Refrigerator magnet
 h:k:kartpostal||Postcard
 h:k:kupa||Mug~Teacup
-h:k:rozet||Lapel pin~Pin-back button~Badge
+h:k:rozet||Pin-back button~Lapel pin
 h:k:anahtarlik||Keychain
 h:k:bilet||Ticket (admission)~Playbill~Film poster
 h:k:konsol||Game Boy~Nintendo Entertainment System~Atari 2600
 h:k:kamera||Folding camera~Leica Camera~Twin-lens reflex camera
 h:k:bebek||Doll~Matryoshka doll~Porcelain doll
 h:k:pelus||Teddy bear~Stuffed toy
-h:k:antika||Antique~Antique shop~Flea market
+h:k:antika||Flea market~Antique shop
 h:k:tas||Amethyst~Mineral collecting~Quartz
 h:k:sapka||Fedora~Panama hat~Hat
 b:raf||Library~Bookcase
-b:gez||Göreme National Park~Göreme~Cappadocia
+b:gez||Ölüdeniz
 b:tat||Meze~Turkish cuisine
-b:yap||Paragliding~Hot air balloon
+b:yap||Hot air balloon
 b:restoran0||Restaurant
 b:restoran1||Bistro~Trattoria
 b:restoran2||Table setting~Tableware
@@ -1427,7 +1427,7 @@ u:TL||Cristo Rei of Dili~Dili
 u:TO||Nukuʻalofa~Vavaʻu
 u:TT||Maracas Beach~Port of Spain
 u:TN||Sidi Bou Said~Amphitheatre of El Jem
-u:TR||Göreme National Park~Pamukkale
+u:TR||Pamukkale
 u:TV||Funafuti
 u:TW||Taipei 101
 u:TZ||Mount Kilimanjaro

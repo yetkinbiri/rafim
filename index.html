@@ -79,6 +79,7 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .renk{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}.renk button{width:48px;height:48px;padding:0;border-radius:50%;box-shadow:var(--ust)}.renk [aria-pressed=true]{outline:3px solid var(--act);outline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 16px}
 .chips button,.seg button,.duyg button{min-height:44px;border-radius:22px;background:var(--linen);font-weight:600;padding:0 16px;overflow-wrap:anywhere;text-align:start;box-shadow:inset 0 1px 0 #ffffff26}
+.tur button{position:relative;overflow:hidden;isolation:isolate}.tur .fo{z-index:-1}.tur .fo:has(img)::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0007)}.tur button:has(.fo img),.tur button:has(.fo img) small{color:#fff}
 .chips .cf{display:flex;align-items:center;gap:9px;padding-left:5px}.yk.cp{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:none}
 .chips .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act)}
 .chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--act);color:var(--on);box-shadow:inset 0 1px 0 #fff8}
@@ -828,7 +829,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=10');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=11');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -976,7 +977,7 @@ function gezGorunum(){
   <div id="harita">${harita(S)}</div>
   <div class="lej"><span><i></i>Gittim</span><span><i></i>Gitmek istiyorum</span></div>
   <p class="meta" style="margin:6px 2px 0">Haritada bir yere dokun ya da aşağıdan toplu işaretle.</p>
-  <section><h2>İşaretle</h2><div class="tur">${Object.entries(GT).filter(([k])=>grp(k)==='gez').map(([k,[,b]])=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='il'||k==='ilce'?` <small>/ ${say(T[k])}</small>`:''}</b>${b}${k==='il'||k==='ilce'?`<div class="bar"><i style="width:${n[k]/T[k]*100}%"></i></div>`:''}</button>`).join('')}</div></section>
+  <section><h2>İşaretle</h2><div class="tur">${Object.entries(GT).filter(([k])=>grp(k)==='gez').map(([k,[,b]])=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='il'||k==='ilce'?` <small>/ ${say(T[k])}</small>`:''}</b>${b}${turF(k)}${k==='il'||k==='ilce'?`<div class="bar"><i style="width:${n[k]/T[k]*100}%"></i></div>`:''}</button>`).join('')}</div></section>
   ${ist.length?`<section><h2>Gitmek istediklerim${adet(ist)}</h2>${cip(ist.slice(0,30))}</section>`:''}
   ${fav.length?`<section><h2>Favori yerlerim${adet(fav)}</h2>${cip(fav.slice(0,30))}</section>`:''}`;
 }
@@ -1237,7 +1238,7 @@ function tatGorunum(){
   for(const p of ye){if(p.kat){(kt[p.kat]=kt[p.kat]||[0,0])[1]++;if(S.has(p.id))kt[p.kat][0]++}if(p.il&&S.has(p.id))il[p.il]=(il[p.il]||0)+1}
   const L=k=>gezL(k).filter(p=>grp(p.tip)==='tat'),ist=L('l').filter(p=>!S.has(p.id)),fav=L('f'),top=Object.keys(gezi).filter(id=>gezi[id].p).map(yer).filter(p=>p&&grp(p.tip)==='tat').sort((a,b)=>gezi[b.id].p-gezi[a.id].p||trS(a,b)).slice(0,8);
   return `<button class="arab" data-gy="${gyV({s:'ara',b:'tat'})}">Yemek, restoran veya kulüp ara</button>
-  <section><h2>İşaretle</h2><div class="tur">${TATT.map(k=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}</b>${GT[k][1]}</button>`).join('')}</div></section>
+  <section><h2>İşaretle</h2><div class="tur">${TATT.map(k=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}</b>${GT[k][1]}${turF(k)}</button>`).join('')}</div></section>
   <section><h2>Lezzet haritam</h2><p class="meta" style="margin:0 2px">Bir ile dokun, oranın lezzetlerini gör. ${Object.keys(il).length} ilin lezzetini tattın.</p><div id="harita"><svg viewBox="0 0 1000 440" role="img" aria-label="Türkiye lezzet haritası">${Object.entries(Y.d.iller).map(([k,[a,d]])=>`<path d="${d}" class="${il[k]?'g':''}" data-z="${k}"><title>${a}</title></path>`).join('')}</svg></div></section>
   <section><h2>Türüne göre</h2><div class="chips">${Object.entries(Y.d.kat).map(([c,a])=>`<button data-gy="${gyV({s:'liste',tip:'yemek',kat:c})}">${a}${kt[c][0]?` <small style="font-weight:700;color:var(--act)">${say(kt[c][0])}</small>`:''}</button>`).join('')}</div></section>
   ${ist.length?`<section><h2>Denemek istediklerim${adet(ist)}</h2>${cip(ist.slice(0,30))}</section>`:''}
@@ -1465,7 +1466,7 @@ bisiklet:`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linecap="roun
 const GENIS=/^(koy|deniz|sehir|su|dag)$/,aktS=a=>{const n=norm(a);return /tiyatro|konser|muzikal|stand up|festival|opera|dans|sirk|soylesi/.test(n)?'sahne':/muze|sergi/.test(n)?'tarih':/jet|sorf|raft|kano|kayik|tekne|mavi tur|dalis|snorkel|yuz|parasail|sup$|banana|fly|yunus|balik|aqua|yelken/.test(n)?'su':/yuruyus|kamp|cadir|tirman|zip|atv|safari|kayak|snow|kizak|at bin|deve|off|kanyon|magara|yildiz|kuzey|fidan/.test(n)?'dag':'balon'};const sahneAd=p=>p.tip==='aktivite'?aktS(gezi[p.id]?.tr||p.sh||p.ad):p.hb?/bisiklet|triatlon/.test(p.hb)?'bisiklet':isKol(p.hb)?'kol':p.tip==='yaris'?'yaris':'esya':p.kat==='t'?'tatli':p.kat==='i'||p.tip==='bar'?'icecek':/^(il|ilce|semt)$/.test(p.tip)?'sehir':SAHNE[p.tip]?p.tip:'esya';
 /* il ve ilçelerin meşhurları: meshur.txt “kimlik|ad|vikipedi başlığı”; fotoğraf ekrana gelince Vikipedi'den, yalnızca serbest lisanslı olanlar */
 let MES=new Map();const YF=LS.get('raf-yerf3',{}),yfYok=new Set(),yfQ=new Set();let yfT;
-if(LS.get('raf-yerfv',0)!==9){for(const k in YF)if(k[0]==='w'||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',9)}catch(e){}}
+if(LS.get('raf-yerfv',0)!==10){for(const k in YF)if(/^[bh]:|^u:TR/.test(k)||k[0]==='w'&&LS.get('raf-yerfv',0)<9||k[0]==='y'&&LS.get('raf-yerfv',0)<7)delete YF[k];try{LS.set('raf-yerf3',YF);LS.set('raf-yerfv',10)}catch(e){}}
 const yfOz=id=>/^[aqywbhe]:/.test(id);
 /* yemek adından fotoğraf başlığı: [başlıklar, kendisi mi (1) türü mü (0)] */
 const YR=[],yfEk=(w,k)=>k.length<4?w===k||w.startsWith(k)&&/^(i|u|si|su)$/.test(w.slice(k.length)):w.startsWith(k);
@@ -1486,6 +1487,7 @@ async function yfYemek(I){
     p=kur(id);if(p)yfKoy(id,p,0);
   }
 }
+const turF=k=>`<span class="fo" data-yf="${({ulke:'u:FR',il:'i:34',ilce:'c:48:Bodrum',semt:'m:34:Beşiktaş:Ortaköy',sehir:'s:IT:Venedik',tarih:'t:35:Efes',koy:'k:48:Ölüdeniz',deniz:'d:15:Salda Gölü',yemek:'b:tat',restoran:'b:restoran0',kafe:'b:kafe0',bar:'b:bar2'})[k]||''}"></span>`;
 const yfYt=id=>({ulke:'u',sehir:'s',tarih:'t',koy:'k',deniz:'d',semt:'m'})[yer(id)?.tip]||'';
 const yfAk=p=>{const x=gezi[p.id]||{},ad=x.tr||p.sh||p.ad,b=bit(ad);if(/^(Doğa yürüyüşü|Müze gezisi)$/.test(ad)&&(x.tr||p.sh)&&p.ad!==ad&&p.ad.length>4)return `q:${p.ad}|${ad}`;const h=ad==='Go-kart'?{a:'Karting'}:AKT.find(k=>bit(k.a)===b)||b.length>3&&AKT.find(k=>{const c=bit(k.a);return c.length>3&&(b.includes(c)||c.includes(b))});return h?'a:'+h.a:''};
 const yfAt=p=>{const b=bit(p.ad),W=norm(p.ad).split(' ');let h=null;for(const k of ATL){const c=bit(k.a),K=norm(k.a).split(' ');if(c===b)return 'w:'+k.a;if((c.length>3?W.some((_,i)=>W.slice(i).join('').startsWith(c)):W.includes(c))||K.length>1&&K.some(x=>x.length>4&&W.some(w=>w.startsWith(x))))if(!h||k.a.length>h.length)h=k.a}return h?'w:'+h:''};
@@ -1557,7 +1559,7 @@ async function yfAl(L){
 const yfG='IntersectionObserver' in window?new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){yfG.unobserve(e.target);const id=yfK(e.target.dataset.yf);if(YF[id])yfYaz(id);else{yfQ.add(id);clearTimeout(yfT);yfT=setTimeout(yfGetir,120)}}},{rootMargin:'250px'}):null;
 const yfBak=()=>{if(yfG)for(const e of document.querySelectorAll('[data-yf]:empty:not([data-yg])')){e.dataset.yg=1;yfG.observe(e)}};
 if(yfG){const o=new MutationObserver(yfBak);for(const k of ['view','gyl','dlg'])o.observe($(k),{childList:true,subtree:true})}
-$('ayar').addEventListener('toggle',()=>{const L=['raf','gez','tat','yap'].map(k=>YF['b:'+k]).filter(Boolean);$('yfAna').innerHTML=L.length?'Ana ekrandakiler: '+L.map((f,i)=>`<a href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(f[1]))}" target="_blank" rel="noopener">${i+1}. fotoğraf</a>`).join(', ')+'.':''});
+$('ayar').addEventListener('toggle',()=>{const L=Object.keys(YF).filter(k=>k[0]==='b').map(k=>YF[k]);$('yfAna').innerHTML=L.length?'Bölüm ve mekân görselleri: '+L.map((f,i)=>`<a href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(f[1]))}" target="_blank" rel="noopener">${i+1}. fotoğraf</a>`).join(', ')+'.':''});
 /* fotoğrafı çeken ve lisansı */
 async function yfKim(id){
   const e=$('yfk'),f=YF[id];if(!e||!f)return;const L='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f[1]),yaz=t=>{if(e.isConnected)e.innerHTML=`<a href="${esc(L)}" target="_blank" rel="noopener">${!f[2]&&!/^[ic]:/.test(id)?'Temsilî fotoğraf':'Fotoğraf'}: ${esc(t)}</a>`};yaz('Wikimedia Commons');
