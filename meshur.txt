@@ -967,8 +967,8 @@ d::Tiren Denizi||Faraglioni~Stromboli
 d::Ligurya Denizi||Vernazza~Portofino
 d::Balear Denizi||Es Vedrà~Cala d'Or
 d::Kızıldeniz||Coral reef~Ras Muhammad National Park
-d::Basra Körfezi||Palm Jumeirah
-d::Umman Denizi||Musandam Peninsula~Sur, Oman
+d::Basra Körfezi||Burj Al Arab~Kish Island
+d::Umman Denizi||Muscat~Sur, Oman
 d::Hazar Denizi||Baku Boulevard~Caspian seal
 d::Atlas Okyanusu||Cabo da Roca~Étretat
 d::Hint Okyanusu||Le Morne Brabant~La Digue
