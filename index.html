@@ -80,6 +80,10 @@ h1.mrk{display:flex;align-items:center;gap:11px}h1.mrk::before{content:"";flex:n
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 16px}
 .chips button,.seg button,.duyg button{min-height:44px;border-radius:22px;background:var(--linen);font-weight:600;padding:0 16px;overflow-wrap:anywhere;text-align:start;box-shadow:inset 0 1px 0 #ffffff26}
 .tur button{position:relative;overflow:hidden;isolation:isolate}.tur .fo{z-index:-1}.tur .fo:has(img)::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0004)}.tur button:has(.fo img),.tur button:has(.fo img) small{color:#fff}
+.ucg_{width:100%;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;text-align:start;padding:14px 16px;margin-top:22px;border-radius:20px;background:linear-gradient(#232328,var(--field));box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff12,0 14px 24px -18px #000}.ucg_ svg{width:100%;display:block}.ucg_ path{fill:none;stroke:var(--act);stroke-width:4;stroke-linecap:round}.ucg_ circle{fill:#fff}.ucg_ b{font-size:20px;font-weight:700;letter-spacing:-.02em;display:block}.ucg_ .meta{margin:2px 0 0;display:block}
+#harita.uck{padding:0;overflow:hidden;background:#0f1218}#harita .yer_ path{fill:#30333d;stroke:#0f1218;stroke-width:.6;cursor:default}#harita .yer_ .g{fill:color-mix(in srgb,var(--act) 30%,#30333d)}#harita .uy{fill:none;stroke:var(--act);stroke-linecap:round;vector-effect:none;pointer-events:none}#harita .uy.h{opacity:.17}#harita.uck circle{fill:#fff;stroke:none;pointer-events:none}#harita .uyd{fill:none;stroke:transparent;vector-effect:none;pointer-events:stroke}#harita .ciz{stroke-dasharray:1 1.100;animation:uciz 1.100s var(--g,0s) ease-out both}@keyframes uciz{from{stroke-dashoffset:1.050}to{stroke-dashoffset:0}}
+.uct{text-align:center;color:var(--act);font-weight:600;margin:14px 0 0}.ucb{display:grid;grid-template-columns:1.300fr 1fr;gap:10px;margin-top:18px}.ucb button{min-height:52px;border-radius:26px}.ucl{display:grid;gap:2px;min-width:0;text-align:start}.ucl b{font-weight:600;font-size:17px;overflow-wrap:anywhere;color:var(--ink)}.ucl small{color:var(--mute);font-size:14px}.ucs>span:last-child{flex:none;max-width:40%}.sat .ucl{text-align:start}
+.ucq{margin:16px 0 0;padding:14px 16px;border-radius:18px;background:var(--field);display:grid;gap:4px;box-shadow:inset 0 0 0 1px #ffffff1c;line-height:1.400}.ucq .chips{margin:8px 0 0}.ucy{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:6px;align-items:center;margin:12px 0 8px}.ucy>button{display:grid;gap:1px;text-align:start;padding:10px 14px;border-radius:18px;background:var(--field);min-width:0;min-height:86px;align-content:center;box-shadow:inset 0 0 0 1px #ffffff14}.ucy>button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--act)}.ucy .meta{margin:0;font-size:13px}.ucy b{font-size:18px;font-weight:700;overflow-wrap:anywhere;line-height:1.150}.ucy small{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ucy .ucd{padding:0;background:none;box-shadow:none;place-items:center;min-height:44px;color:var(--act)}.ucd svg{width:24px;height:24px}.ucg{margin-top:14px;width:100%}.ucalt{position:sticky;bottom:-1px;display:grid;gap:8px;padding:14px 0 10px;margin-top:10px;background:linear-gradient(transparent,#0b0b0d 22%)}.ucalt button{min-height:52px;border-radius:26px}
 .chips .cf{display:flex;align-items:center;gap:9px;padding-left:5px}.yk.cp{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:none}
 .chips .art{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--act)}
 .chips [aria-pressed=true],.seg [aria-pressed=true]{background:var(--act);color:var(--on);box-shadow:inset 0 1px 0 #fff8}
@@ -235,6 +239,7 @@ details{border-top:1px solid var(--line);padding-top:6px}#ayar{border:0}summary{
     <div class="hd"><button type="button" id="gyk">Kapat</button><h2 id="gyt"></h2><button type="button" id="gyx" hidden>Sil</button></div>
     <div class="sbar" id="gyb"><input id="gys" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="80"></div>
     <div class="scr" id="gyl"></div>
+    <input type="file" id="ucf" accept=".csv,.txt,.tsv,.xlsx,.xls,.pdf,.html,.htm,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden aria-label="Uçuş listesi seç">
     <input type="file" id="ppg" accept="image/*" hidden aria-label="Profil fotoğrafı seç">
     <input type="file" id="ftg" accept="image/*" multiple hidden aria-label="Fotoğraf seç">
     <div id="ftv" role="group" aria-label="Fotoğraf" hidden><img id="fti" alt=""><div class="acts"><button type="button" id="fts">Sil</button><button type="button" id="ftp">Paylaş</button><button type="button" id="ftk">Kapat</button></div></div>
@@ -981,6 +986,7 @@ function gezGorunum(){
   <div id="harita">${harita(S)}</div>
   <div class="lej"><span><i></i>Gittim</span><span><i></i>Gitmek istiyorum</span></div>
   <p class="meta" style="margin:6px 2px 0">Haritada bir yere dokun ya da aşağıdan toplu işaretle.</p>
+  <button type="button" class="ucg_" data-gy="${gyV({s:'ucus'})}"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 48Q58 -14 112 30" pathLength="1"/><circle cx="8" cy="48" r="4"/><circle cx="112" cy="30" r="4"/></svg><span><b>Uçuşlarım</b><span class="meta">${ucus.length?`${say(ucus.length)} uçuş, ${say(ucus.reduce((a,u)=>a+u.k,0))} km`:'Uçtuğun yolları haritaya çiz'}</span></span></button>
   <section><h2>İşaretle</h2><div class="tur">${Object.entries(GT).filter(([k])=>grp(k)==='gez').map(([k,[,b]])=>`<button data-gy="${gyV({s:'liste',tip:k})}"><b>${say(n[k])}${k==='il'||k==='ilce'?` <small>/ ${say(T[k])}</small>`:''}</b>${b}${turF(k)}${k==='il'||k==='ilce'?`<div class="bar"><i style="width:${n[k]/T[k]*100}%"></i></div>`:''}</button>`).join('')}</div></section>
   ${ist.length?`<section><h2>Gitmek istediklerim${adet(ist)}</h2>${cip(ist.slice(0,30))}</section>`:''}
   ${fav.length?`<section><h2>Favori yerlerim${adet(fav)}</h2>${cip(fav.slice(0,30))}</section>`:''}`;
@@ -1273,7 +1279,7 @@ function yerAra(q,tip,b){
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
-  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','rozet','roz1','hobi','etiket','kim','tur','kart'].includes(o.s);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
+  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','rozet','roz1','hobi','etiket','kim','tur','kart','ucus','uctop','uc1','ucyol','uckart'].includes(o.s);if(/^uc/.test(o.s))return ucusCiz(o,l);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
   if(!Y){$('gyt').textContent='Gezdim';l.innerHTML=`<p class="meta">${yerDurum==='hata'?'Liste açılamadı. İnternetini kontrol edip tekrar dene.':'Liste açılıyor…'}</p>`;return}
   if(o.s==='puan'){$('gyt').textContent='Puanım';return puanCiz(l)}
   if(o.s==='rozet')return rozCiz(o,l);if(o.s==='roz1')return roz1Ciz(o,l);
@@ -1356,8 +1362,10 @@ const gezYaz=(id,d)=>{const x={...gezi[id],...d};for(const k in x)if(!x[k]||x[k]
 const l_=v=>$('gyl').querySelectorAll('[data-tu]').forEach(b=>b.disabled=v);
 const gyTaze=()=>{const s=$('gyl').scrollTop;gyCiz();$('gyl').scrollTop=s};
 const gyNot=()=>{const o=gyY[gyY.length-1],n=$('gyn'),a=$('gya');{const e=o?.s==='yer'&&a&&!a.value.trim()&&etkT(gezi[o.id]);if(e&&gezi[o.id].ad!==e){gezYaz(o.id,{ad:e,tr:e,yz:''});$('gyt').textContent=e}}if(o?.s==='yer'&&gezi[o.id])for(const i of $('gyl').querySelectorAll('[data-k]'))if(i.value.trim()!==(gezi[o.id][i.dataset.k]||''))gezYaz(o.id,{[i.dataset.k]:i.value.trim()});if(o?.s==='yer'&&a&&a.value.trim()&&gezi[o.id]&&a.value.trim()!==gezi[o.id].ad){gezYaz(o.id,{ad:a.value.trim(),...(etkT(gezi[o.id])?{tr:etkT(gezi[o.id]),yz:yzBul(etkT(gezi[o.id]),a.value.trim())}:{})});$('gyt').textContent=a.value.trim();const t=$('gyl').querySelector('[data-gy*="etiket"]'),x=gezi[o.id];if(t&&x.hb){const e=etiket(x.hb,x.tip,x.ad);t.textContent='# '+e;t.dataset.gy=JSON.stringify({s:'etiket',h:x.hb,t:x.tip,e})}}if(o?.s==='yer'&&n&&n.value.trim()!==(gezi[o.id]?.n||'')){gezYaz(o.id,{n:n.value.trim()});if($('deg'))$('deg').innerHTML=degK(gezi[o.id]||{})}};
-$('gyl').addEventListener('change',e=>{if(e.target.id!=='gyw')return;gyNot();const v=e.target.value,o=gyY[gyY.length-1];gezYaz(o.id,{il:/^\d/.test(v)?v:'',ul:/^\d/.test(v)?'TR':v,ic:'',sh:''});gyTaze()});
-$('gyl').addEventListener('input',e=>{if(e.target.id==='gya')oyOner();if(e.target.id==='kad'||e.target.id==='ksoz'){prof[e.target.id==='kad'?'ad':'soz']=e.target.value.trimStart();return profKaydet()}
+$('gyl').addEventListener('click',e=>{const p=e.target.closest('[data-uy]');if(p){const o=gyY[gyY.length-1];o.k=$('gyl').scrollTop;gyAc({s:'ucyol',y:p.dataset.uy})}});
+$('ucf').onchange=e=>{const f=e.target.files[0];e.target.value='';ucDosya(f)};
+$('gyl').addEventListener('change',e=>{ucYazi(e);if(e.target.id!=='gyw')return;gyNot();const v=e.target.value,o=gyY[gyY.length-1];gezYaz(o.id,{il:/^\d/.test(v)?v:'',ul:/^\d/.test(v)?'TR':v,ic:'',sh:''});gyTaze()});
+$('gyl').addEventListener('input',e=>{ucYazi(e);if(e.target.id==='gya')oyOner();if(e.target.id==='kad'||e.target.id==='ksoz'){prof[e.target.id==='kad'?'ad':'soz']=e.target.value.trimStart();return profKaydet()}
   if(e.target.id==='gyn'){clearTimeout(gyT);gyT=setTimeout(gyNot,400)}
   if(e.target.id==='gya'||e.target.dataset.k){clearTimeout(gyT);gyT=setTimeout(gyNot,400)}});
 $('gyl').addEventListener('click',e=>{
@@ -1365,7 +1373,7 @@ $('gyl').addEventListener('click',e=>{
   if(D.id){const x=byId(D.id);if(x){if(!KTUR)gyY=[];openForm(x)}return}
   if(D.du){const x=gezi[o.id],L=rotaL(x),A=rotaS(x),v=D.du==='*'?[...L]:A.includes(D.du)?A.filter(d=>d!==D.du):[...A,D.du],e=puanlar().top;gezYaz(o.id,{du:v.length?v:['-']});const f=puanlar().top-e;gyTaze();if(f>0)toast(`Haritana işlendi, +${say(f)} puan`);return}
   if(D.tu){if(b.disabled)return;l_(true);return turCevap(D.tu).finally(()=>l_(false))}
-  if(D.kp)return kartPay();if(D.rk)return rozPay(D.rk);if(D.rp)return rozOne(D.rp);
+  if(ucTik(D,o))return;if(D.kp)return kartPay();if(D.rk)return rozPay(D.rk);if(D.rp)return rozOne(D.rp);
   if(D.an||D.anb)return anlYaz(D.an||D.anb,!!D.anb);
   if(D.oy){const x=OYN[+D.oy];gezYaz(o.id,{ad:x.a,tr:x.t,yz:x.y});return gyTaze()}
   if('hd' in D||D.ht||D.hm){const x=gezi[o.id];gezYaz(o.id,'hd' in D?(isKol(x.hb)?{d:D.hd,...(D.hd==='e'?{g:0,l:Date.now()}:{g:x.g||Date.now(),l:0})}:{d:D.hd}):D.ht?{tr:x.tr===D.ht?'':D.ht}:{md:x.md===D.hm?'':D.hm});return gyTaze()}
@@ -1688,7 +1696,7 @@ async function kartPay(){
 /* yedek hatırlatması: otuz kayıttan sonra, en çok ayda bir */
 const yedGun=30*864e5;
 function yedekNot(){
-  const n=items.length+Object.keys(gezi).length,t=LS.get('raf-yedek',0);
+  const n=items.length+Object.keys(gezi).length+ucus.length,t=LS.get('raf-yedek',0);
   return n>=30&&Date.now()-t>yedGun?`<div class="card ynot"><span><b>Kayıtların yalnızca bu telefonda</b><span class="meta">${say(n)} kaydın var. Bir yedek al, dosyayı güvenli bir yere koy.</span></span><div class="acts"><button class="next" data-yn="0">Sonra</button><button class="main" data-yn="1">Yedek al</button></div></div>`:'';
 }
 const turAc=b=>`<button class="tac" data-gy="${gyV({s:'tur'})}"><span><b>${b||'Kısa tur'}</b><span>On kart, bir dakika. Hangilerini yaptın?</span></span><svg viewBox="0 0 56 48" aria-hidden="true"><rect x="4" y="10" width="24" height="34" rx="5" transform="rotate(-12 16 27)" fill="var(--on)" opacity=".3"/><rect x="16" y="6" width="24" height="34" rx="5" fill="var(--on)" opacity=".55"/><rect x="28" y="8" width="24" height="34" rx="5" transform="rotate(10 40 25)" fill="var(--on)"/><path d="M34 26l4 4 8-9" fill="none" stroke="var(--act)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
@@ -1782,6 +1790,191 @@ function ekAc(o){geriAra=true;gyY=[];$('gys').value=o.q||'';gyAc(o)}
 /* ---- Puanlar: her şey kayıtlardan hesaplanır, ayrıca saklanmaz ---- */
 const PU={film:5,dizi:15,kitap:30,sayfa:20,ulke:100,il:30,ilce:10,sehir:25,tarih:15,koy:15,deniz:10,yemek:5,mekan:8,semt:3,atolye:15,aktivite:10,hobi:5,esya:3,parca:2,yaris:15,ma:30,mg:20,mb:15,mk:5,kendi:2,oy:1,not:3,yoy:2,yno:5,yft:5,yuc:8};
 const SEV=[[0,'İlk İlmek'],[250,'Çırak'],[1000,'Kalfa'],[3000,'Usta'],[7000,'Nakkaş'],[15000,'Baş Nakkaş'],[30000,'Büyük Usta'],[60000,'Efsane']];
+/* ---- Uçuşlarım: kayıt {id,a,b,d:'2025-05-03'|'2025'|'',h:havayolu,n:not,k:km,g}. Havalimanı listesi ilk açılışta iner (OurAirports, kamu malı) ---- */
+let HV=null,hvDurum='',ucHr='';
+const HAVA={TK:'Türk Hava Yolları',PC:'Pegasus',XQ:'SunExpress',VF:'AJet',AJ:'AnadoluJet',KK:'AtlasGlobal',XC:'Corendon',FH:'Freebird',LH:'Lufthansa',BA:'British Airways',AF:'Air France',KL:'KLM',EK:'Emirates',QR:'Qatar Airways',EY:'Etihad',FR:'Ryanair',U2:'easyJet',W6:'Wizz Air',W9:'Wizz Air',A3:'Aegean',LX:'SWISS',OS:'Austrian',LO:'LOT',AZ:'Alitalia',IB:'Iberia',VY:'Vueling',TP:'TAP Portugal',SK:'SAS',DY:'Norwegian',AY:'Finnair',EW:'Eurowings',J2:'Azerbaijan Airlines',HY:'Uzbekistan Airways',KC:'Air Astana',SU:'Aeroflot',DL:'Delta',UA:'United',AA:'American Airlines',AC:'Air Canada',SQ:'Singapore Airlines',TG:'Thai Airways',JL:'Japan Airlines',NH:'ANA',KE:'Korean Air',CX:'Cathay Pacific',MS:'EgyptAir',SV:'Saudia',RJ:'Royal Jordanian',ET:'Ethiopian',FZ:'flydubai',G9:'Air Arabia',AT:'Royal Air Maroc',JU:'Air Serbia',RO:'TAROM',FB:'Bulgaria Air'};
+const temizUcus=x=>{if(!x||!/^[A-Z]{3}$/.test(x.a)||!/^[A-Z]{3}$/.test(x.b)||x.a===x.b)return;return {id:/^[\w-]{1,40}$/.test(x.id)?x.id:'v'+hash(x.a+x.b+(x.d||'')+Math.random()).toString(36),a:x.a,b:x.b,d:/^\d{4}(-\d\d-\d\d)?$/.test(x.d)?x.d:'',h:String(x.h||'').slice(0,40),n:String(x.n||'').slice(0,500),k:Math.min(20100,+x.k||0),g:+x.g||Date.now()}};
+let ucus=(a=>Array.isArray(a)?a.map(temizUcus).filter(Boolean):[])(LS.get('raf-ucus',[]));
+const ucKaydet=()=>{try{LS.set('raf-ucus',ucus);rozSor();return true}catch(e){toast(fail(e))}};
+async function hvYukle(){
+  if(HV||hvDurum==='yük')return;hvDurum='yük';
+  try{const r=await fetch('havalimani.txt?v=1');if(!r.ok)throw 0;HV=new Map((await r.text()).split('\n').map(l=>{const [k,u,s,n,y,x,b]=l.split('|'),tr=/^\d/.test(u);return [k,{k,u:tr?'TR':u,il:tr?u:'',s,n,y:+y,x:+x,b:+b||0}]}));for(const v of HV.values())v.m=' '+norm([v.k,v.s,v.n,hvUl(v)].join(' '));
+    let d=0;for(const u of ucus)if(!u.k){u.k=ucKm(u.a,u.b);d=1}if(d)ucKaydet();hvDurum=''}
+  catch(e){HV=null;hvDurum='hata'}
+  if($('dlg').open&&/^uc/.test(gyY[gyY.length-1]?.s||''))gyTaze();
+}
+const ulAd=new Intl.DisplayNames('tr',{type:'region'}),hvUl=v=>{try{return Y?.d.ul[v.u]?.[0]||ulAd.of(v.u)}catch(e){return ''}};
+const hvS=k=>HV?.get(k)?.s||k,hvT=k=>{const v=HV?.get(k);return v?v.s+(v.n&&norm(v.n)!==norm(v.s)?', '+v.n:''):k};
+const rad=Math.PI/180,ucKm=(a,b)=>{const p=HV?.get(a),q=HV?.get(b);if(!p||!q)return 0;const h=Math.sin((q.y-p.y)*rad/2)**2+Math.cos(p.y*rad)*Math.cos(q.y*rad)*Math.sin((q.x-p.x)*rad/2)**2;return Math.round(12742*Math.asin(Math.sqrt(h)))};
+const AYLAR='Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık'.split(','),ucT=d=>d.length>4?`${+d.slice(8)} ${AYLAR[d.slice(5,7)-1]} ${d.slice(0,4)}`:d;
+const yolK=(a,b)=>a<b?a+'-'+b:b+'-'+a,ucSira=L=>[...L].sort((a,b)=>(b.d||'0').localeCompare(a.d||'0')||b.g-a.g);
+/* harita ile aynı izdüşümler */
+const pD=(x,y)=>{const l=x*rad,p=y*rad,a=p*p,b=a*a;return [500+184.27295*l*(.8707-.131979*a+b*(-.013791+b*(.003971*a-.001529*b))),288.37063-184.27295*p*(1.007226+a*(.015085+b*(-.044475+.028874*a-.005916*b)))]},pT=(x,y)=>[-1325.6013+2967.60744*x*rad,2420.08642-2967.60744*Math.log(Math.tan(Math.PI/4+Math.max(-85,Math.min(85,y))*rad/2))];
+function kavis(p,q,pr){ /* en kısa yol; harita kenarını aşan yerde kırılır */
+  const V=v=>[Math.cos(v.y*rad)*Math.cos(v.x*rad),Math.cos(v.y*rad)*Math.sin(v.x*rad),Math.sin(v.y*rad)],A=V(p),B=V(q),w=Math.acos(Math.min(1,Math.max(-1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])))||1e-6;let d='',o,E=[];
+  for(let i=0;i<=48;i++){const t=i/48,a=Math.sin((1-t)*w)/Math.sin(w),b=Math.sin(t*w)/Math.sin(w),v=A.map((c,j)=>a*c+b*B[j]),x=Math.atan2(v[1],v[0])/rad,c=pr(x,Math.asin(Math.max(-1,Math.min(1,v[2])))/rad);d+=(o===undefined||Math.abs(x-o)>180?'M':'L')+c.map(z=>z.toFixed(2)).join(' ');o=x;E.push(c)}
+  return {d,E};
+}
+const AVK=[462,62,164,118],icAv=v=>{const [x,y]=pD(v.x,v.y);return x>AVK[0]&&x<AVK[0]+AVK[2]&&y>AVK[1]&&y<AVK[1]+AVK[3]};
+const ucGor=()=>{const L=[...new Set(ucus.flatMap(u=>[u.a,u.b]))].map(k=>HV.get(k)).filter(Boolean);return !L.length||L.every(v=>v.u==='TR')?'tr':L.every(icAv)?'av':'du'};
+function ucHarita(h,o={}){ /* o.k: paylaşım kartı için renkleri içine yazılır; o.y: çizilerek gelecek kayıtlar */
+  const pr=h==='tr'?pT:pD,R=new Map(),K=new Set();for(const u of ucus){const p=HV.get(u.a),q=HV.get(u.b);if(!p||!q)continue;K.add(p).add(q);const k=yolK(u.a,u.b),r=R.get(k)||{k,p,q,n:0};r.n++;if(o.y?.includes(u.id)){r.y=1;r.p=p;r.q=q}R.set(k,r)}
+  const L=[...R.values()].map(r=>({...r,...kavis(r.p,r.q,pr)}));let vb=h==='tr'?[0,0,1000,440]:AVK;
+  if(h==='du'){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const r of L)for(const [x,y] of r.E){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+    if(!L.length)vb=[0,0,1000,480];else{let w=Math.max(420,(c-a)*1.22,(d-b)*1.22*1.39);if(w>800)vb=[0,-20,1000,540];else{const hh=w/1.39;vb=[Math.min(1000-w,Math.max(0,(a+c-w)/2)),Math.min(505-hh,Math.max(0,(b+d-hh)/2)),w,hh];if(hh>505)vb[1]=(505-hh)/2}}}
+  const px=vb[2]/354,il=new Set([...K].map(v=>v.il)),ul=new Set([...K].map(v=>v.u)),z=(d,g)=>`<path d="${d}"${g?' class="g"':''}/>`;
+  const yer_=h==='tr'?Object.entries(Y.d.iller).map(([k,[,d]])=>z(d,il.has(k))).join(''):z(Y.d.digr)+Object.entries(Y.d.ul).filter(u=>typeof u[1][1]==='string').map(([k,[,d]])=>z(d,ul.has(k))).join('');
+  const cok=ucus.reduce((m,u)=>(m[u.a]=(m[u.a]||0)+1,m[u.b]=(m[u.b]||0)+1,m),{}),mx=Math.max(1,...Object.values(cok));
+  return `<svg ${o.k?'xmlns="http://www.w3.org/2000/svg" width="'+o.k+'" height="'+Math.round(o.k*vb[3]/vb[2])+'" ':''}viewBox="${vb.map(v=>v.toFixed(1)).join(' ')}" ${o.k?'':`class="uch" role="img" aria-label="${ucus.length} uçuşunun haritası"`}>${o.k?`<style>path{fill:#33363f;stroke:#15171c;stroke-width:${.35*px}}.g{fill:${o.g}}.uy{fill:none;stroke:${o.r};stroke-linecap:round}.uy.h{opacity:.22}circle{fill:#fff}</style>`:''}<g class="yer_">${yer_}</g>${L.map((r,i)=>{const w=Math.min(4.5,1.5+Math.log2(r.n)*.75)*px,c=o.k||(!o.hep&&!r.y)?'':`;--g:${Math.min(1.6,i*.12).toFixed(2)}s`;return `<path class="uy h" d="${r.d}" style="stroke-width:${(w*3).toFixed(2)}"/><path class="uy${c?' ciz':''}" pathLength="1" d="${r.d}" style="stroke-width:${w.toFixed(2)}${c}"/>`}).join('')}${[...K].map(v=>{const [x,y]=pr(v.x,v.y);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((2.3+1.7*cok[v.k]/mx)*px).toFixed(2)}"/>`}).join('')}${o.k?'':L.map(r=>`<path class="uyd" data-uy="${r.k}" d="${r.d}" style="stroke-width:${(22*px).toFixed(1)}"><title>${esc(hvS(r.p.k))}, ${esc(hvS(r.q.k))}</title></path>`).join('')}</svg>`;
+}
+const ucTur=k=>k>=40075?`Dünya’nın çevresini ${(k/40075).toLocaleString('tr',{maximumFractionDigits:1})} kez dolaştın`:k>=400?`Dünya turuna ${say(40075-k)} km kaldı`:'';
+const ucSat=u=>`<button type="button" class="sat ucs" data-gy="${gyV({s:'uc1',u:u.id})}"><span class="ucl"><b>${esc(hvS(u.a))} → ${esc(hvS(u.b))}</b><small>${esc([u.a+' '+u.b,u.h,u.k&&say(u.k)+' km'].filter(Boolean).join(' · '))}</small></span><span>${esc(ucT(u.d))}</span></button>`;
+const enCok=L=>{const m={};for(const k of L)if(k)m[k]=(m[k]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]};
+const hvYer=v=>{if(v.u==='TR')return 'i:'+v.il;const s=`s:${v.u}:${v.s}`;return yer(s)?s:Y.d.ul[v.u]?'u:'+v.u:''};
+const ucSorL=L=>{const S=gidilen();return [...new Set(L.flatMap(u=>[u.b,u.a]).map(k=>HV.get(k)).filter(Boolean).map(hvYer))].filter(id=>id&&!S.has(id)).slice(0,12)};
+function ucusCiz(o,l){
+  if(o.s==='ucus')$('gyt').textContent='Uçuşlarım';
+  if(!HV||!Y){hvYukle();if(yerDurum==='hata')yerYukle();l.innerHTML=`<p class="meta" style="margin-top:14px">${hvDurum==='hata'||yerDurum==='hata'?'Harita açılamadı. İnternetini kontrol et.':'Harita açılıyor…'}</p>${hvDurum==='hata'?'<button type="button" class="main" data-utek="1" style="width:100%;min-height:52px;border-radius:26px;margin-top:12px">Tekrar dene</button>':''}`;return}
+  if(o.s==='ucek')return ucEkCiz(o,l);if(o.s==='uctop')return ucTopCiz(o,l);if(o.s==='uc1')return uc1Ciz(o,l);if(o.s==='ucyol')return ucYolCiz(o,l);if(o.s==='uckart')return ucKartCiz(l);
+  const btn=`<div class="ucb"><button type="button" class="main" data-gy="${gyV({s:'ucek'})}">+ Uçuş ekle</button><button type="button" class="next" data-gy="${gyV({s:'uctop'})}">Toplu ekle</button></div>`;
+  if(!ucus.length){l.innerHTML=`<div id="harita" class="uck">${ucHarita('tr')}</div><p style="margin:18px 0 4px;font-size:18px;font-weight:600">Uçtuğun yolları haritada gör</p><p class="meta">Nereden ve nereye uçtuğunu seçmen yeterli. Çok uçuşun varsa listeyi tek seferde de ekleyebilirsin.</p>${btn}`;return}
+  const h=o.h||(o.h=ucGor()),km=ucus.reduce((a,u)=>a+u.k,0),LM=new Set(ucus.flatMap(u=>[u.a,u.b])),uz=[...ucus].sort((a,b)=>b.k-a.k)[0],lm=enCok(ucus.flatMap(u=>[u.a,u.b])),hy=enCok(ucus.map(u=>u.h)),sa=Math.round(ucus.reduce((a,u)=>a+u.k/800+.5,0)),sor=(o.sor||[]).filter(id=>!gezi[id]?.g);
+  l.innerHTML=`<div class="seg" style="margin-top:12px">${[['tr','Türkiye'],['av','Avrupa'],['du','Dünya']].map(([v,t])=>`<button type="button" data-uhr="${v}" aria-pressed="${h===v}">${t}</button>`).join('')}</div>
+  <div id="harita" class="uck">${ucHarita(h,{hep:!o.cizdi,y:o.yeni})}</div>
+  <div class="oz" style="margin-top:14px"><span><b>${say(ucus.length)}</b>uçuş</span><span><b>${say(km)}</b>kilometre</span><span><b>${say(LM.size)}</b>havalimanı</span></div>
+  ${ucTur(km)?`<p class="uct">${ucTur(km)}</p>`:''}
+  ${sor.length?`<div class="ucq"><b>${sor.length===1?`${esc(yer(sor[0]).ad)} gezdiğin yerlere eklensin mi?`:'Bunlardan hangilerini gezdin?'}</b><span class="meta">Yalnızca aktarma yaptıysan ekleme.</span><div class="chips">${sor.map(id=>`<button type="button" class="art" data-ugz="${esc(id)}">+ ${esc(yer(id).ad)}</button>`).join('')}<button type="button" data-ugk="1">Kapat</button></div></div>`:''}
+  ${btn}
+  <section><h2>Öne çıkanlar</h2>${sat('En uzun uçuşun',`${esc(hvS(uz.a))} → ${esc(hvS(uz.b))}, ${say(uz.k)} km`,`data-gy="${gyV({s:'uc1',u:uz.id})}"`)}${lm?`<div class="sat"><b>En çok kullandığın havalimanı</b><span>${esc(hvT(lm[0]))}, ${lm[1]} kez</span></div>`:''}${hy?`<div class="sat"><b>En çok uçtuğun firma</b><span>${esc(hy[0])}, ${hy[1]} kez</span></div>`:''}<div class="sat"><b>Havada geçen süre</b><span>yaklaşık ${say(sa)} saat</span></div>${sat('Uçuş haritamı paylaş','',`data-gy="${gyV({s:'uckart'})}"`)}</section>
+  <section><h2>Bütün uçuşlarım${adet(ucus)}</h2>${ucSira(ucus).slice(0,o.n).map(ucSat).join('')}${ucus.length>o.n?'<button type="button" class="next" data-gd style="width:100%;margin-top:12px">Daha fazla göster</button>':''}</section>
+  <p class="meta" style="margin-top:18px">Çizgiler iki havalimanı arasındaki en kısa yolu gösterir, uçağın gerçek rotası biraz farklı olabilir. Havalimanı verisi: OurAirports.</p>`;
+  o.cizdi=1;o.yeni=null;
+}
+/* tek uçuş ekleme */
+function hvAra(q){
+  const W=norm(q).split(' ').filter(Boolean).map(w=>' '+w),F=W.join('');
+  return [...HV.values()].filter(v=>W.every(w=>v.m.includes(w))).map(v=>[(' '+norm(v.k)===F?-5:(' '+norm(v.s)).startsWith(F)?0:v.m.includes(F)?4:8)-v.b-(v.u==='TR'?1.5:0)+(v.k==='ISL'?1:0),v]).sort((a,b)=>a[0]-b[0]||a[1].s.localeCompare(b[1].s,'tr')).slice(0,40).map(r=>r[1]);
+}
+const hvSat=v=>`<button type="button" class="kisi" data-uh="${v.k}"><span><b>${esc(v.s)}</b><span class="meta">${esc([v.n,v.k==='ISL'?'2019’a kadar':'',hvUl(v)].filter(Boolean).join(' · '))}</span></span><span class="tag">${v.k}</span></button>`;
+const yilSec=y=>`<select id="ucy"><option value="">Hatırlamıyorum</option>${Array.from({length:new Date().getFullYear()-1949},(_,i)=>new Date().getFullYear()-i).map(v=>`<option${+y===v?' selected':''}>${v}</option>`).join('')}</select>`;
+const havaIn=v=>`<input id="uch" value="${esc(v||'')}" maxlength="40" autocomplete="off" list="ucl" placeholder="İstersen yaz"><datalist id="ucl">${[...new Set(Object.values(HAVA))].filter(Boolean).map(a=>`<option value="${esc(a)}">`).join('')}</datalist>`;
+function ucEkCiz(o,l){
+  $('gyt').textContent='Uçuş ekle';
+  if(!o.bas){o.bas=1;const m=enCok(ucus.flatMap(u=>[u.a,u.b]));o.a=m?.[0]||'';o.b='';o.al=o.a?'b':'a';o.y=String(new Date().getFullYear());o.dn=0;o.hv='';o.nt=''}
+  const uc=(k,ad)=>`<button type="button" data-ual="${k}" aria-pressed="${o.al===k}"><span class="meta">${ad}</span><b>${o[k]?esc(hvS(o[k])):'Seç'}</b><small>${o[k]?esc(HV.get(o[k])?.n||o[k]):'&nbsp;'}</small></button>`;
+  $('gyb').hidden=!o.al;$('gys').placeholder=o.al==='a'?'Nereden? Şehir veya havalimanı':'Nereye? Şehir veya havalimanı';$('gys').setAttribute('aria-label',$('gys').placeholder);
+  let h=`<div class="ucy">${uc('a','Nereden')}<button type="button" class="ucd" data-usw="1" aria-label="Yer değiştir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${uc('b','Nereye')}</div>`;
+  if(o.al){const q=$('gys').value.trim(),kul=[...new Set(ucSira(ucus).flatMap(u=>[u.a,u.b]))].slice(0,6),L=norm(q)?hvAra(q):[...new Set([...kul,...'IST,SAW,ESB,ADB,AYT,DLM,BJV,COV,TZX,GZT,DIY,ASR,SZF,VAN'.split(',')])].map(k=>HV.get(k)).filter(Boolean);
+    h+=L.filter(v=>v.k!==o[o.al==='a'?'b':'a']).map(hvSat).join('')||'<p class="meta" style="margin-top:14px">Bulunamadı. Şehir adını ya da üç harfli havalimanı kodunu dene.</p>'}
+  else h+=`<p class="uct">${say(ucKm(o.a,o.b))} km</p><button type="button" class="art ucg" data-udn="1" aria-pressed="${!!o.dn}">${o.dn?'✓ ':'+ '}Dönüş uçuşunu da ekle</button><label style="margin-top:18px">Hangi yıl?${yilSec(o.y)}</label><label style="margin-top:14px">Havayolu${havaIn(o.hv)}</label><label style="margin-top:14px">Not<textarea id="ucn" rows="2" maxlength="500" placeholder="İstersen yaz">${esc(o.nt)}</textarea></label><button type="button" class="main" data-uk="1" style="width:100%;min-height:54px;border-radius:27px;margin-top:20px">${o.dn?'İki uçuşu ekle':'Uçuşu ekle'}</button>`;
+  l.innerHTML=h;
+}
+const ucYeni=L=>{ /* ekle, listeye dön, çizerek göster */
+  ucus=[...ucus,...L];if(!ucKaydet())return;const o=gyY.find(x=>x.s==='ucus')||{s:'ucus',n:60,k:0};gyY=[o];o.h='';o.yeni=L.map(u=>u.id);o.cizdi=1;o.sor=ucSorL(L);$('gys').value='';gyCiz();$('gyl').scrollTop=0;toast(L.length===1?`Uçuş eklendi, ${say(L[0].k)} km`:`${say(L.length)} uçuş eklendi`);
+};
+const ucId=i=>'v'+Date.now().toString(36)+(i||0).toString(36);
+function uc1Ciz(o,l){
+  const u=ucus.find(u=>u.id===o.u);if(!u){gyY.pop();return gyY.length?gyCiz():$('dlg').close()}$('gyt').textContent=`${hvS(u.a)} → ${hvS(u.b)}`;
+  l.innerHTML=`<div class="oz" style="margin-top:14px"><span><b>${u.a}</b>${esc(hvT(u.a))}</span><span><b>${say(u.k)}</b>kilometre</span><span><b>${u.b}</b>${esc(hvT(u.b))}</span></div>${u.d.length>4?`<p class="uct">${ucT(u.d)}</p>`:''}<label style="margin-top:18px">Yıl${yilSec(u.d.slice(0,4))}</label><label style="margin-top:14px">Havayolu${havaIn(u.h)}</label><label style="margin-top:14px">Not<textarea id="ucn" rows="3" maxlength="500" placeholder="İstersen yaz">${esc(u.n)}</textarea></label><button type="button" class="next" data-us="${esc(u.id)}" style="width:100%;margin-top:22px;color:#ffb0a8">${o.sil?'Silmek için bir daha dokun':'Uçuşu sil'}</button>`;
+}
+function ucYolCiz(o,l){
+  const L=ucSira(ucus.filter(u=>yolK(u.a,u.b)===o.y)),[a,b]=o.y.split('-');if(!L.length){gyY.pop();return gyCiz()}$('gyt').textContent=`${hvS(a)} – ${hvS(b)}`;
+  l.innerHTML=`<p class="uct" style="margin-top:14px">Bu hatta ${L.length} uçuş, toplam ${say(L.reduce((t,u)=>t+u.k,0))} km</p>${L.map(ucSat).join('')}`;
+}
+/* ---- Toplu ekleme: metnin içinden havalimanı çiftlerini ve tarihleri bulur; her şey telefonda kalır ---- */
+const KODD=new Set('TRY,EUR,USD,GBP,TCK,JAN,FEB,MAR,APR,MAY,JUN,JUL,AUG,SEP,OCT,NOV,DEC,MON,TUE,WED,THU,FRI,SAT,SUN,PNR,ECO,BUS,ADT,CHD,INF,YES,THY,PGS,SXS,MRS,MSS,MIL,PTS,NET,TAX,FEE,VAT,KDV,PAX,STD,ETD,ETA,STA,ARR,DEP,FLT,OCA,SUB,NIS,HAZ,TEM,AGU,EYL,EKI,KAS,ARA,PZT,SAL,CAR,PER,CUM,CMT,PAZ,BAY,NOT,VAR,YOK,TOP,TUR'.split(',')),AYK={oca:1,sub:2,mar:3,nis:4,may:5,haz:6,tem:7,agu:8,eyl:9,eki:10,kas:11,ara:12,jan:1,feb:2,apr:4,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function tarihBul(t){
+  const D=[],ek=(y,m,d)=>{y=+y;m=+m;d=+d;if(y<100)y+=y>60?1900:2000;if(m>12&&d<=12)[m,d]=[d,m];if(y<1950||y>2100||m<1||m>12||d<1||d>31)return;D.push(`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`)};
+  t=t.replace(/\b(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/g,(_,y,m,d)=>(ek(y,m,d),' '));t=t.replace(/\b(\d{1,2})[-./](\d{1,2})[-./](\d{4}|\d{2})(?!\d)/g,(_,d,m,y)=>(ek(y,m,d),' '));
+  norm(t).replace(/(^|\D)(\d{1,2}) ?([a-z]{3})[a-z]* ?(\d{4}|\d{2})(?!\d)/g,(_,p,d,a,y)=>{if(AYK[a])ek(y,AYK[a],d)});norm(t).replace(/(^| )([a-z]{3})[a-z]* (\d{1,2}) (\d{4})(?!\d)/g,(_,p,a,d,y)=>{if(AYK[a])ek(y,AYK[a],d)});
+  if(!D.length)return '';D.sort();const s=D[D.length-1],g=D.filter(d=>(new Date(s)-new Date(d))/864e5<=1);return g[0]; /* bilet tarihi değil, uçuş tarihi: en geç olan; ertesi güne inişte kalkış günü */
+}
+let hvAdM;
+const adBul=t=>{ /* şehir ya da havalimanı adı → kod */
+  if(!hvAdM){hvAdM=new Map();const S=[...HV.values()].sort((a,b)=>b.b-a.b||(b.u==='TR')-(a.u==='TR'));for(const k of ['IST','CDG','LHR','FCO','MXP','JFK','HND','BER'])S.unshift(HV.get(k));for(const v of S)if(v)for(const a of [v.s,v.n,v.s+' '+v.n,v.n+' '+v.s])if(norm(a).length>2&&!hvAdM.has(norm(a)))hvAdM.set(norm(a),v.k)}
+  const k=(t.match(/\b[A-Z]{3}\b/g)||[]).find(k=>HV.has(k)&&!KODD.has(k));if(k)return k;return hvAdM.get(norm(t).replace(/ (havalimani|havaalani|airport|international|intl|uluslararasi|terminal \w+)/g,'').trim())||'';
+};
+function ucBul(metin_){
+  const S=metin_.replace(/\r/g,'').split('\n').slice(0,20000),X=[],bugun=localDay(),gec=k=>HV.has(k)&&!KODD.has(k);let sut=null;
+  const T=S.map(tarihBul),firma=t=>{const m=t.match(/\b([A-Z][A-Z0-9]|[0-9][A-Z])\s?-?\s?0*(\d{1,4})\b/g)||[];for(const x of m){const h=HAVA[x.slice(0,2)];if(h)return h}const n=' '+norm(t)+' ';return n.includes(' pegasus ')?'Pegasus':n.includes(' sunexpress ')?'SunExpress':n.includes(' ajet ')?'AJet':n.includes(' anadolujet ')?'AnadoluJet':/ turkish airlines | turk hava yollari /.test(n)?'Türk Hava Yolları':''};
+  const cift=l=>{
+    const zin=[...l.matchAll(/\b([A-Z]{3}(?:\s*(?:->|→|➝|>|\/|–|—|-)\s*[A-Z]{3})+)\b/g)].map(m=>m[1].match(/[A-Z]{3}/g)).filter(z=>z.every(k=>HV.has(k)));
+    if(zin.length)return zin.flatMap(z=>z.slice(1).map((k,i)=>[z[i],k])).filter(([a,b])=>a!==b);
+    const K=(l.match(/\b[A-Z]{3}\b/g)||[]).filter(gec),U=K.filter((k,i)=>k!==K[i-1]);if(U.length>=2)return [[U[0],U[1]]];
+    const H=l.split(/\t|;|\||,(?!\d)|→|➝|->| [-–—] |\s{3,}/).map(h=>adBul(h.replace(/"/g,'').trim())).filter(Boolean),V=H.filter((k,i)=>k!==H[i-1]);return V.length>=2?[[V[0],V[1]]]:[];
+  };
+  const ekle=(a,b,i,t)=>{let d=T[i];for(let j=1;!d&&j<4;j++)d=(cift(S[i-j]||'').length?'':T[i-j])||(cift(S[i+j]||'').length?'':T[i+j])||'';let h=firma(t);for(let j=1;!h&&j<4;j++)h=(cift(S[i-j]||'').length?'':firma(S[i-j]||''))||(cift(S[i+j]||'').length?'':firma(S[i+j]||''));if(d&&d<'2019-04-06'){if(a==='IST')a='ISL';if(b==='IST')b='ISL'}X.push({a,b,d,h,t})};
+  const DL=new Set();S.forEach((l,i)=>{if(l.trim())for(const [a,b] of cift(l)){ekle(a,b,i,l);DL.add(i)}});
+  {const P=[];S.forEach((l,i)=>{const k=!DL.has(i)&&l.trim().length<40&&adBul(l.trim());if(k)P.push([k,i])});for(let i=0;i+1<P.length;i+=2)if(P[i][0]===P[i+1][0]||P[i+1][1]-P[i][1]>5)i--;else{const j=P[i][1];ekle(P[i][0],P[i+1][0],j,S.slice(j,P[i+1][1]+1).join(' '))}}
+  const g=new Set(),var_=new Set(ucus.map(u=>u.a+u.b+u.d));
+  return X.filter(x=>{const k=x.a+x.b+x.d+(x.d?'':x.t);if(g.has(k))return false;g.add(k);return true}).map(x=>{const not=/iptal|cancel|refund|\biade|no ?show|uculmad/.test(norm(x.t))?'İptal görünüyor':x.d>bugun?'Henüz uçmadın':var_.has(x.a+x.b+x.d)?'Zaten ekli':x.d&&ucus.some(u=>u.a===x.a&&u.b===x.b&&u.d===x.d.slice(0,4))?'Zaten ekli olabilir':'';return {...x,not,sec:!not,k:ucKm(x.a,x.b)}}).sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+}
+/* Excel dosyası: zip içindeki sayfaları satır satır metne çevirir */
+async function xlsxOku(buf){
+  const D=new DataView(buf),B=new Uint8Array(buf),td=new TextDecoder();let e=B.length-22;while(e>=0&&D.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+  const Z={};let p=D.getUint32(e+16,true);for(let n=D.getUint16(e+10,true);n--;){const m=D.getUint16(p+10,true),c=D.getUint32(p+20,true),f=D.getUint16(p+28,true),x=D.getUint16(p+30,true),k=D.getUint16(p+32,true),o=D.getUint32(p+42,true);Z[td.decode(B.subarray(p+46,p+46+f))]=[m,c,o];p+=46+f+x+k}
+  const ac=async ad=>{const z=Z[ad];if(!z)return '';const [m,c,o]=z,s=o+30+D.getUint16(o+26,true)+D.getUint16(o+28,true),b=B.subarray(s,s+c);return m?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(b)},xml=t=>new DOMParser().parseFromString(t,'application/xml');
+  const ss=await ac('xl/sharedStrings.xml'),M=ss?[...xml(ss).getElementsByTagName('si')].map(s=>[...s.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];let out='';
+  for(const ad of Object.keys(Z).filter(a=>/^xl\/worksheets\/[^/]+\.xml$/.test(a)).slice(0,20))for(const r of xml(await ac(ad)).getElementsByTagName('row'))out+=[...r.getElementsByTagName('c')].map(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent??[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');if(t==='s')return M[+v]||'';if(!t&&/^[345]\d{4}(\.\d+)?$/.test(v))return new Date(Math.floor(+v-25569)*864e5).toISOString().slice(0,10);return v}).join('\t')+'\n';
+  return out;
+}
+async function ucDosya(f){
+  const o=gyY[gyY.length-1];if(!f||o?.s!=='uctop')return;
+  if(f.size>2e7)return toast('Dosya çok büyük');
+  try{const b=await f.arrayBuffer(),i=new Uint8Array(b,0,Math.min(4,b.byteLength));let t;
+    if(i[0]===0x25&&i[1]===0x50){o.uy='Bu bir PDF. PDF’yi aç, bütün yazıyı seçip kopyala ve buraya yapıştır.';return gyTaze()}
+    if(i[0]===0x50&&i[1]===0x4b)t=await xlsxOku(b);else if(i[0]===0xd0&&i[1]===0xcf){o.uy='Bu eski tip bir Excel dosyası. Excel’de .xlsx veya .csv olarak kaydedip yeniden seç.';return gyTaze()}
+    else{t=new TextDecoder(i[0]===0xff&&i[1]===0xfe?'utf-16le':'utf-8').decode(b);if(t.includes('\ufffd'))t=new TextDecoder('windows-1254').decode(b);if(/<(html|table|td|div)\b/i.test(t)){const d=new DOMParser().parseFromString(t.replace(/<\/t[dh]>/gi,'\t</td>').replace(/<\/tr>|<br\s*\/?>|<\/(div|p|li)>/gi,'\n$&'),'text/html');d.querySelectorAll('script,style').forEach(x=>x.remove());t=d.body.textContent}}
+    ucOku(o,t)}catch(e){o.uy='Dosya okunamadı. İçindeki yazıyı kopyalayıp yapıştırmayı dene.';gyTaze()}
+}
+function ucOku(o,t){const L=ucBul(t);o.uy=L.length?'':'Uçuş bulamadım. Her satırda nereden ve nereye uçtuğun yazmalı. Örneğin: 12.05.2024 IST AYT';if(L.length)o.L=L;gyCiz();$('gyl').scrollTop=0}
+function ucTopCiz(o,l){
+  $('gyt').textContent='Toplu uçuş ekle';
+  if(o.L){const n=o.L.filter(x=>x.sec).length;
+    l.innerHTML=`<p style="margin:14px 0 4px;font-size:19px;font-weight:700">${say(o.L.length)} uçuş buldum</p><p class="meta">Kontrol et, istemediğinin işaretini kaldır.</p>${o.L.slice(0,o.n).map((x,i)=>`<div class="yer"><div class="ucl" style="padding:10px 0"><b>${esc(hvS(x.a))} → ${esc(hvS(x.b))}</b><small>${esc([x.d?ucT(x.d):'Tarih yok',x.a+' '+x.b,x.h].filter(Boolean).join(' · '))}</small>${x.not?`<small style="color:var(--act)">${x.not}</small>`:''}</div><button type="button" class="tik" data-utx="${i}" aria-pressed="${x.sec}" aria-label="${esc(hvS(x.a))}, ${esc(hvS(x.b))} uçuşu eklensin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`).join('')}${o.L.length>o.n?'<button type="button" class="next" data-gd style="width:100%;margin-top:12px">Daha fazla göster</button>':''}<div class="ucalt"><button type="button" class="main" data-uta="1"${n?'':' disabled'}>${say(n)} uçuşu ekle</button><button type="button" class="next" data-utg="1">Başka metin dene</button></div>`;return}
+  l.innerHTML=`<p style="margin:14px 0 6px;line-height:1.45">Havayolundan gelen uçuş listeni buraya yapıştır ya da dosyasını seç. Uçuşları ben ayıklarım, sen kontrol edip onaylarsın.</p>${o.uy?`<p class="ucq" role="alert">${esc(o.uy)}</p>`:''}<label style="margin-top:14px">Uçuş listen<textarea id="uctm" rows="8" placeholder="12.05.2024 TK2410 IST AYT&#10;19.05.2024 Antalya - İstanbul">${esc(o.tm||'')}</textarea></label><button type="button" class="main" data-utp="1" style="width:100%;min-height:54px;border-radius:27px;margin-top:14px">Uçuşları bul</button><button type="button" class="next" data-utd="1" style="width:100%;margin-top:10px">Dosya seç (Excel, CSV, metin)</button><h3>Listeyi nereden alırım?</h3><p class="meta" style="line-height:1.5">Havayolunun uygulamasındaki “Uçuşlarım” ya da mil hareketleri sayfasından kopyalayabilirsin. Uzun yıllar için firmaya yazıp kişisel verilerin kapsamında uçuş geçmişini isteyebilirsin.</p><p class="meta" style="line-height:1.5">Yapıştırdığın yazı ve seçtiğin dosya telefonundan çıkmaz. Yalnızca nereden, nereye, tarih ve firma kaydedilir.</p>`;
+}
+/* paylaşım kartı */
+let ucB=null;
+async function ucKartYap(){
+  const W=1080,H=1350,c=document.createElement('canvas'),g=c.getContext('2d'),fo=(w,s)=>g.font=`${w} ${s}px -apple-system,system-ui,Inter,Roboto,sans-serif`,cs=getComputedStyle(document.documentElement);c.width=W;c.height=H;const t=document.createElement('i');t.style.color='var(--act)';document.body.append(t);const r=getComputedStyle(t).color;t.remove();
+  g.fillStyle='#0b0b0e';g.fillRect(0,0,W,H);const q=g.createLinearGradient(0,0,0,500);q.addColorStop(0,r);q.addColorStop(1,'transparent');g.globalAlpha=.16;g.fillStyle=q;g.fillRect(0,0,W,500);g.globalAlpha=1;
+  const h=ucGor(),i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ucHarita(h,{k:960,r,g:'#565b68'}));await i.decode();const ih=Math.min(690,960*i.naturalHeight/i.naturalWidth),iw=ih*i.naturalWidth/i.naturalHeight,y0=250+(690-ih)/2;
+  g.save();g.beginPath();g.roundRect?.(60,240,960,710,44);g.fillStyle='#12141a';g.fill();if(g.roundRect)g.clip();g.drawImage(i,(W-iw)/2,y0,iw,ih);g.restore();
+  g.textAlign='center';const yaz=(t,x,y,w,s,k,m)=>{fo(w,s);while(g.measureText(t).width>m&&s>20)fo(w,s-=2);g.fillStyle=k;g.fillText(t,x,y)},km=ucus.reduce((a,u)=>a+u.k,0);
+  yaz(prof.ad.trim()?`${prof.ad.trim()} · Uçuş haritam`:'Uçuş haritam',W/2,150,800,72,'#fff',W-140);[[say(ucus.length),'uçuş',210],[say(km),'kilometre',540],[say(new Set(ucus.flatMap(u=>[u.a,u.b])).size),'havalimanı',870]].forEach(([a,b,x])=>{yaz(a,x,1075,800,74,'#fff',320);yaz(b,x,1122,500,32,'#b9b9c0',300)});if(ucTur(km))yaz(ucTur(km),W/2,1205,650,38,r,W-140);yaz('Lifolle',W/2,H-60,800,42,'#fff',400);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('bos')),'image/png'));
+}
+function ucKartCiz(l){
+  $('gyt').textContent='Uçuş haritam';ucB=null;l.innerHTML='<div id="kartk" class="meta" style="margin-top:14px;text-align:center">Hazırlanıyor…</div>';
+  ucKartYap().then(b=>{const k=$('kartk');if(!k)return;ucB=b;k.innerHTML=`<img src="${URL.createObjectURL(b)}" alt="Uçuş haritan ve sayıların" style="width:100%;border-radius:20px;display:block"><button type="button" class="main" data-ups="1" style="width:100%;min-height:54px;border-radius:27px;margin-top:16px">Paylaş</button><p class="meta" style="margin-top:12px">Karta tarihler, notlar ve firmalar girmez.</p>`},()=>{const k=$('kartk');if(k)k.textContent='Kart hazırlanamadı'});
+}
+async function ucPay(){
+  if(!ucB)return;const f=new File([ucB],'lifolle-ucuslarim.png',{type:'image/png'});
+  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function ucTik(D,o){ /* düğmeler; işlediyse true */
+  if(D.utek){hvDurum='';hvYukle();gyCiz()}
+  else if(D.uhr){o.h=D.uhr;o.cizdi=0;gyTaze()}
+  else if(D.ual){o.al=o.al===D.ual&&o.a&&o.b?'':D.ual;$('gys').value='';gyCiz();if(o.al)$('gys').focus()}
+  else if(D.usw){[o.a,o.b]=[o.b,o.a];if(o.al&&!(o.a&&o.b))o.al=o.a?'b':'a';$('gys').value='';gyCiz()}
+  else if(D.uh){o[o.al]=D.uh;$('gys').value='';o.al=!o.a?'a':!o.b?'b':'';if(!o.al)$('gys').blur();gyCiz();$('gyl').scrollTop=0}
+  else if(D.udn){o.dn=!o.dn;gyTaze()}
+  else if(D.uk){const t={d:o.y||'',h:o.hv.trim(),n:o.nt.trim(),k:ucKm(o.a,o.b),g:Date.now()};ucYeni([{...t,id:ucId(0),a:o.a,b:o.b},...(o.dn?[{...t,id:ucId(1),a:o.b,b:o.a,g:t.g+1}]:[])])}
+  else if(D.us){if(!o.sil){o.sil=1;return gyTaze(),true}ucus=ucus.filter(u=>u.id!==D.us);ucKaydet();gyY.pop();toast('Uçuş silindi');gyY.length?gyCiz():$('dlg').close()}
+  else if(D.utp){ucOku(o,o.tm||'')}
+  else if(D.utd)$('ucf').click();
+  else if(D.utg){o.L=null;gyCiz();$('gyl').scrollTop=0}
+  else if(D.utx){o.L[+D.utx].sec=!o.L[+D.utx].sec;gyTaze()}
+  else if(D.uta){const L=o.L.filter(x=>x.sec);if(L.length)ucYeni(L.map((x,i)=>({id:ucId(i),a:x.a,b:x.b,d:x.d,h:x.h,n:'',k:x.k,g:Date.now()+i})))}
+  else if(D.ugz){gezYaz(D.ugz,{g:Date.now(),l:0});gyTaze()}
+  else if(D.ugk){o.sor=[];gyTaze()}
+  else if(D.ups)ucPay();
+  else return false;
+  return true;
+}
+const ucYazi=e=>{const o=gyY[gyY.length-1],v=e.target.value,k={ucy:'y',uch:'hv',ucn:'nt',uctm:'tm'}[e.target.id];if(!k||!o)return;if(o.s!=='uc1'){o[k]=v;return}const u=ucus.find(u=>u.id===o.u);if(!u)return;if(k==='y'){if(v!==u.d.slice(0,4))u.d=v}else if(k==='hv')u.h=v.trim();else u.n=v.trim();ucKaydet()};
 /* ---- Rozetler: kimlik|bölüm|simge|ad|nasıl kazanılır|sayaç|bronz:puan,gümüş:puan,altın:puan. Bölüm g gizlidir, kazanılana kadar adı görünmez ---- */
 const RB={i:['İzledim','#7d2438'],o:['Okudum','#7a551c'],z:['Gezdim','#1d5a78'],t:['Tattım','#a3461c'],y:['Yaptım','#2a6a45'],a:['Anılarım','#5b3a8c'],g:['Gizli rozetler','#2c2f45']};
 const ROZ=`sinema|i|klaket|Sinema Tutkunu|Film izle|film|100:100,500:300,1000:500
@@ -1811,6 +2004,9 @@ balkan|z|kopru|Balkan Turu|Balkan ülkelerini gez|balkan|3:50,6:150,10:400
 tarih|z|sutun|Geçmişe Yolculuk|Tarihi yer gez|tarih|10:100,40:200,100:400
 koy|z|dalga|Mavi Yolcu|Koy ve plaj gör|koy|10:100,30:200,75:400
 deniz|z|capa|Dört Deniz|Karadeniz, Marmara, Ege ve Akdeniz’i işaretle|deniz4|2:50,3:100,4:200
+ucus|z|bulut|Bulutların Üstünde|Uçuş ekle|ucus|5:50,25:150,100:400
+dunya|z|kure|Dünya Turu|Uçuşlarınla kilometre topla|ukm|10000:50,40075:200,200000:600
+kapi|z|kapi|Son Çağrı|Farklı havalimanı kullan|uliman|5:50,15:150,40:400
 yemek|t|tabak|Gurme|Yeni lezzet tat|yemek|50:100,200:500,500:1000
 yore|t|kazan|Anadolu Sofrası|Farklı illerin lezzetini tat|yil|20:200,50:400,81:1000
 mutfak|t|cubuk|Dünya Mutfağı|Farklı ülkelerin lezzetini tat|mutfak|5:50,10:150,25:400
@@ -1848,7 +2044,7 @@ g9|g|palmiye|Dünyanın Öbür Ucu|Okyanusya’ya gittin|g9|1:100|Orada mevsimle
 g10|g|harf|Alfabe Çorbası|Yirmi farklı harfle başlayan film ve dizi izledin|g10|1:100|Adlarının ilk harfine bak.`.split('\n').map(l=>{const [id,b,ik,ad,ac,k,t,ip]=l.split('|');return {id,b,ik,ad,ac,k,T:t.split(',').map(x=>x.split(':').map(Number)),ip}});
 const KDM=['','Bronz','Gümüş','Altın'],kdmT=x=>x.b==='g'?x.t?3:0:x.t;
 /* 24×24 çizgi simgeler */
-const RI={klaket:'M4 10h16v10H4zM4 10l1-4 15-3 .600 3.500zM9 5.500l2 3.600M14 4.300l2 3.600',tv:'M3 7h18v12H3zM8 3l4 4 4-4M10.500 10.500v5l4-2.500z',megafon:'M4 10v4h3l9 5V5l-9 5zM8 14l1.500 6h2.500M19 9.500v5',maske:'M4 5c5 2 11 2 16 0 0 8-2 14-8 15C6 19 4 13 4 5zM8 10.500h2M14 10.500h2M9 14.500c2 2 4 2 6 0',saat:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500V12l3 2.500',makara:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v.100M12 17v.100M7 12h.100M17 12h.100M12 12h.100M14 21h7',koltuk:'M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M3.500 11.500a2 2 0 0 1 3.500 1.300V15h10v-2.200a2 2 0 0 1 3.500-1.300V18h-17zM6 18v2.500M18 18v2.500',hayalet:'M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.200 2L12 18l-2.300 2-2.200-2zM9.500 11h.100M14.500 11h.100',gulen:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 13c1.500 5 7.500 5 9 0zM9 9h.100M15 9h.100',goz:'M2.500 12c5-8 14-8 19 0-5 8-14 8-19 0zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',firca:'M4 20c0-3 1-5 4-5 2 0 3 3 1 4.500C8 20.500 6 20 4 20zM10 15l9.500-11 .800.800L11 16',kitap:'M12 6.500C9 4.500 6 4.500 3 5.500V19c3-1 6-1 9 1 3-2 6-2 9-1V5.500c-3-1-6-1-9 1zM12 6.500V20',tuy:'M5 20C6 11 11 5 20 4c0 8-5 12-12 12M5 20c3-5 6-8 10-11',tugla:'M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 9.700v4.600M9 14.300V19',sayfa:'M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4',raf:'M4 4v16M20 4v16M4 19h16M7 19V8h3v11M10 19V6h3v13M14 19l2-10 3 .600L17.500 19',pin:'M12 21c-5-6-7-8.500-7-11.500a7 7 0 0 1 14 0C19 12.500 17 15 12 21zM12 7a2.600 2.600 0 1 0 0 5.200A2.600 2.600 0 0 0 12 7z',parca:'M4 8h4.500a2 2 0 1 1 3.500 0H17v4.500a2 2 0 1 1 0 3.500V20H4z',tabela:'M12 3v18M12 5h6l2.500 2.500L18 10h-6M12 12H6l-2.500 2.500L6 17h6',lamba:'M12 21V9M9 21h6M8 9h8l-1.500-5h-5zM5 12l1.500-1M19 12l-1.500-1',dunya:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',bina:'M4 20V10h6v10M10 20V4h6v16M16 20v-8h4v8M2.500 20h19M13 8v.100M13 12v.100M13 16v.100',ucak:'M3 14l18-9-6 15-3.500-6zM11.500 14L21 5',kopru:'M2.500 9h19M4 9v10M20 9v10M7 19a5 6 0 0 1 10 0M4 19h3M17 19h3',sutun:'M4 6l8-3 8 3zM5 20h14M7 9v8M12 9v8M17 9v8M4 9h16M5.500 17h13',dalga:'M2.500 9c3-3 5-3 7.500 0s5 3 11.500-1M2.500 14c3-3 5-3 7.500 0s5 3 11.500-1M2.500 19c3-3 5-3 7.500 0s5 3 11.500-1',capa:'M12 7v14M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 10h8M4 13c0 5 4 8 8 8s8-3 8-8M4 13l-1.500 2.500M4 13l2.500 1.500M20 13l1.500 2.500M20 13l-2.500 1.500',tabak:'M3 17h18M4.500 17a7.500 7.500 0 0 1 15 0M12 9.500V7M10.500 6.500h3M6 20h12',kazan:'M4 10h16l-1.500 9h-13zM2.500 10h19M9 6.500c-1-1.500 1-2 0-3.500M14 6.500c-1-1.500 1-2 0-3.500',cubuk:'M3 12h18c0 5-3 8-6 8.500H9C6 20 3 17 3 12zM9 9l9-6M12 9.500L21 5.500',kase:'M3 11h18c0 5-3 8-6.500 8.500h-5C6 19 3 16 3 11zM9 8c-1.500-2 1-2.500 0-5M14 8c-1.500-2 1-2.500 0-5',dondurma:'M7 11a5 5 0 1 1 10 0M6 11h12l-6 10zM9.500 11l4 7',simit:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 8l.100.100M17 9l.100.100M7.500 15.500l.100.100M16 16l.100.100M12 6h.100',sis:'M3.500 20.500l17-17M8 12l4 4-2.500 2.500-4-4zM12.500 7.500l4 4L14 14l-4-4zM17 3.500l3.500 3.500',bardak:'M6 4h12l-1.500 16h-9zM6.800 10h10.500M14 4l2-2.500',kareler:'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z',catal:'M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 21V3c-3 2-3.500 6-3.500 10H17',simsek:'M13 2.500L5 13.500h6l-1 8 8.500-12h-6z',damla:'M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3zM9 15a3 3 0 0 0 3 3',dag:'M2.500 19L9 7l4 7 2.500-4 6 9zM7 11l2 1.500L11 11',perde:'M3 4h18M4 4c0 8 0 12 1 16 3-2 5-7 5-16M20 4c0 8 0 12-1 16-3-2-5-7-5-16',el:'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V14c0 4-2 7-5.500 7-3 0-4.500-2-7-6.500-.800-1.500 1-2.800 2.200-1.500z',yildiz:'M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.800z',bayrak:'M5 21V4h14l-3 4.500 3 4.500H5',kupa:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v3M8 20.500h8M9.500 18h5',kup:'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',daire:'M12 3.500l8 6-3 10H7l-3-10zM12 3.500V13M20 9.500L12 13M17 19.500L12 13M7 19.500l5-6.500M4 9.500l8 3.500',kamera:'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',tik:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 12.500l3 3 6-6.500',balon:'M4 4.500h16V16h-8l-4.500 4.500V16H4zM8 9h8M8 12h5',on:'M6 8l3-2v12M15.500 6c-4 0-4 12 0 12s4-12 0-12z',kalp:'M12 20C5 15 3 12 3 8.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.700C21 12 19 15 12 20z',asagi:'M8 4h8.500l2.500 9h-6l1 6.500-2 .500L8 13zM8 4H4.500v9H8',tac:'M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16',ay:'M19 15A8.500 8.500 0 1 1 10 4a7 7 0 0 0 9 11zM17 5v3M15.500 6.500h3',takvim:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M11 13l1.500-1v5.500',ikili:'M3 5h8v14H3zM13 8h8v8h-8zM16 10.500v3l2.500-1.500zM5.500 9h3M5.500 12h3',kule:'M5 18h14v3H5zM7 14h12v4H7zM5 10h12v4H5zM8 6h11v4H8zM6 3h11v3H6z',oklar:'M3 12h18M7 7.500L2.500 12 7 16.500M17 7.500l4.500 4.500-4.500 4.500',fincan:'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M4 21.500h12M9 6c-1-1.500 1-2 0-3.500',palmiye:'M12 21c0-5-.500-8 1-12M13 9c-2-4-6-4-8-1 3-.500 5 0 8 1zM13 9c0-4 4-6 7-3-3 0-5 1-7 3zM13 9c3-1 6 1 6 5-1.500-2.500-3-4-6-5zM13 9c-3 0-5 2-5 5M5 21h14',harf:'M4 19L9.500 5 15 19M6 14h7M17 12.500h3.500L17 19h4'};
+const RI={bulut:'M7 18a4 4 0 0 1-.500-8 6 6 0 0 1 11.500 1.500A3.300 3.300 0 0 1 17.500 18zM3 21.500h9M15 21.500h5',kure:'M12 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM5 11h14M2.500 16.500C6 22 17 22 21.500 14M21.500 14l-3.500.500M21.500 14l.500 3.500',kapi:'M4 4h16v16H4zM8 15l8-3.500M8 11.500l4 1.500M7.500 17.500h9',klaket:'M4 10h16v10H4zM4 10l1-4 15-3 .600 3.500zM9 5.500l2 3.600M14 4.300l2 3.600',tv:'M3 7h18v12H3zM8 3l4 4 4-4M10.500 10.500v5l4-2.500z',megafon:'M4 10v4h3l9 5V5l-9 5zM8 14l1.500 6h2.500M19 9.500v5',maske:'M4 5c5 2 11 2 16 0 0 8-2 14-8 15C6 19 4 13 4 5zM8 10.500h2M14 10.500h2M9 14.500c2 2 4 2 6 0',saat:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500V12l3 2.500',makara:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v.100M12 17v.100M7 12h.100M17 12h.100M12 12h.100M14 21h7',koltuk:'M6 11V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M3.500 11.500a2 2 0 0 1 3.500 1.300V15h10v-2.200a2 2 0 0 1 3.500-1.300V18h-17zM6 18v2.500M18 18v2.500',hayalet:'M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.200 2L12 18l-2.300 2-2.200-2zM9.500 11h.100M14.500 11h.100',gulen:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 13c1.500 5 7.500 5 9 0zM9 9h.100M15 9h.100',goz:'M2.500 12c5-8 14-8 19 0-5 8-14 8-19 0zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',firca:'M4 20c0-3 1-5 4-5 2 0 3 3 1 4.500C8 20.500 6 20 4 20zM10 15l9.500-11 .800.800L11 16',kitap:'M12 6.500C9 4.500 6 4.500 3 5.500V19c3-1 6-1 9 1 3-2 6-2 9-1V5.500c-3-1-6-1-9 1zM12 6.500V20',tuy:'M5 20C6 11 11 5 20 4c0 8-5 12-12 12M5 20c3-5 6-8 10-11',tugla:'M3 5h18v14H3zM3 9.700h18M3 14.300h18M9 5v4.700M15 9.700v4.600M9 14.300V19',sayfa:'M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 17h4',raf:'M4 4v16M20 4v16M4 19h16M7 19V8h3v11M10 19V6h3v13M14 19l2-10 3 .600L17.500 19',pin:'M12 21c-5-6-7-8.500-7-11.500a7 7 0 0 1 14 0C19 12.500 17 15 12 21zM12 7a2.600 2.600 0 1 0 0 5.200A2.600 2.600 0 0 0 12 7z',parca:'M4 8h4.500a2 2 0 1 1 3.500 0H17v4.500a2 2 0 1 1 0 3.500V20H4z',tabela:'M12 3v18M12 5h6l2.500 2.500L18 10h-6M12 12H6l-2.500 2.500L6 17h6',lamba:'M12 21V9M9 21h6M8 9h8l-1.500-5h-5zM5 12l1.500-1M19 12l-1.500-1',dunya:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18',bina:'M4 20V10h6v10M10 20V4h6v16M16 20v-8h4v8M2.500 20h19M13 8v.100M13 12v.100M13 16v.100',ucak:'M3 14l18-9-6 15-3.500-6zM11.500 14L21 5',kopru:'M2.500 9h19M4 9v10M20 9v10M7 19a5 6 0 0 1 10 0M4 19h3M17 19h3',sutun:'M4 6l8-3 8 3zM5 20h14M7 9v8M12 9v8M17 9v8M4 9h16M5.500 17h13',dalga:'M2.500 9c3-3 5-3 7.500 0s5 3 11.500-1M2.500 14c3-3 5-3 7.500 0s5 3 11.500-1M2.500 19c3-3 5-3 7.500 0s5 3 11.500-1',capa:'M12 7v14M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 10h8M4 13c0 5 4 8 8 8s8-3 8-8M4 13l-1.500 2.500M4 13l2.500 1.500M20 13l1.500 2.500M20 13l-2.500 1.500',tabak:'M3 17h18M4.500 17a7.500 7.500 0 0 1 15 0M12 9.500V7M10.500 6.500h3M6 20h12',kazan:'M4 10h16l-1.500 9h-13zM2.500 10h19M9 6.500c-1-1.500 1-2 0-3.500M14 6.500c-1-1.500 1-2 0-3.500',cubuk:'M3 12h18c0 5-3 8-6 8.500H9C6 20 3 17 3 12zM9 9l9-6M12 9.500L21 5.500',kase:'M3 11h18c0 5-3 8-6.500 8.500h-5C6 19 3 16 3 11zM9 8c-1.500-2 1-2.500 0-5M14 8c-1.500-2 1-2.500 0-5',dondurma:'M7 11a5 5 0 1 1 10 0M6 11h12l-6 10zM9.500 11l4 7',simit:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM7 8l.100.100M17 9l.100.100M7.500 15.500l.100.100M16 16l.100.100M12 6h.100',sis:'M3.500 20.500l17-17M8 12l4 4-2.500 2.500-4-4zM12.500 7.500l4 4L14 14l-4-4zM17 3.500l3.500 3.500',bardak:'M6 4h12l-1.500 16h-9zM6.800 10h10.500M14 4l2-2.500',kareler:'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z',catal:'M7 3v18M4.500 3v5a2.500 2.500 0 0 0 5 0V3M17 21V3c-3 2-3.500 6-3.500 10H17',simsek:'M13 2.500L5 13.500h6l-1 8 8.500-12h-6z',damla:'M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3zM9 15a3 3 0 0 0 3 3',dag:'M2.500 19L9 7l4 7 2.500-4 6 9zM7 11l2 1.500L11 11',perde:'M3 4h18M4 4c0 8 0 12 1 16 3-2 5-7 5-16M20 4c0 8 0 12-1 16-3-2-5-7-5-16',el:'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V14c0 4-2 7-5.500 7-3 0-4.500-2-7-6.500-.800-1.500 1-2.800 2.200-1.500z',yildiz:'M12 3l2.700 5.800 6.300.800-4.600 4.300 1.200 6.300L12 17.100l-5.600 3.100 1.200-6.300L3 9.600l6.300-.800z',bayrak:'M5 21V4h14l-3 4.500 3 4.500H5',kupa:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 15v3M8 20.500h8M9.500 18h5',kup:'M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9',daire:'M12 3.500l8 6-3 10H7l-3-10zM12 3.500V13M20 9.500L12 13M17 19.500L12 13M7 19.500l5-6.500M4 9.500l8 3.500',kamera:'M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',tik:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7.500 12.500l3 3 6-6.500',balon:'M4 4.500h16V16h-8l-4.500 4.500V16H4zM8 9h8M8 12h5',on:'M6 8l3-2v12M15.500 6c-4 0-4 12 0 12s4-12 0-12z',kalp:'M12 20C5 15 3 12 3 8.700A4.600 4.600 0 0 1 12 7a4.600 4.600 0 0 1 9 1.700C21 12 19 15 12 20z',asagi:'M8 4h8.500l2.500 9h-6l1 6.500-2 .500L8 13zM8 4H4.500v9H8',tac:'M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16',ay:'M19 15A8.500 8.500 0 1 1 10 4a7 7 0 0 0 9 11zM17 5v3M15.500 6.500h3',takvim:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M11 13l1.500-1v5.500',ikili:'M3 5h8v14H3zM13 8h8v8h-8zM16 10.500v3l2.500-1.500zM5.500 9h3M5.500 12h3',kule:'M5 18h14v3H5zM7 14h12v4H7zM5 10h12v4H5zM8 6h11v4H8zM6 3h11v3H6z',oklar:'M3 12h18M7 7.500L2.500 12 7 16.500M17 7.500l4.500 4.500-4.500 4.500',fincan:'M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.500 2.500 0 0 1 0 5h-2M4 21.500h12M9 6c-1-1.500 1-2 0-3.500',palmiye:'M12 21c0-5-.500-8 1-12M13 9c-2-4-6-4-8-1 3-.500 5 0 8 1zM13 9c0-4 4-6 7-3-3 0-5 1-7 3zM13 9c3-1 6 1 6 5-1.500-2.500-3-4-6-5zM13 9c-3 0-5 2-5 5M5 21h14',harf:'M4 19L9.500 5 15 19M6 14h7M17 12.500h3.500L17 19h4'};
 const RS_=(()=>{const cok=(n,r,d=0)=>'M'+Array.from({length:n},(_,i)=>{const a=(i/n*360+d-90)*Math.PI/180,q=Array.isArray(r)?r[i%r.length]:r;return `${(50+q*Math.cos(a)).toFixed(1)} ${(50+q*Math.sin(a)).toFixed(1)}`}).join('L')+'Z';
   return {i:'M50 6a44 44 0 1 0 0 88 44 44 0 0 0 0-88z',o:cok(8,42,22.5),z:cok(6,43),t:cok(28,[44,40]),y:'M50 7l36 10v32c0 22-15 36-36 44-21-8-36-22-36-44V17z',a:cok(10,42),g:cok(16,[45,37])}})();
 const MTL={0:['#4a4a52','#34343b','#26262b'],1:['#ffd2ac','#c07a45','#6a3517'],2:['#ffffff','#b4becd','#667184'],3:['#fff3b8','#f3b531','#93600a']};
@@ -1874,12 +2070,12 @@ function rozSay(n,S){ /* n: puanlar() içindeki sayılar; eksik olanları ekler 
     else if(p.tip==='yemek'){if(norm(p.ad)==='turk kahvesi')tk=1;if(p.kat){K[p.kat]=(K[p.kat]||0)+1;kd.add(p.kat)}if(p.ul&&p.ul!=='TR')mu.add(p.ul)}
     else if(p.tip==='aktivite'){const a=aktS(gezi[id]?.tr||p.sh||p.ad);a==='su'?as++:a==='dag'?ad++:a==='sahne'?ah++:0}}
   const mx=m=>Math.max(0,...Object.values(m)),z=Z.filter(t=>t>1e12).map(t=>new Date(t)),gz=n.il+n.ulke+n.ilce+n.sehir+n.tarih+n.koy+n.deniz+n.semt,hb=hepsi().length;
-  return {...n,...s,yonet:mx(yo),yazar:mx(ya),tur:tu.size,ktur:kt.size,onyil:oy.size,bolge:bo.size,kita:ki.size,balkan:bl,deniz4:D.size,mutfak:mu.size,kc:K.c||0,kt:K.t||0,ks:K.s||0,ke:K.e||0,ki:K.i||0,kturu:kd.size,asu:as,adag:ad,asahne:ah,hobi:hb,
+  return {...n,...s,ucus:ucus.length,ukm:ucus.reduce((a,u)=>a+u.k,0),uliman:new Set(ucus.flatMap(u=>[u.a,u.b])).size,yonet:mx(yo),yazar:mx(ya),tur:tu.size,ktur:kt.size,onyil:oy.size,bolge:bo.size,kita:ki.size,balkan:bl,deniz4:D.size,mutfak:mu.size,kc:K.c||0,kt:K.t||0,ks:K.s||0,ke:K.e||0,ki:K.i||0,kturu:kd.size,asu:as,adag:ad,asahne:ah,hobi:hb,
     alan:[n.film+n.dizi,n.kitap,gz,n.yemek+n.mekan,n.aktivite+n.atolye+n.parca+n.yaris+hb].filter(Boolean).length,g2:s.on>=10?1:0,g3:z.some(t=>t.getHours()>=2&&t.getHours()<5)?1:0,g4:z.some(t=>!t.getMonth()&&t.getDate()===1)?1:0,g5:[...A.film].some(t=>t&&A.kitap.has(t))?1:0,g7:S.has('i:22')&&S.has('i:36')?1:0,g8:tk,g9:ki.has('Okyanusya')?1:0,g10:hf.size>=20?1:0};
 }
 const rozHes=(n,S)=>{const m=rozSay(n,S);return ROZ.map(r=>{const v=m[r.k]||0,t=r.T.filter(([h])=>v>=h).length,[h]=r.T[Math.min(t,r.T.length-1)];return {...r,v,t,h,ok:t>0,son:t===r.T.length,puan:r.T.slice(0,t).reduce((a,x)=>a+x[1],0)}})};
 /* “… gez” → “… gezdim” */
-const GEC={izle:'izledim',bitir:'bitirdim',gez:'gezdim',tat:'tattım',ye:'yedim',iç:'içtim',oku:'okudum',gör:'gördüm',ekle:'ekledim',katıl:'katıldım',kazan:'kazandım',yap:'yaptım',git:'gittim',yaz:'yazdım',ver:'verdim',seç:'seçtim',bas:'bastım',işaretle:'işaretledim'},rzGec=x=>x.ac.replace(/\S+$/,w=>GEC[w]||w);
+const GEC={izle:'izledim',bitir:'bitirdim',gez:'gezdim',tat:'tattım',ye:'yedim',iç:'içtim',oku:'okudum',gör:'gördüm',ekle:'ekledim',katıl:'katıldım',kazan:'kazandım',yap:'yaptım',git:'gittim',yaz:'yazdım',ver:'verdim',seç:'seçtim',bas:'bastım',işaretle:'işaretledim',topla:'topladım',kullan:'kullandım'},rzGec=x=>x.ac.replace(/\S+$/,w=>GEC[w]||w);
 /* görünüm */
 const rzAd=x=>x.b==='g'&&!x.t?'Gizli rozet':x.ad,rzOr=x=>Math.min(1,x.v/x.h);
 const rzKart=x=>`<button type="button" class="rzk${x.ok?' ok':''}" data-gy="${gyV({s:'roz1',r:x.id})}">${madalyon(x)}<b>${rzAd(x)}</b><span class="meta">${x.b==='g'?x.t?'Kazandın':'Sürpriz':x.son?'Tamamlandı':`${say(x.v)} / ${say(x.h)}`}</span>${x.b==='g'||x.son?'':`<span class="bar"><i style="width:${rzOr(x)*100}%"></i></span>`}</button>`;
@@ -2065,13 +2261,14 @@ function load(t){
   const once=items.length;change([...M.values()]);load.yeni=items.length-once;setTimeout(eksik,300);
   if(d.profil&&typeof d.profil==='object'){for(const t in P0)if(Array.isArray(d.profil[t]))prof[t]=[...new Set([...prof[t],...d.profil[t].filter(v=>typeof v==='string'&&v.length<100)])];prof.anlE=prof.anlE||d.profil.anlE?1:0;prof.ad=prof.ad||metin(d.profil.ad).slice(0,40);prof.soz=prof.soz||metin(d.profil.soz).slice(0,140);profKaydet();render()}
   if(d.gezi&&typeof d.gezi==='object'){for(const id in d.gezi){const y=temizGezi(id,d.gezi[id]);if(y)gezi[id]={...y,...gezi[id]}}gezKaydet();yerYukle();render()}
+  if(Array.isArray(d.ucus)){const V=new Set(ucus.map(u=>u.id)),K=new Set(ucus.filter(u=>u.d.length>4).map(u=>u.a+u.b+u.d));ucus=[...ucus,...d.ucus.slice(0,5000).map(temizUcus).filter(u=>u&&!V.has(u.id)&&!(u.d.length>4&&K.has(u.a+u.b+u.d)))];ucKaydet();hvYukle();render()}
   if(Array.isArray(d.foto))ftYukle(d.foto);
   const dt=d.tema;if(dt&&Array.isArray(dt.C)&&dt.C.length&&dt.C.every(c=>Array.isArray(c)&&c.length===3&&c.every(Number.isFinite))){tema={id:String(dt.id),ad:String(dt.ad||''),i:Math.min(dt.C.length-1,Math.max(0,dt.i|0)),C:dt.C.slice(0,6),koyu:!!dt.koyu};temaKaydet()}
   return L.length;
 }
 const ftB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(new Blob([b],{type:'image/jpeg'}))});
 $('yal').onclick=async()=>{LS.set('raf-yedek',Date.now());
-  const parca=[JSON.stringify({uygulama:'Lifolle',tarih:localDay(),kayitlar:items,tema,profil:prof,gezi},null,1).replace(/\}$/,',"foto":[')];let ilk=true;
+  const parca=[JSON.stringify({uygulama:'Lifolle',tarih:localDay(),kayitlar:items,tema,profil:prof,gezi,ucus},null,1).replace(/\}$/,',"foto":[')];let ilk=true;
   try{for(const [id,F] of [['profil',prof.foto?[prof.foto]:[]],...Object.entries(gezi).map(([i,x])=>[i,x.ft||[]])])for(const f of F){const x=await ftIs('readonly',s=>s.get(f));if(!x)continue;parca.push((ilk?'':',')+JSON.stringify({id:f,yer:id,b:await ftB64(x.b)}));ilk=false}}catch(e){toast('Bazı fotoğraflar yedeğe eklenemedi')}
   parca.push(']}');
   const f=new File(parca,`lifolle-yedek-${localDay()}.json`,{type:'application/json'});
