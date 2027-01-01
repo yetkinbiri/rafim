@@ -131,7 +131,9 @@ section h2{margin:26px 0 10px}.bas h2{margin:0}
 .tsor{text-align:center;font-weight:700;font-size:18px;margin:20px 0 12px}.tdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tdg button{min-height:58px;border-radius:29px;font-size:18px}.tis{width:100%;margin-top:8px;color:var(--act);font-weight:600}
 .tson{text-align:center;padding-top:26px}.tson>b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15;display:block}
 .ynot{margin-top:18px;display:grid;gap:14px;padding:16px}.ynot b{display:block}
-.krt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 14px}.krt .tile{width:100%}.krt .yk{width:100%;height:178px}.krt .yk:not(.man)>svg{transform:translateY(-15%) scale(.6)}.krt .ytx{text-align:start;padding:44px 14px 13px}.krt .ytx b{font-size:18px}.krt .ytx i{white-space:normal;line-height:1.3}
+.krt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 14px}.krt .tile{width:100%}.krt .yk{width:100%;height:178px}.krt .yk:not(.man)>svg{transform:translateY(-15%) scale(.6)}.krt .tile:last-child:nth-child(odd){grid-column:1/-1}.blg .yk{height:min(136px,16.5dvh)!important;min-height:92px;background:linear-gradient(160deg,#3a3a44,#1c1c22)}.blk{position:relative;border-radius:18px}.blk .yk{transition:filter .2s,opacity .2s;filter:grayscale(.85);opacity:.55}.blk[aria-pressed=true] .yk{filter:none;opacity:1}.blk[aria-pressed=true]{box-shadow:0 0 0 3px var(--act)}.blt{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0008;box-shadow:inset 0 0 0 2px #fffc;color:transparent}.blt svg{width:18px;height:18px}.blk[aria-pressed=true] .blt{background:var(--act);box-shadow:none;color:var(--on)}
+.hos h2{font-size:27px;letter-spacing:-.03em;line-height:1.15;margin:10px 0 4px;display:block}.hosa{display:grid;gap:10px;margin-top:18px}.hosa button{min-height:54px;border-radius:27px;font-size:17px}.hosa [disabled]{opacity:.4}.hosy{display:block;margin:10px auto 0;min-height:48px;padding:0 16px;color:var(--act);font-weight:600}.hosg>nav{display:none}.hosg main{padding-bottom:24px!important}body.hosg{padding-bottom:0!important}
+.krt .ytx{text-align:start;padding:44px 14px 13px}.krt .ytx b{font-size:18px}.krt .ytx i{white-space:normal;line-height:1.3}
 .card{padding:14px;margin-bottom:10px}
 .open{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:13px;align-items:center;width:100%;text-align:start;padding:9px 0;min-height:64px;border-radius:8px}
 .card .open{padding:0 0 12px;min-height:48px}
@@ -473,13 +475,14 @@ let nB=42;
 const tile=(x,no,pu)=>`<button class="tile" data-id="${esc(x.id)}">${po(kindOf(x),thr(x.id),x.img)}${no>0&&pu===undefined?`<span class="no">${no}</span>`:''}${pu===1&&(x.puan||x.fav||x.yok)?`<span class="rz"${x.puan?` aria-label="10 üzerinden ${x.puan|0}"`:''}>${x.puan?x.puan|0:''}${x.fav?KALP:x.yok?YOK:''}</span>`:''}<b>${esc(x.title)}</b></button>`;
 function render(){
   const T=tab,kok=KOK.includes(T)&&!bol,akt=KOK.includes(T)?T:GERI[0]?.tab||'ars',V=$('view');
-  seg('fk',KS,fk);$('fk').hidden=T!=='raf';$('ayar').hidden=bol!=='yed'&&bol!=='*';if(bol==='yed')$('ayar').open=true;
+  {const K=KS.filter(a=>!a[0]||kA(a[0]));if(fk&&!kA(fk))fk='';seg('fk',K,fk);$('fk').hidden=T!=='raf'||K.length<3}$('ayar').hidden=bol!=='yed'&&bol!=='*';if(bol==='yed')$('ayar').open=true;
   for(const t of KOK)t===akt?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current');
   $('h1').textContent=bol&&BOL[bol]||(T==='ana'?'Lifolle':BAS[T]);$('h1').classList.toggle('mrk',T==='ana'&&!bol);$('geri').hidden=kok;
   if(!kok){const g=GERI[GERI.length-1];$('geri').lastElementChild.textContent=g?g.bol&&BOL[g.bol]||BAS[g.tab]:BAS.ana}
-  if(!loaded)return;
-  $('find').hidden=T!=='raf'||items.length<6&&!$('q').value;V.classList.toggle('tek',!!BOL[bol]&&bol!=='yed');
-  const oz=T==='gez'?gezOzet():T==='tat'?tatOzet():T==='raf'&&items.length?(n=>`${n('kitap')} kitap, ${n('dizi')} dizi\n${n('film')} film bitti`)(k=>items.filter(x=>x.status==='bitti'&&x.kind===k).length):T==='ana'&&!bol?'My Life Collection':'';
+  const HG=loaded&&hosG();document.body.classList.toggle('hosg',HG);if(!loaded)return;
+  if(HG){$('geri').hidden=$('fk').hidden=$('find').hidden=$('ayar').hidden=$('sum').hidden=true;$('h1').textContent='Lifolle';$('h1').classList.add('mrk');one=[];V.classList.remove('tek');V.innerHTML=hosgeldin();isikVer(null);return ftDoldur(V)}
+  $('find').hidden=T!=='raf'||itA().length<6&&!$('q').value;V.classList.toggle('tek',!!BOL[bol]&&bol!=='yed');
+  const oz=T==='gez'?gezOzet():T==='tat'?tatOzet():T==='raf'&&items.length?(n=>[acik('ki')&&`${n('kitap')} kitap`,acik('iz')&&`${n('dizi')} dizi`,acik('iz')&&`${n('film')} film`].filter(Boolean).join(', ')+' bitti')(k=>items.filter(x=>x.status==='bitti'&&x.kind===k).length):T==='ana'&&!bol?'My Life Collection':'';
   $('sum').textContent=oz;$('sum').hidden=!oz;one=[];
   const kay=V.querySelector('.hs')?.scrollLeft||0,ay=render.k===T+bol,SL=ay?[...V.querySelectorAll('.strip')].map(e=>e.scrollLeft):[];render.k=T+bol;
   V.innerHTML=bol?bolum(bol):{ana:anaSayfa,ars:arsiv,raf,gez:gezGorunum,tat:tatGorunum,ben:profilim}[T]();
@@ -490,17 +493,18 @@ function render(){
 }
 function raf(){
   const q=low($('q').value.trim()),s=$('sort').value;
-  const L=items.filter(x=>(!fk||x.kind===fk)&&(!q||low([x.title,x.by,x.note].join(' ')).includes(q)));
+  const L=itA().filter(x=>(!fk||x.kind===fk)&&(!q||low([x.title,x.by,x.note].join(' ')).includes(q)));
   L.sort((a,b)=>s==='ad'?String(a.title).localeCompare(String(b.title),'tr'):(s==='puan'?(b.puan||0)-(a.puan||0):0)||(b.at||0)-(a.at||0));
-  if(!items.length)return '<div class="empty"><h2>Burası seni bekliyor</h2><p>Adını yazmaya başla, listeden seç, bitti.</p><button class="main" data-add>İlkini ekle</button></div>';
+  if(!itA().length)return '<div class="empty"><h2>Burası seni bekliyor</h2><p>Adını yazmaya başla, listeden seç, bitti.</p><button class="main" data-add>İlkini ekle</button></div>';
   if(!L.length&&q)return '<div class="empty"><p>Bu aramaya uyan kayıt yok.</p></div>';
   const D=L.filter(x=>x.status==='devam'),W=L.filter(x=>x.status==='liste'),B=L.filter(x=>x.status==='bitti');let h='';
   if(D.length)h+=`<section><h2>Devam ediyorum</h2>${D.map(x=>{const pc=x.kind==='kitap'&&x.p1&&x.p2?Math.min(100,x.p1/x.p2*100):0;return `<div class="card">${head(x,progress(x)||olcu(x))}${pc?`<div class="bar"><i style="width:${pc}%"></i></div>`:''}<div class="acts">${x.kind==='dizi'?`<button class="next" data-ep="${esc(x.id)}">+1 bölüm</button>`:x.kind==='kitap'?`<button class="next" data-id="${esc(x.id)}">Sayfa gir</button>`:''}<button class="main" data-go="bitti" data-x="${esc(x.id)}">Bitirdim</button></div></div>`}).join('')}</section>`;
-  if(W.length||!q)h+=`<section><h2>${fk==='kitap'?'Okunacaklar':fk?'İzlenecekler':'Okunacak ve izlenecekler'}${adet(W)}</h2>${serit(W,'liste','<button class="tile plus" data-add="liste"><span class="po" aria-hidden="true">+</span><b>Listeye ekle</b></button>')}</section>`;
+  if(W.length||!q)h+=`<section><h2>${sirAd()}${adet(W)}</h2>${serit(W,'liste','<button class="tile plus" data-add="liste"><span class="po" aria-hidden="true">+</span><b>Listeye ekle</b></button>')}</section>`;
   if(B.length)h+=`<section><h2>Bitirdiklerim${adet(B)}</h2><div class="izg">${B.slice(0,nB).map(x=>tile(x,0,1)).join('')}</div>${B.length>nB?'<button class="next" data-cok style="width:100%;margin-top:12px">Daha fazla göster</button>':''}</section>`;
   return h;
 }
-const yoklar=()=>items.filter(x=>x.yok).sort((a,b)=>b.yok-a.yok);
+const sirAd=()=>fk==='kitap'||!acik('iz')?'Okunacaklar':fk||!acik('ki')?'İzlenecekler':'Okunacak ve izlenecekler';
+const yoklar=()=>itA().filter(x=>x.yok).sort((a,b)=>b.yok-a.yok);
 const favs=k=>items.filter(x=>x.kind===k&&x.fav).sort((a,b)=>a.fav-b.fav);
 /* tema: favori filmin afişindeki renklerden */
 let tema=LS.get('raf-tema',null);if(!tema||!Array.isArray(tema.C)||!tema.C.length)tema=null;
@@ -552,6 +556,19 @@ async function temaSec(id){
   catch(e){toast('Bu afişin rengi okunamadı. Karttan başka bir afiş dene.')}
 }
 const metin=v=>typeof v==='string'?v:'';const P0={anl:[],ft:[],kt:[],yazar:[],yonetmen:[],hobi:[],kol:[],takip:[]};let prof={...P0,...LS.get('raf-profil',{})};for(const k of ['hobi','kol','takip','anl'])if(!Array.isArray(prof[k]))prof[k]=[];prof.ad=metin(prof.ad);prof.soz=metin(prof.soz);prof.foto=metin(prof.foto);prof.anlE=prof.anlE?1:0;
+/* Bölümler: kişi yalnızca istediğini açar; prof.bol yoksa hepsi açıktır. Kapatmak kayıt silmez, yalnızca gizler */
+const BLM={iz:['Film ve dizi','b:izle'],ki:['Kitap','b:raf'],ge:['Gezi ve uçuşlar','b:gez'],ta:['Yemek ve mekân','b:tat'],ya:['Hobi, aktivite ve koleksiyon','b:yap']},bolT=a=>{const L=Array.isArray(a)?Object.keys(BLM).filter(k=>a.includes(k)):[];return L.length?L:null};
+prof.bol=bolT(prof.bol);
+const acik=k=>!prof.bol||prof.bol.includes(k),kA=x=>acik((x.kind||x)==='kitap'?'ki':'iz'),itA=()=>prof.bol?items.filter(kA):items,rafAd=()=>!acik('ki')?'İzledim':!acik('iz')?'Okudum':'İzledim, okudum';
+const gB=p=>{const id=typeof p==='string'?p:p.id,t=(typeof p==='string'?gezi[id]?.tip:p.tip)||(id[0]==='y'?'yemek':'');return p.hb||gezi[id]?.hb||/^(atolye|aktivite|esya|yaris)$/.test(t)?'ya':/^(yemek|restoran|kafe|bar)$/.test(t)?'ta':'ge'},gA=p=>acik(gB(p));
+const rozA=x=>x.id==='dolu'?!prof.bol||prof.bol.length>2:acik({i:'iz',o:'ki',z:'ge',t:'ta',y:'ya'}[x.b])||x.b==='a'||x.b==='g';
+const hosG=()=>!prof.bol&&!items.length&&!Object.keys(gezi).length&&!ucus.length&&!hepsi().length&&!prof.ad.trim();let hosS=new Set();
+const bolK=(k,v)=>`<button type="button" class="tile yt blk" data-bl="${k}" aria-pressed="${v}"><span class="yk"><span class="fo" data-yf="${BLM[k][1]}"></span></span><i class="blt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="ytx"><b>${BLM[k][0]}</b></span></button>`;
+const hosTaze=()=>{for(const b of $('view').querySelectorAll('[data-bl]'))b.setAttribute('aria-pressed',hosS.has(b.dataset.bl));$('view').querySelector('[data-blb]').disabled=!hosS.size;$('view').querySelector('[data-blh]').textContent=hosS.size===5?'Seçimi kaldır':'Hepsini seç'}; /* fotoğraflar titremesin diye yalnızca işaretler değişir */
+const hosgeldin=()=>`<div class="hos"><h2>Neleri biriktirmek istersin?</h2><p class="meta">İstediklerine dokun. Sonradan açıp kapatabilirsin.</p><div class="krt blg">${Object.keys(BLM).map(k=>bolK(k,hosS.has(k))).join('')}</div><div class="hosa"><button type="button" class="main" data-blb="1"${hosS.size?'':' disabled'}>Başla</button><button type="button" class="next" data-blh="1">${hosS.size===5?'Seçimi kaldır':'Hepsini seç'}</button></div><button type="button" class="hosy" data-bly="1">Yedeğim var, yükle</button></div>`;
+function bolCiz(l){const k=prof.bol?5-prof.bol.length:0;$('gyt').textContent='Bölümlerim';l.innerHTML=`<p class="meta" style="margin:14px 0 0;line-height:1.5">Yalnızca açık bölümler görünür. Kapattığın bölümün kayıtları silinmez, açınca geri gelir.</p><div class="krt blg">${Object.keys(BLM).map(k=>bolK(k,acik(k))).join('')}</div>${k?'':'<p class="meta">Hepsi açık.</p>'}`}
+function bolDegis(k){const A=prof.bol||Object.keys(BLM),L=A.includes(k)?A.filter(x=>x!==k):[...A,k];if(!L.length)return toast('En az bir bölüm açık kalsın');prof.bol=bolT(L);profKaydet();rozYut();gyTaze()}
+
 const ETA={ft:['Favori film türlerim','Film türü ekle','film'],kt:['Favori kitap türlerim','Kitap türü ekle','kitap'],yazar:['Favori yazarlarım','Yazar ekle','kitap'],yonetmen:['Favori yönetmenlerim','Yönetmen ekle','film']};
 const etAd=(t,v)=>t==='ft'||t==='kt'?turK(ETA[t][2])[v]?.[0]||'':v;
 const profKaydet=()=>{try{LS.set('raf-profil',prof);rozSor()}catch(e){toast(fail(e))}};
@@ -566,7 +583,7 @@ function kisiListe(t){
   const L=[...M].filter(([b])=>!/^(kol?lektif|derleme|komisyon|anonim)$/i.test(b)).sort((a,b)=>Math.log(a[1][0]+20)-Math.log(a[1][1]+1)-Math.log(b[1][0]+20)+Math.log(b[1][1]+1)).map(([b])=>({b,n:' '+norm(b)}));
   if(catState==='ok')kisiBellek[t]=L;return L;
 }
-const TUM={liste:['Okunacak ve izlenecekler',()=>items.filter(x=>x.status==='liste'&&(!fk||x.kind===fk)).sort((a,b)=>b.at-a.at)],'fav-film':['Favori filmlerim',()=>favs('film')],'fav-dizi':['Favori dizilerim',()=>favs('dizi')],'fav-kitap':['Favori kitaplarım',()=>favs('kitap')],yok:['Beğenmediklerim',yoklar],eksik:['Bilgisi eksik olanlar',()=>items.filter(x=>x.status==='bitti'&&(x.kind==='film'&&!x.dk||x.kind==='kitap'&&!x.p2))]};
+const TUM={get liste(){return [sirAd(),()=>itA().filter(x=>x.status==='liste'&&(!fk||x.kind===fk)).sort((a,b)=>b.at-a.at)]},'fav-film':['Favori filmlerim',()=>favs('film')],'fav-dizi':['Favori dizilerim',()=>favs('dizi')],'fav-kitap':['Favori kitaplarım',()=>favs('kitap')],yok:['Beğenmediklerim',yoklar],eksik:['Bilgisi eksik olanlar',()=>itA().filter(x=>x.status==='bitti'&&(x.kind==='film'&&!x.dk||x.kind==='kitap'&&!x.p2))]};
 function tumCiz(){
   const [ad,f]=TUM[etS.tum],L=f();$('ett').textContent=ad;$('etx').hidden=$('etb').hidden=true;$('etk').textContent='Kapat';
   $('etl').innerHTML=`<ul class="list">${L.slice(0,etS.n).map(x=>`<li style="grid-template-columns:minmax(0,1fr)">${head(x,olcu(x)||x.yr,x.puan?`<span class="stars">${x.puan|0}/10</span>`:'')}</li>`).join('')}</ul>${L.length>etS.n?'<button type="button" class="next" data-daha style="width:100%;margin-top:12px">Daha fazla göster</button>':''}`;
@@ -600,24 +617,25 @@ function temaKutu(){
   ${tema?`<div class="lab">Ana renk</div><div class="renk">${tema.C.map((c,i)=>`<button data-renk="${i}" aria-label="${i+1}. renk" aria-pressed="${i===tema.i}" style="background:${hsl(...c)}"></button>`).join('')}</div>`:''}</section>`;
 }
 function istat(){
-  const done=items.filter(x=>x.status==='bitti'),n=k=>done.filter(x=>x.kind===k).length,F=done.filter(x=>x.kind==='film'),K=done.filter(x=>x.kind==='kitap'),yarim=items.filter(x=>x.kind==='kitap'&&x.status==='devam'&&x.p1);
+  const done=itA().filter(x=>x.status==='bitti'),n=k=>done.filter(x=>x.kind===k).length,F=done.filter(x=>x.kind==='film'),K=done.filter(x=>x.kind==='kitap'),yarim=itA().filter(x=>x.kind==='kitap'&&x.status==='devam'&&x.p1);
   const dk=F.reduce((a,x)=>a+(x.dk|0),0),sf=K.reduce((a,x)=>a+(x.p2|0),0)+yarim.reduce((a,x)=>a+(x.p1|0),0);
   const P=done.filter(x=>x.puan>0),ort=P.length?(P.reduce((a,x)=>a+x.puan,0)/P.length).toLocaleString('tr-TR',{maximumFractionDigits:1}):'–',eks=[...F.filter(x=>!x.dk),...K.filter(x=>!x.p2)];
-  return `<div class="stat"><div class="big mavi"><div><span>Film izleyerek geçen süre</span><b>${saat(dk)}</b><span>${say(F.length)} film</span></div><svg aria-hidden="true"><use href="#m-film"/></svg></div>
-  <div class="big"><div><span>Okuduğum sayfa</span><b>${say(sf)}</b><span>${say(K.length)} kitap bitti${yarim.length?`, ${yarim.length} kitap sürüyor`:''}</span></div><svg aria-hidden="true"><use href="#m-kitap"/></svg></div>
-  <div class="duo"><div><b>${say(n('dizi'))}</b>dizi bitti</div><div><b>${ort}</b>ortalama puanım</div>${(n=>n?`<div><b>${say(n.ulke)}</b>ülke</div><div><b>${say(n.il)}</b>il</div><div><b>${say(n.yemek)}</b>lezzet</div><div><b>${say(n.mekan)}</b>mekân</div><div><b>${say(n.aktivite)}</b>aktivite</div><div><b>${say(n.foto)}</b>fotoğraflı yer</div>`:'')(Y&&puanlar().n)}</div></div>
+  return `<div class="stat">${!acik('iz')?'':`<div class="big mavi"><div><span>Film izleyerek geçen süre</span><b>${saat(dk)}</b><span>${say(F.length)} film</span></div><svg aria-hidden="true"><use href="#m-film"/></svg></div>`}
+  ${!acik('ki')?'':`<div class="big"><div><span>Okuduğum sayfa</span><b>${say(sf)}</b><span>${say(K.length)} kitap bitti${yarim.length?`, ${yarim.length} kitap sürüyor`:''}</span></div><svg aria-hidden="true"><use href="#m-kitap"/></svg></div>`}
+  <div class="duo">${acik('iz')?`<div><b>${say(n('dizi'))}</b>dizi bitti</div>`:''}${acik('iz')||acik('ki')?`<div><b>${ort}</b>ortalama puanım</div>`:''}${(n=>n?[['ge',n.ulke,'ülke'],['ge',n.il,'il'],['ta',n.yemek,'lezzet'],['ta',n.mekan,'mekân'],['ya',n.aktivite,'aktivite'],['',n.foto,'fotoğraflı yer']].filter(a=>!a[0]||acik(a[0])).map(a=>`<div><b>${say(a[1])}</b>${a[2]}</div>`).join(''):'')(Y&&puanlar().n)}</div></div>
   ${eks.length?`<section><h2>Bilgisi eksik olanlar${adet(eks)}</h2><p class="meta">Bunlar toplama katılmıyor. Dokunup süresini veya sayfa sayısını yazabilirsin.</p><ul class="list">${eks.slice(0,8).map(x=>`<li style="grid-template-columns:minmax(0,1fr)">${head(x,x.kind==='film'?'süresi yok':'sayfa sayısı yok')}</li>`).join('')}</ul>${eks.length>8?'<button class="next" data-tum="eksik" style="width:100%;margin-top:12px">Tümünü gör</button>':''}</section>`:''}`;
 }
 let favS='izle';
 function favori(){
-  const bar=`<div class="seg yap" role="group" aria-label="Favori türü" style="grid-template-columns:repeat(3,auto)">${[['izle','Film, dizi, kitap'],['yer','Yer, lezzet'],['zevk','Zevkim']].map(([k,a])=>`<button data-fs="${k}" aria-pressed="${favS===k}">${a}</button>`).join('')}</div>`;
-  const izle=()=>`<div>${[['film','Filmler','Film ekle'],['dizi','Diziler','Dizi ekle'],['kitap','Kitaplar','Kitap ekle']].map(([k,b,e])=>`<section><h2>${b}${adet(favs(k))}</h2>${serit(favs(k),'fav-'+k,`<button class="tile plus" data-add="fav-${k}"><span class="po" aria-hidden="true">+</span><b>${e}</b></button>`)}</section>`).join('')}</div>`;
+  const FS=[['izle',acik('iz')?acik('ki')?'Film, dizi, kitap':'Film, dizi':'Kitap',acik('iz')||acik('ki')],['yer',acik('ge')?acik('ta')?'Yer, lezzet':'Yer':'Lezzet',acik('ge')||acik('ta')],['zevk','Zevkim',acik('iz')||acik('ki')]].filter(a=>a[2]);if(!FS.length)return '<p class="meta" style="margin-top:16px">Hobilerinde ve aktivitelerinde favori seçimi yok. Başka bir bölüm açarsan favorilerin burada durur.</p>';if(!FS.some(a=>a[0]===favS))favS=FS[0][0];
+  const bar=FS.length<2?'':`<div class="seg yap" role="group" aria-label="Favori türü" style="grid-template-columns:repeat(${FS.length},auto)">${FS.map(([k,a])=>`<button data-fs="${k}" aria-pressed="${favS===k}">${a}</button>`).join('')}</div>`;
+  const izle=()=>`<div>${[['film','Filmler','Film ekle'],['dizi','Diziler','Dizi ekle'],['kitap','Kitaplar','Kitap ekle']].filter(a=>kA(a[0])).map(([k,b,e])=>`<section><h2>${b}${adet(favs(k))}</h2>${serit(favs(k),'fav-'+k,`<button class="tile plus" data-add="fav-${k}"><span class="po" aria-hidden="true">+</span><b>${e}</b></button>`)}</section>`).join('')}</div>`;
   const zevk=()=>`${etiketler()}
   <section><h2>Beğenmediklerim${adet(yoklar())}</h2>${serit(yoklar(),'yok','<button class="tile plus" data-add="yok-"><span class="po" aria-hidden="true">+</span><b>Ekle</b></button>')}</section>`;
   if(bol==='*')return izle()+zevk()+gezProfil();
   return bar+({izle,yer:gezProfil,zevk}[favS])();
 }
-const BF={fav:()=>favori(),atl:()=>atolyeProfil(),hob:()=>hobiProfil(),akt:()=>aktProfil(),kol:()=>kolProfil(),ist:()=>istat(),tema:()=>temaKutu(),yed:()=>temaKutu()+'<h2 style="margin:26px 0 0">Yedek ve kaynaklar</h2>'};
+const BF={fav:()=>favori(),atl:()=>atolyeProfil(),hob:()=>hobiProfil(),akt:()=>aktProfil(),kol:()=>kolProfil(),ist:()=>istat(),tema:()=>temaKutu(),yed:()=>sat('Bölümlerim',prof.bol&&prof.bol.length<5?`${prof.bol.length} açık`:'Hepsi açık',`data-gy="${gyV({s:'bolum'})}"`)+temaKutu()+'<h2 style="margin:26px 0 0">Yedek ve kaynaklar</h2>'};
 let yapS='';
 /* Yaptım: dört tür tek sayfada, üstteki düğmelerle değişir */
 const yapBar=b=>`<div class="seg yap" role="group" aria-label="Tür">${Object.keys(YAP).map(k=>`<button data-yap="${k}" aria-pressed="${k===b}">${YAP[k]}</button>`).join('')}</div>`;
@@ -717,7 +735,7 @@ async function loadCat(){
 function find(q,kind){
   const w=norm(q).split(' ').filter(Boolean);if(!w.length)return [];
   const full=' '+w.join(' '),W=w.map(x=>' '+x),raw=low(q.trim()),tr=/[ışğçöüİ]/i.test(q),top=[];
-  for(const k of Object.keys(KIND)){
+  for(const k of Object.keys(KIND).filter(kA)){
     const A=CAT[k]||[];
     for(let i=0;i<A.length;i++){
       const x=A[i];let inT=true,ok=true;
@@ -736,18 +754,18 @@ function lack(){ /* afişi olmayan kayıtları tamamlar */
 const same=x=>items.find(i=>i.kind===x.k&&norm(i.title)===norm(x.t)&&!(x.y&&i.yr&&Math.abs(x.y-i.yr)>1)&&(!x.b||!i.by||norm(i.by)===norm(x.b)));
 function suggest(){
   const q=$('sq').value.trim();
-  seg('sk',wantFav||want?KS:[...KS,...EKA],pref);$('sug').className=norm(q)?'list':'list izg';
+  seg('sk',(K=>wantFav||want?K:[...K,...EKA.filter(a=>acik({gez:'ge',tat:'ta'}[a[0]]||'ya'))])(KS.filter(a=>!a[0]||kA(a[0]))),pref);$('sug').className=norm(q)?'list':'list izg';
   if(norm(q)){hits=find(q,pref);if(pref)hits=hits.filter(x=>x.k===pref)}
-  else if(wantFav&&items.some(x=>(!pref||x.kind===pref)&&!x[wantFav]&&x.status!=='liste'))hits=items.filter(x=>(!pref||x.kind===pref)&&!x[wantFav]&&x.status!=='liste').sort((a,b)=>((b.puan||0)-(a.puan||0))*(wantFav==='yok'?-1:1)).slice(0,40).map(x=>({k:x.kind,t:x.title,b:x.by,y:x.yr,w:x.w,id:x.id}));
-  else{hits=[];const K=pref?[pref]:Object.keys(KIND);for(let i=0;i<60&&hits.length<15;i++)for(const k of K){const x=CAT[k]?.[i];if(x&&hits.length<15&&!same(x))hits.push(x)}}
-  $('cs').textContent=catState==='hata'?'Katalog açılamadı; adını yazıp elle ekleyebilirsin.':catState!=='ok'&&!hits.length?'Katalog açılıyor…':norm(q)?(hits.length?'':'Katalogda bulunamadı.'):hits[0]?.id?'Kayıtlarından seç veya başka bir ad yaz':'Çok bilinenlerden';
+  else if(wantFav&&itA().some(x=>(!pref||x.kind===pref)&&!x[wantFav]&&x.status!=='liste'))hits=itA().filter(x=>(!pref||x.kind===pref)&&!x[wantFav]&&x.status!=='liste').sort((a,b)=>((b.puan||0)-(a.puan||0))*(wantFav==='yok'?-1:1)).slice(0,40).map(x=>({k:x.kind,t:x.title,b:x.by,y:x.yr,w:x.w,id:x.id}));
+  else{hits=[];const K=pref?[pref]:Object.keys(KIND).filter(kA);if(K.length)for(let i=0;i<60&&hits.length<15;i++)for(const k of K){const x=CAT[k]?.[i];if(x&&hits.length<15&&!same(x))hits.push(x)}}
+  const kt=acik('iz')||acik('ki');$('cs').textContent=!kt?(norm(q)?'':'Yazmaya başla ya da yukarıdan seç.'):catState==='hata'?'Katalog açılamadı; adını yazıp elle ekleyebilirsin.':catState!=='ok'&&!hits.length?'Katalog açılıyor…':norm(q)?(hits.length?'':'Katalogda bulunamadı.'):hits[0]?.id?'Kayıtlarından seç veya başka bir ad yaz':'Çok bilinenlerden';
   $('sug').innerHTML=hits.map((x,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><button type="button" class="open" data-i="${i}">${po(x.k,THR[hash(x.t)%8],PC[pkey(x)]?.src)}<span><strong>${esc(x.t)}</strong><span class="meta">${esc([KIND[x.k],x.b,x.y||PC[pkey(x)]?.yr].filter(Boolean).join(' · '))}</span></span>${same(x)?'<span class="tag">Ekli</span>':''}</button></li>`).join('');
   clearTimeout(posT);const H=hits;posT=setTimeout(()=>{if(H!==hits)return;fill([...$('sug').querySelectorAll('.open')].map((el,i)=>[el,H[i],r=>{if(r.yr&&!H[i].y&&el.isConnected)el.querySelector('.meta').textContent=[KIND[H[i].k],H[i].b,r.yr].filter(Boolean).join(' · ')}]))},norm(q)?380:0);
-  $('man').hidden=!q;$('man').textContent=`“${q}” adlı film, dizi veya kitap ekle`;digerCiz();
+  $('man').hidden=!q||!kt;$('man').textContent=`“${q}” adlı ${!acik('ki')?'film veya dizi':!acik('iz')?'kitap':'film, dizi veya kitap'} ekle`;digerCiz();
 }
 function show(s){step=s;$('ara').hidden=s!=='ara';$('form').hidden=s!=='kart';$('et').hidden=s!=='et';$('gy').hidden=s!=='gy';if(!$('dlg').open)$('dlg').showModal()}
 let want='',wantFav='',geriEt=false,geriAra=false;
-function openSearch(w){geriEt=geriAra=false;want=w==='liste'?w:'';wantFav=/^(fav|yok)-/.test(w||'')?w.slice(0,3):'';pref=wantFav||/^tur-/.test(w||'')?w.slice(4):tab==='raf'?fk:'';$('sq').value='';show('ara');loadCat();if(!wantFav&&!want){yerYukle();oynYukle()}suggest();$('sscr').scrollTop=0;if(w)$('sq').focus()}
+function openSearch(w){geriEt=geriAra=false;want=w==='liste'?w:'';wantFav=/^(fav|yok)-/.test(w||'')?w.slice(0,3):'';pref=wantFav||/^tur-/.test(w||'')?w.slice(4):tab==='raf'?fk:'';$('sq').value='';$('sq').placeholder=prof.bol?[acik('iz')&&'Film',acik('ki')&&'Kitap',acik('ge')&&'Şehir',acik('ta')&&'Yemek',acik('ya')&&'Hobi'].filter(Boolean).slice(0,3).join(', ')+'…':'Film, şehir, yemek, yarış…';show('ara');loadCat();if(!wantFav&&!want){yerYukle();oynYukle()}suggest();$('sscr').scrollTop=0;if(w)$('sq').focus()}
 
 function form(){
   $('dt').textContent=ed.id?'Düzenle':'Yeni kayıt';$('back').textContent=ed.id?'Kapat':'Geri';
@@ -838,7 +856,7 @@ async function yerYukle(){
     for(const [t,h] of [['tarih','t'],['koy','k'],['deniz','d']])for(const [a,k,c] of d[t]){const tr=/^\d/.test(k);ek(`${h}:${k}:${a}`,t,a,tr?[c&&c!=='Merkez'?c:'',d.iller[k][0]].filter(Boolean).join(', '):k?d.ul[k][0]:'',tr?k:'',tr?'TR':k,tr&&c?{ic:`c:${k}:${c}`}:{})}
     for(const k in d.yemek)for(const s of d.yemek[k].split(',')){const [a,c]=s.split('/'),tr=/^\d/.test(k);ek(`y:${a}`,'yemek',a,[d.kat[c],tr?d.iller[k][0]:d.ul[k][0]].join(' · '),tr?k:'',tr?'TR':k,{kat:c,yr:tr?d.iller[k][0]:d.ul[k][0]})}
     for(const k in d.semt){const [i,c]=k.split(':');for(const a of d.semt[k].split(','))ek(`m:${k}:${a}`,'semt',a,`${c==='Merkez'?'':c+', '}${d.iller[i][0]}`,i,'TR',{ic:`c:${k}`})}
-    try{const t=await fetch('meshur.txt?v=14');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
+    try{const t=await fetch('meshur.txt?v=15');if(t.ok)for(const l of (await t.text()).split('\n')){const [i,a,b]=l.split('|');if(i.startsWith('f:')){const o=i[2]==='!';for(const k of i.slice(o?3:2).split(','))YR.push([k.split(' '),a.split('~'),o]);continue}if(M.has(i)||/^[awbh]:/.test(i))MES.set(i,[a,b||a])}}catch(e){}
     Y={d,L,M};yerDurum='ok';
   }catch(e){yerDurum='hata'}
   if(!$('dlg').open)render();else if(step==='ara')digerCiz();if(gyY.length)gyCiz();
@@ -993,11 +1011,11 @@ function gezGorunum(){
 }
 function gezProfil(){
   const var_=Object.values(gezi).some(x=>x.g||x.f);
-  const ev=gezL('f').filter(p=>FVT.includes(p.tip)).sort((a,b)=>FVT.indexOf(a.tip)-FVT.indexOf(b.tip)),semt=`<h2 style="margin-top:20px;display:block">Favori il, ilçe ve semtlerim${adet(ev)}</h2><div class="chips">${ev.map(p=>`<button type="button" class="cf" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'cp')}<span>${esc(p.ad)} <small style="font-weight:400">${low(GT[p.tip][0])}</small></span></button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',b:'gez',fav:1})}">+ İl, ilçe veya semt ekle</button></div>`;
-  if(!var_)return '<section><h2>Gezdiklerim ve tattıklarım</h2><div class="chips"><button class="art" data-gez="gez">+ Gittiğin yerler</button><button class="art" data-gez="tat">+ Tattıkların</button></div>'+semt+'</section>';
+  const ev=!acik('ge')?[]:gezL('f').filter(p=>FVT.includes(p.tip)).sort((a,b)=>FVT.indexOf(a.tip)-FVT.indexOf(b.tip)),semt=!acik('ge')?'':`<h2 style="margin-top:20px;display:block">Favori il, ilçe ve semtlerim${adet(ev)}</h2><div class="chips">${ev.map(p=>`<button type="button" class="cf" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'cp')}<span>${esc(p.ad)} <small style="font-weight:400">${low(GT[p.tip][0])}</small></span></button>`).join('')}<button class="art" data-gy="${gyV({s:'liste',b:'gez',fav:1})}">+ İl, ilçe veya semt ekle</button></div>`;
+  if(!var_)return '<section><h2>Gezdiklerim ve tattıklarım</h2><div class="chips">'+(acik('ge')?'<button class="art" data-gez="gez">+ Gittiğin yerler</button>':'')+(acik('ta')?'<button class="art" data-gez="tat">+ Tattıkların</button>':'')+'</div>'+semt+'</section>';
   if(!Y){yerYukle();return ''}
-  const n=gezSay(gidilen()),F=gezL('f'),f=g=>F.filter(p=>grp(p.tip)===g),blok=(b,L)=>L.length?`<h2 style="margin-top:20px">${b}${adet(L)}</h2>${cip(L.slice(0,20))}`:'';
-  return `<section>${semt}${blok('Favori yerlerim',f('gez').filter(p=>!FVT.includes(p.tip)))}${blok('Favori lezzetlerim',f('tat').filter(p=>p.tip==='yemek'))}${blok('Favori mekânlarım',f('tat').filter(p=>p.tip!=='yemek'))}${(FT=>FT.length?`<h2 style="margin-top:20px">Fotoğraflarım</h2><div class="fot">${FT.slice(0,20).map(([id,f])=>`<button type="button" data-ft="${esc(f)}" data-gy="${gyV({s:'yer',id})}" aria-label="${esc(yer(id)?.ad||'Fotoğraf')}"></button>`).join('')}</div>`:'')(Object.entries(gezi).flatMap(([id,x])=>(x.ft||[]).map(f=>[id,f])).sort((a,b)=>a[1]<b[1]?1:-1))}</section>`;
+  const n=gezSay(gidilen()),F=gezL('f').filter(gA),f=g=>F.filter(p=>grp(p.tip)===g),blok=(b,L)=>L.length?`<h2 style="margin-top:20px">${b}${adet(L)}</h2>${cip(L.slice(0,20))}`:'';
+  return `<section>${semt}${blok('Favori yerlerim',f('gez').filter(p=>!FVT.includes(p.tip)))}${blok('Favori lezzetlerim',f('tat').filter(p=>p.tip==='yemek'))}${blok('Favori mekânlarım',f('tat').filter(p=>p.tip!=='yemek'))}${(FT=>FT.length?`<h2 style="margin-top:20px">Fotoğraflarım</h2><div class="fot">${FT.slice(0,20).map(([id,f])=>`<button type="button" data-ft="${esc(f)}" data-gy="${gyV({s:'yer',id})}" aria-label="${esc(yer(id)?.ad||'Fotoğraf')}"></button>`).join('')}</div>`:'')(Object.entries(gezi).filter(([id])=>gA(id)).flatMap(([id,x])=>(x.ft||[]).map(f=>[id,f])).sort((a,b)=>a[1]<b[1]?1:-1))}</section>`;
 }
 function atolyeProfil(){
   const A=kendi().filter(p=>p.tip==='atolye'),K=A.filter(p=>gezi[p.id].g).sort((a,b)=>gezi[b.id].g-gezi[a.id].g),I=A.filter(p=>!gezi[p.id].g);
@@ -1279,7 +1297,7 @@ function yerAra(q,tip,b){
 }
 function gyCiz(){
   const o=gyY[gyY.length-1];if(!o)return;const l=$('gyl');
-  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','rozet','roz1','hobi','etiket','kim','tur','kart','ucus','uctop','uc1','ucyol','uckart'].includes(o.s);if(/^uc/.test(o.s))return ucusCiz(o,l);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
+  $('gyk').textContent=gyY.length>1||geriAra?'Geri':'Kapat';$('gyx').hidden=true;$('gyb').hidden=['yer','puan','rozet','roz1','hobi','etiket','kim','tur','kart','ucus','uctop','uc1','ucyol','uckart','bolum'].includes(o.s);if(o.s==='bolum')return bolCiz(l);if(/^uc/.test(o.s))return ucusCiz(o,l);if(o.s==='kim')return kimCiz(l);if(o.s==='tur')return turCiz(l);if(o.s==='kart')return kartCiz(l);
   if(!Y){$('gyt').textContent='Gezdim';l.innerHTML=`<p class="meta">${yerDurum==='hata'?'Liste açılamadı. İnternetini kontrol edip tekrar dene.':'Liste açılıyor…'}</p>`;return}
   if(o.s==='puan'){$('gyt').textContent='Puanım';return puanCiz(l)}
   if(o.s==='rozet')return rozCiz(o,l);if(o.s==='roz1')return roz1Ciz(o,l);
@@ -1373,7 +1391,7 @@ $('gyl').addEventListener('click',e=>{
   if(D.id){const x=byId(D.id);if(x){if(!KTUR)gyY=[];openForm(x)}return}
   if(D.du){const x=gezi[o.id],L=rotaL(x),A=rotaS(x),v=D.du==='*'?[...L]:A.includes(D.du)?A.filter(d=>d!==D.du):[...A,D.du],e=puanlar().top;gezYaz(o.id,{du:v.length?v:['-']});const f=puanlar().top-e;gyTaze();if(f>0)toast(`Haritana işlendi, +${say(f)} puan`);return}
   if(D.tu){if(b.disabled)return;l_(true);return turCevap(D.tu).finally(()=>l_(false))}
-  if(ucTik(D,o))return;if(D.kp)return kartPay();if(D.rk)return rozPay(D.rk);if(D.rp)return rozOne(D.rp);
+  if(D.bl)return bolDegis(D.bl);if(ucTik(D,o))return;if(D.kp)return kartPay();if(D.rk)return rozPay(D.rk);if(D.rp)return rozOne(D.rp);
   if(D.an||D.anb)return anlYaz(D.an||D.anb,!!D.anb);
   if(D.oy){const x=OYN[+D.oy];gezYaz(o.id,{ad:x.a,tr:x.t,yz:x.y});return gyTaze()}
   if('hd' in D||D.ht||D.hm){const x=gezi[o.id];gezYaz(o.id,'hd' in D?(isKol(x.hb)?{d:D.hd,...(D.hd==='e'?{g:0,l:Date.now()}:{g:x.g||Date.now(),l:0})}:{d:D.hd}):D.ht?{tr:x.tr===D.ht?'':D.ht}:{md:x.md===D.hm?'':D.hm});return gyTaze()}
@@ -1442,7 +1460,7 @@ $('gys').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('gys').blur()}};
 $('dlg').addEventListener('cancel',e=>{if(!$('ftv').hidden){e.preventDefault();return ftKapa()}gyNot()});
 $('view').addEventListener('click',e=>{const p=e.target.closest('[data-y],[data-z]');if(p)gyAc(p.dataset.z?{s:'liste',tip:'yemek',il:p.dataset.z}:{s:'yer',id:p.dataset.y})});
 /* ---- Dijital arayüz: ana sayfa, arşiv, profil ---- */
-const KOK=['ana','ars','ben'],BAS={ana:'Ana Sayfa',ars:'Arşiv',raf:'İzledim, okudum',gez:'Gezdim',tat:'Tattım',ben:'Profilim'};
+const KOK=['ana','ars','ben'],BAS={ana:'Ana Sayfa',ars:'Arşiv',get raf(){return rafAd()},gez:'Gezdim',tat:'Tattım',ben:'Profilim'};
 const YAP={hob:'Hobi',akt:'Aktivite',kol:'Koleksiyon',atl:'Workshop'};
 const BOL={fav:'Favorilerim',atl:'Yaptım',hob:'Yaptım',akt:'Yaptım',kol:'Yaptım',ist:'İstatistiklerim',yed:'Ayarlar'};
 /* GERI: alt sayfalardan dönülecek yerler */
@@ -1588,14 +1606,14 @@ const sira=(ad,ic,h)=>`<section class="sira"><button class="bas" ${h}><h2>${ad}<
 const gunSec=(L,t)=>L[hash(localDay()+t)%L.length];
 /* öne çıkanlar: her gün değişen anı ve öneri, süren kayıtlar */
 function oneCikan(){
-  const R=[],m=(x,u,a)=>x&&R.push({x,u,a}),L=t=>items.filter(x=>x.status==='liste'&&t(x));
-  const ani=gunSec(Object.keys(gezi).filter(id=>gezi[id].g&&!gezi[id].hb&&(gezi[id].ft||gezi[id].n||gezi[id].f||gezi[id].p>7)).map(yer).filter(Boolean),'a');
+  const R=[],m=(x,u,a)=>x&&R.push({x,u,a}),L=t=>itA().filter(x=>x.status==='liste'&&t(x));
+  const ani=gunSec(Object.keys(gezi).filter(id=>gA(id)&&gezi[id].g&&!gezi[id].hb&&(gezi[id].ft||gezi[id].n||gezi[id].f||gezi[id].p>7)).map(yer).filter(Boolean),'a');
   if(ani){const x=gezi[ani.id];R.push({p:ani,u:'Hatırlıyor musun?',a:x.n?`“${x.n.length>46?x.n.slice(0,44).trim()+'…':x.n}”`:x.p?`${x.p}/10 verdin`:yerAlt(ani)})}
-  const sz=gunSec(Object.keys(gezi).filter(id=>gezi[id].g&&!gezi[id].n&&id!==ani?.id&&!/^(ulke|il|yemek|esya)$/.test(yer(id)?.tip||'il')).map(yer),'n');if(sz)R.push({p:sz,u:'Nasıldı?',a:'Bir cümle yaz, hatırası kalsın'});
-  items.filter(x=>x.status==='devam').sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,2).forEach(x=>m(x,'Kaldığın yer',progress(x)||KIND[x.kind]));
+  const sz=gunSec(Object.keys(gezi).filter(id=>gA(id)&&gezi[id].g&&!gezi[id].n&&id!==ani?.id&&!/^(ulke|il|yemek|esya)$/.test(yer(id)?.tip||'il')).map(yer),'n');if(sz)R.push({p:sz,u:'Nasıldı?',a:'Bir cümle yaz, hatırası kalsın'});
+  itA().filter(x=>x.status==='devam').sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,2).forEach(x=>m(x,'Kaldığın yer',progress(x)||KIND[x.kind]));
   const iz=gunSec(L(x=>x.kind!=='kitap'),'i'),ki=gunSec(L(x=>x.kind==='kitap'),'k');m(iz,'Bu akşam izle',iz&&(olcu(iz)||KIND[iz.kind]));m(ki,'Sıradaki kitabın',ki&&(ki.by||olcu(ki)));
-  const ya=kendi().filter(p=>p.tip==='yaris'&&gezi[p.id].l&&!gezi[p.id].g)[0];if(ya)R.push({p:ya,u:'Katılmak istiyorsun',a:yerAlt(ya)});
-  if(R.length<3){const f=gunSec(items.filter(x=>x.fav),'f');m(f,'Favorilerinden',f&&(f.puan?`${f.puan}/10 verdin`:olcu(f)))}
+  const ya=!acik('ya')?null:kendi().filter(p=>p.tip==='yaris'&&gezi[p.id].l&&!gezi[p.id].g)[0];if(ya)R.push({p:ya,u:'Katılmak istiyorsun',a:yerAlt(ya)});
+  if(R.length<3){const f=gunSec(itA().filter(x=>x.fav),'f');m(f,'Favorilerinden',f&&(f.puan?`${f.puan}/10 verdin`:olcu(f)))}
   return R.slice(0,6);
 }
 const heroT=o=>o.p?`<button class="hero yr" data-gy="${gyV({s:'yer',id:o.p.id})}">${kapak(o.p)}<span class="hx"><span>${o.u}</span><b>${esc(o.p.ad)}</b><span>${esc(o.a)}</span></span></button>`
@@ -1614,9 +1632,9 @@ const yapN=()=>{const N={hob:prof.hobi.length,akt:0,kol:prof.kol.length,atl:0};f
 function alanlar(){
   const n=k=>items.filter(x=>x.kind===k&&x.status!=='liste').length,G={gez:0,tat:0},N=yapN(),yz=L=>L.filter(a=>a[0]).map(([a,b])=>`${say(a)} ${b}`).join(', ');
   for(const id in gezi){const x=gezi[id];if(!x.g||x.hb)continue;const t=grp(x.tip||{y:'yemek'}[id[0]]||'il');if(t in G)G[t]++}
-  return [['İzledim, okudum',yz([[n('film'),'film'],[n('dizi'),'dizi'],[n('kitap'),'kitap']]),'data-raf=""','data-add="tur-"','kitap'],['Gezdim',yz([[G.gez,'yer']]),'data-gez="gez"','data-gez="gez"','koy'],['Tattım',yz([[G.tat,'lezzet ve mekân']]),'data-gez="tat"','data-gez="tat"','yemek'],['Yaptım',yz([[N.hob,'hobi'],[N.akt,'aktivite'],[N.kol,'koleksiyon'],[N.atl,'workshop']].filter(a=>a[0]).slice(0,2)),'data-bol="yap"','data-bol="yap"','bisiklet']];
+  const kk=!acik('iz');return [[rafAd(),yz([[acik('iz')&&n('film'),'film'],[acik('iz')&&n('dizi'),'dizi'],[acik('ki')&&n('kitap'),'kitap']]),'data-raf=""',`data-add="tur-${kk?'kitap':''}"`,'kitap'],['Gezdim',yz([[G.gez,'yer']]),'data-gez="gez"','data-gez="gez"','koy'],['Tattım',yz([[G.tat,'lezzet ve mekân']]),'data-gez="tat"','data-gez="tat"','yemek'],['Yaptım',yz([[N.hob,'hobi'],[N.akt,'aktivite'],[N.kol,'koleksiyon'],[N.atl,'workshop']].filter(a=>a[0]).slice(0,2)),'data-bol="yap"','data-bol="yap"','bisiklet']].map((a,i)=>[...a,i]).filter(a=>a[5]?acik(['','ge','ta','ya'][a[5]]):acik('iz')||acik('ki'));
 }
-const alanT=([ad,n,ac,ek,s],i)=>{const C=PAL[[3,1,0,6][i]],m={film:'esya',dizi:'atolye'}[s]||s;return `<button class="tile yt" ${n?ac:ek}><span class="yk${GENIS.test(s)?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s==='kitap'?`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linejoin="round"><path d="M56 62c-10-8-24-9-34-6v48c10-3 24-2 34 6 10-8 24-9 34-6V56c-10-3-24-2-34 6zM56 62v48"/></g>`:SAHNE[m]}</svg><span class="fo" data-yf="b:${['raf','gez','tat','yap'][i]}"></span></span><span class="ytx"><b>${ad}</b><i>${n||'Başla'}</i></span></button>`};
+const alanT=([ad,n,ac,ek,s,i])=>{const C=PAL[[3,1,0,6][i]],m={film:'esya',dizi:'atolye'}[s]||s;return `<button class="tile yt" ${n?ac:ek}><span class="yk${GENIS.test(s)?' man':''}" style="--a:${C[1]};--b:${C[2]};background:linear-gradient(168deg,${C[0]} 40%,${C[1]} 125%)"><svg viewBox="0 0 112 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s==='kitap'?`<g fill="none" stroke="var(--b)" stroke-width="4" stroke-linejoin="round"><path d="M56 62c-10-8-24-9-34-6v48c10-3 24-2 34 6 10-8 24-9 34-6V56c-10-3-24-2-34 6zM56 62v48"/></g>`:SAHNE[m]}</svg><span class="fo" data-yf="b:${[acik('ki')?'raf':'izle','gez','tat','yap'][i]}"></span></span><span class="ytx"><b>${ad}</b><i>${n||'Başla'}</i></span></button>`};
 /* ---- Kısa tur: on soruluk, biten bir hatırlama destesi; geçilenler tekrar sorulmaz ---- */
 let KTUR=null,turD='';
 const turG=()=>new Set(LS.get('raf-tur',[]));
@@ -1629,8 +1647,9 @@ async function turBasla(){
   if(!Y||catState!=='ok'){turD='hata';if(gyY[gyY.length-1]===o)gyCiz();return}
   const G=turG(),S=gidilen(),c=(k,n,m)=>karis(CAT[k].slice(0,m).filter(x=>!G.has(pkey(x))&&!same(x))).slice(0,n).map(x=>({k,x,id:pkey(x),ad:x.t,alt:[KIND[k],x.b,x.y].filter(Boolean).join(' · ')}));
   const p=(f,n)=>karis(yerler().filter(p=>p.id[0]!=='x'&&f(p)&&!S.has(p.id)&&!gezi[p.id]&&!G.has(p.id))).slice(0,n).map(p=>({p,k:p.tip,id:p.id,ad:p.ad,alt:[GT[p.tip][0],p.tip==='yemek'?p.yr:p.ust].filter(Boolean).join(' · ')}));
-  const L=[...c('film',4,260),...c('dizi',1,120),...c('kitap',1,150),...p(p=>p.tip==='yemek'&&p.ul==='TR'&&!p.il,1),...p(p=>p.tip==='yemek'&&(p.il||p.ul!=='TR'),1),...p(p=>p.tip==='il',1),...p(p=>p.tip==='tarih'||p.tip==='koy',1)];
-  KTUR={L:karis(L),i:0,ek:[],p0:puanlar().top};turD='';if(gyY[gyY.length-1]===o)gyCiz();
+  const iz=acik('iz'),ki=acik('ki'),ta=acik('ta'),ge=acik('ge'),kt=10/((iz?5:0)+(ki?1:0)+(ta?2:0)+(ge?2:0)),a=n=>Math.ceil(n*kt-.01); /* kapalı bölümün payı açık olanlara dağılır */
+  const L=karis([...(iz?[...c('film',a(4),260),...c('dizi',a(1),120)]:[]),...(ki?c('kitap',a(1),150):[]),...(ta?[...p(p=>p.tip==='yemek'&&p.ul==='TR'&&!p.il,a(1)),...p(p=>p.tip==='yemek'&&(p.il||p.ul!=='TR'),a(1))]:[]),...(ge?[...p(p=>p.tip==='il',a(1)),...p(p=>p.tip==='tarih'||p.tip==='koy',a(1))]:[])]).slice(0,10);
+  KTUR={L,i:0,ek:[],p0:puanlar().top};turD='';if(gyY[gyY.length-1]===o)gyCiz();
 }
 function turCiz(l){
   $('gyt').textContent='Kısa tur';
@@ -1675,7 +1694,7 @@ async function kartYap(){
   if(prof.foto)try{const f=await ftIs('readonly',s=>s.get(prof.foto)),u=URL.createObjectURL(new Blob([f.b],{type:'image/jpeg'})),i=new Image();i.src=u;await i.decode();g.save();g.beginPath();g.arc(160,190,80,0,7);g.clip();g.drawImage(i,80,110,160,160);g.restore();URL.revokeObjectURL(u);x0=272}catch(e){}
   g.textBaseline='alphabetic';g.fillStyle='#fff';fo(800,68);g.fillText(kes(ad,W-80-x0),x0,prof.soz?188:212);
   if(prof.soz){fo(500,32);g.fillStyle='#d2d2d8';const w=prof.soz.split(/\s+/),L=[''];for(const s of w){const t=(L[L.length-1]+' '+s).trim();if(g.measureText(t).width>W-80-x0)L.push(s);else L[L.length-1]=t}L.slice(0,2).forEach((t,i)=>g.fillText(i===1&&L.length>2?kes(t+'…',W-80-x0):t,x0,238+i*42))}
-  const P=puanlar(),n=k=>items.filter(x=>x.kind===k&&x.status==='bitti').length,S=Y?P.n:{},K=[[n('film'),'film'],[n('dizi'),'dizi'],[n('kitap'),'kitap'],[S.ulke,'ülke'],[S.il,'il'],[S.yemek,'lezzet'],[S.mekan,'mekân'],[S.aktivite,'aktivite'],[prof.hobi.length,'hobi'],[S.parca,'koleksiyon parçası'],[S.atolye,'workshop']].filter(a=>a[0]>0).slice(0,6);
+  const P=puanlar(),n=k=>items.filter(x=>x.kind===k&&x.status==='bitti').length,S=Y?P.n:{},K=[[n('film'),'film','iz'],[n('dizi'),'dizi','iz'],[n('kitap'),'kitap','ki'],[S.ulke,'ülke','ge'],[S.il,'il','ge'],[S.yemek,'lezzet','ta'],[S.mekan,'mekân','ta'],[S.aktivite,'aktivite','ya'],[prof.hobi.length,'hobi','ya'],[S.parca,'koleksiyon parçası','ya'],[S.atolye,'workshop','ya']].filter(a=>a[0]>0&&acik(a[2])).slice(0,6);
   const bw=(W-160-2*24)/3;K.forEach(([a,b],i)=>{const x=80+(i%3)*(bw+24),y=360+(i/3|0)*214;g.fillStyle='#ffffff17';g.beginPath();g.roundRect?g.roundRect(x,y,bw,190,34):g.rect(x,y,bw,190);g.fill();g.fillStyle='#fff';fo(800,76);g.fillText(kes(say(a),bw-48),x+28,y+96);g.fillStyle='#d2d2d8';fo(500,32);g.fillText(kes(b,bw-48),x+28,y+148)});
   let y=360+Math.ceil(K.length/3)*214+64;const M=anlat().slice(0,5);
   if(M.length&&K.length){g.fillStyle=act;fo(700,34);g.fillText('Beni anlatanlar',80,y);y+=64;g.fillStyle='#fff';fo(700,46);for(const m of M){if(y>H-150)break;g.fillText(kes(m.ad,W-160),80,y);y+=66}}
@@ -1699,26 +1718,26 @@ function yedekNot(){
   const n=items.length+Object.keys(gezi).length+ucus.length,t=LS.get('raf-yedek',0);
   return n>=30&&Date.now()-t>yedGun?`<div class="card ynot"><span><b>Kayıtların yalnızca bu telefonda</b><span class="meta">${say(n)} kaydın var. Bir yedek al, dosyayı güvenli bir yere koy.</span></span><div class="acts"><button class="next" data-yn="0">Sonra</button><button class="main" data-yn="1">Yedek al</button></div></div>`:'';
 }
-const turAc=b=>`<button class="tac" data-gy="${gyV({s:'tur'})}"><span><b>${b||'Kısa tur'}</b><span>On kart, bir dakika. Hangilerini yaptın?</span></span><svg viewBox="0 0 56 48" aria-hidden="true"><rect x="4" y="10" width="24" height="34" rx="5" transform="rotate(-12 16 27)" fill="var(--on)" opacity=".3"/><rect x="16" y="6" width="24" height="34" rx="5" fill="var(--on)" opacity=".55"/><rect x="28" y="8" width="24" height="34" rx="5" transform="rotate(10 40 25)" fill="var(--on)"/><path d="M34 26l4 4 8-9" fill="none" stroke="var(--act)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+const turAc=b=>prof.bol&&prof.bol.join()==='ya'?'':`<button class="tac" data-gy="${gyV({s:'tur'})}"><span><b>${b||'Kısa tur'}</b><span>On kart, bir dakika. Hangilerini yaptın?</span></span><svg viewBox="0 0 56 48" aria-hidden="true"><rect x="4" y="10" width="24" height="34" rx="5" transform="rotate(-12 16 27)" fill="var(--on)" opacity=".3"/><rect x="16" y="6" width="24" height="34" rx="5" fill="var(--on)" opacity=".55"/><rect x="28" y="8" width="24" height="34" rx="5" transform="rotate(10 40 25)" fill="var(--on)"/><path d="M34 26l4 4 8-9" fill="none" stroke="var(--act)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 /* ana sayfa: bugünün kartları, son eklenenler, sırada bekleyenler; başka her şey Arşiv'de */
 function anaSayfa(){
   one=oneCikan();const A=alanlar();
-  if(!items.length&&!A.some(a=>a[1]))return `<p class="sum" style="margin:0">Neyi biriktirmek istersin? Birine dokun, ilk kaydını ekle.</p><div class="krt">${A.map(alanT).join('')}</div>${turAc('Kısa turla başla')}`;
-  const son=[...items.filter(x=>x.status!=='liste').map(x=>[x.at||0,()=>tile(x)]),...gezL('g').map(p=>[gezi[p.id].g||0,()=>yerT(p)])].sort((a,b)=>b[0]-a[0]).slice(0,12),W=items.filter(x=>x.status==='liste').sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
+  if(!itA().length&&!A.some(a=>a[1]))return `<p class="sum" style="margin:0">${A.length>1?'Birine dokun':'Karta dokun'}, ilk kaydını ekle.</p><div class="krt">${A.map(a=>alanT(a)).join('')}</div>${turAc('Kısa turla başla')}`;
+  const son=[...itA().filter(x=>x.status!=='liste').map(x=>[x.at||0,()=>tile(x)]),...gezL('g').filter(gA).map(p=>[gezi[p.id].g||0,()=>yerT(p)])].sort((a,b)=>b[0]-a[0]).slice(0,12),W=itA().filter(x=>x.status==='liste').sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
   return (one.length?`<div class="hs">${one.map(heroT).join('')}</div>`:'')+turAc()
    +(son.length?`<section class="sira"><h2 style="margin:0 0 8px">Son eklediklerim</h2><div class="strip">${son.map(a=>a[1]()).join('')}</div></section>`:'')
    +(W.length?sira('Sırada bekleyenler',W.map(x=>tile(x)).join(''),'data-tum="liste"'):'')+yedekNot();
 }
 const sat_=(ad,alt,h)=>sat(ad,alt,h),sat=(ad,alt,h)=>`<button class="sat" ${h}><b>${ad}</b><span>${alt}</span></button>`;
 function arsiv(){
-  const w=items.filter(x=>x.status==='liste').length,f=items.filter(x=>x.fav).length+gezL('f').length;
-  return `<button class="arab" data-gy="${gyV({s:'bul'})}">Kayıtlarımda ara</button><div class="krt">${alanlar().map(alanT).join('')}</div>${sat('Sırada bekleyenler',w?say(w):'','data-tum="liste"')}${sat('Favorilerim',f?say(f):'','data-bol="fav"')}`;
+  const w=itA().filter(x=>x.status==='liste').length,f=itA().filter(x=>x.fav).length+gezL('f').filter(gA).length;
+  return `<button class="arab" data-gy="${gyV({s:'bul'})}">Kayıtlarımda ara</button><div class="krt">${alanlar().map(a=>alanT(a)).join('')}</div>${acik('iz')||acik('ki')?sat('Sırada bekleyenler',w?say(w):'','data-tum="liste"'):''}${sat('Favorilerim',f?say(f):'','data-bol="fav"')}${prof.bol&&prof.bol.length<5?sat('Bölüm ekle',`${5-prof.bol.length} kapalı`,`data-gy="${gyV({s:'bolum'})}"`):''}`;
 }
 /* kendi kayıtlarında arama */
 function bulCiz(l){
   const q=norm($('gys').value),W=q.split(' ').filter(Boolean).map(w=>' '+w);$('gyt').textContent='Kayıtlarımda ara';$('gys').placeholder='Film, yer, yemek, not…';$('gys').setAttribute('aria-label','Kayıtlarımda ara');
   if(!W.length){l.innerHTML='<p class="meta">Eklediğin her şeyi buradan bulabilirsin.</p>';return}
-  const uy=(...s)=>{const n=' '+norm(s.join(' '));return W.every(w=>n.includes(w))},I=items.filter(x=>uy(x.title,x.by||'',x.note||'')).slice(0,40),G=Object.keys(gezi).map(yer).filter(p=>p&&uy(p.ad,p.ust||'',gezi[p.id].n||'',gezi[p.id].tr||'',gezi[p.id].sr||'',gezi[p.id].yz||'')).slice(0,40);
+  const uy=(...s)=>{const n=' '+norm(s.join(' '));return W.every(w=>n.includes(w))},I=itA().filter(x=>uy(x.title,x.by||'',x.note||'')).slice(0,40),G=Object.keys(gezi).map(yer).filter(p=>p&&gA(p)&&uy(p.ad,p.ust||'',gezi[p.id].n||'',gezi[p.id].tr||'',gezi[p.id].sr||'',gezi[p.id].yz||'')).slice(0,40);
   l.innerHTML=(G.length?`<h3>Yerler, lezzetler, hobiler</h3>${G.map(p=>`<button type="button" class="open" data-gy="${gyV({s:'yer',id:p.id})}">${kapak(p,'mini')}<span><strong>${esc(p.ad)}</strong><span class="meta">${esc([p.hb?hobi(p.hb).ad:etkT(gezi[p.id])||GT[p.tip][0],gezi[p.id].yz,p.tip!=='yemek'&&p.ust].filter(Boolean).join(' · '))}</span></span></button>`).join('')}`:'')+(I.length?`<h3>Film, dizi ve kitaplar</h3>${I.map(x=>head(x,olcu(x))).join('')}`:'')||'<p class="meta">Kayıtlarında bulunamadı.</p>';ftDoldur(l);
 }
 const avatar=()=>prof.foto?`<span class="av" data-ft="${esc(prof.foto)}"></span>`:`<span class="av">${esc(prof.ad?prof.ad.trim()[0]?.toLocaleUpperCase('tr')||'+':'+')}</span>`;
@@ -1731,8 +1750,8 @@ const anlC=k=>{const t=k[0],v=k.slice(2);if(t==='i'){const x=byId(v);return x&&{
   if(t==='h'){const c=hobi(v);return {k,p:{id:v,hb:v,tip:'esya',ad:c.ad},ad:c.ad,alt:c.kol?'Koleksiyon':'Hobi'}}return v?{k,p:{id:v,tip:'yazi',ad:v},ad:v,alt:''}:null};
 function anlat(){
   if(prof.anlE)return prof.anl.map(anlC).filter(Boolean);
-  const F=gezL('f'),g=t=>F.find(p=>grp(p.tip)===t),i=x=>x&&'i|'+x.id,y=p=>p&&'g|'+p.id;
-  return [i(favs('film')[0]),y(g('gez')),y(g('tat')),prof.hobi[0]&&'h|'+prof.hobi[0],i(favs('kitap')[0]),i(favs('dizi')[0]),y(g('akt'))].filter(Boolean).slice(0,4).map(anlC).filter(Boolean);
+  const F=gezL('f'),g=t=>F.find(p=>gA(p)&&grp(p.tip)===t),i=x=>x&&kA(x)&&'i|'+x.id,y=p=>p&&'g|'+p.id;
+  return [i(favs('film')[0]),y(g('gez')),y(g('tat')),acik('ya')&&prof.hobi[0]&&'h|'+prof.hobi[0],i(favs('kitap')[0]),i(favs('dizi')[0]),y(g('akt'))].filter(Boolean).slice(0,4).map(anlC).filter(Boolean);
 }
 const anlT=m=>m.x?tile(m.x):m.k[0]==='g'?yerT(m.p):`<button class="tile yt" data-gy="${gyV(m.k[0]==='h'?{s:'hobi',h:m.p.hb}:{s:'anl'})}">${kapak(m.p)}<span class="ytx"><b>${esc(m.ad)}</b>${m.alt?`<i>${m.alt}</i>`:''}</span></button>`;
 const anlK=m=>m.x?po(kindOf(m.x),thr(m.x.id),m.x.img):kapak(m.p,'mini');
@@ -1755,28 +1774,28 @@ function profilim(){
   const M=anlat();
   {const a=M.find(m=>m.x||m.p&&m.k[0]==='g');one=a?[a.x?{x:a.x}:{p:a.p}]:[]}
   return `<button class="kim" data-gy="${gyV({s:'kim'})}">${avatar()}<span><b>${esc(ad||'Adını ekle')}</b><span>${esc(prof.soz||'Dokun, kendini birkaç kelimeyle anlat')}</span></span></button>
-  <div class="oz"><span><b>${say(n('film')+n('dizi'))}</b>film ve dizi</span><span><b>${say(n('kitap'))}</b>kitap</span><span><b>${S?say(S.il):Object.keys(gezi).length?'…':0}</b>il</span></div>
+  <div class="oz">${[['iz',()=>say(n('film')+n('dizi')),'film ve dizi'],['ki',()=>say(n('kitap')),'kitap'],['ge',()=>S?say(S.il):Object.keys(gezi).length?'…':0,'il'],['ta',()=>S?say(S.yemek):Object.keys(gezi).length?'…':0,'lezzet'],['ya',()=>say(hepsi().length),'hobi ve koleksiyon']].filter(a=>acik(a[0])).slice(0,3).map(a=>`<span><b>${a[1]()}</b>${a[2]}</span>`).join('')}</div>
   ${puanKart()}
   ${rozProfil()}
   <section class="sira"><button class="bas" data-gy="${gyV({s:'anl'})}"><h2>Beni anlatanlar</h2><span style="margin-inline-start:auto;color:var(--act);font-weight:600;font-size:15px">Düzenle</span></button><div class="strip">${M.map(anlT).join('')}<button class="tile plus" data-gy="${gyV({s:'anl'})}"><span class="po" aria-hidden="true">+</span><b>Ekle</b></button></div></section>
-  <div style="margin-top:14px">${sat('Kartımı paylaş','',`data-gy="${gyV({s:'kart'})}"`)}${sat('İstatistiklerim','','data-bol="ist"')}${sat('Ayarlar','Tema, yedek','data-bol="yed"')}</div>`;
+  <div style="margin-top:14px">${sat('Kartımı paylaş','',`data-gy="${gyV({s:'kart'})}"`)}${sat('İstatistiklerim','','data-bol="ist"')}${sat('Ayarlar','Bölümler, tema, yedek','data-bol="yed"')}</div>`;
 }
 /* Ekle penceresi: film, dizi, kitap dışındaki alanlardan da sonuç getirir */
 const EKA=[['gez','Yer'],['tat','Lezzet ve mekân'],['hob','Hobi'],['akt','Aktivite'],['kol','Koleksiyon'],['atl','Workshop']],EKO={gez:{s:'ara',b:'gez'},tat:{s:'ara',b:'tat'},hob:{s:'hsec'},kol:{s:'hsec',kol:1},atl:{s:'liste',tip:'atolye'},akt:{s:'liste',tip:'aktivite'}};
 function digerCiz(){
   const d=$('dig'),q=$('sq').value.trim(),nq=norm(q),W=nq.split(' ').filter(Boolean).map(w=>' '+w);d.innerHTML='';d.style.order=0;
   if(nq.length<2||pref||wantFav||want)return;
-  const uy=s=>{const n=' '+norm(s);return W.every(w=>n.includes(w))},R=[],ek=(p,alt,h)=>R.push(`<button type="button" class="open" ${h}>${kapak(p,'mini')}<span><strong>${esc(p.ad)}</strong><span class="meta">${esc(alt)}</span></span></button>`),g=o=>`data-gy="${gyV(o)}"`;
-  const P=Y?yerAra(q).filter(p=>!p.hb).slice(0,5):[];
+  const uy=s=>{const n=' '+norm(s);return W.every(w=>n.includes(w))},R=[],ya=acik('ya'),ek=(p,alt,h)=>R.push(`<button type="button" class="open" ${h}>${kapak(p,'mini')}<span><strong>${esc(p.ad)}</strong><span class="meta">${esc(alt)}</span></span></button>`),g=o=>`data-gy="${gyV(o)}"`;
+  const P=Y?yerAra(q).filter(p=>!p.hb&&gA(p)).slice(0,5):[];
   for(const p of P)ek(p,[GT[p.tip][0],p.tip==='yemek'?p.yr:p.ust].filter(Boolean).join(' · '),g({s:'yer',id:p.id}));
-  for(const x of oynAra(q,'',3))ek({id:x.a+x.t,tip:'aktivite',ad:x.a,sh:x.t},`${x.t} · ${x.y}`,`data-ga="${esc(x.a)}" data-gt="aktivite" data-gtr="${esc(x.t)}" data-yz="${esc(x.y)}"`);
-  let k=0;for(const c of [...HOB.values(),...KOL.values()])if(k<3&&c.k!=='koleksiyon'&&uy(c.ad)){k++;ek({id:c.k,hb:c.k,tip:'esya',ad:c.ad},c.kol?'Koleksiyon':'Hobi',`data-hk="${esc(c.k)}"`)}
-  k=0;for(const h in MODEL)for(const x of MODEL[h])if(k<4&&uy(x.ad)){k++;ek({id:x.ad,hb:h,tip:'esya',ad:x.ad},hobi(h).as,g({s:'etiket',h,t:'esya',e:x.ad}))}
-  k=0;for(const c of HOB.values())for(const a of c.bo)if(k<3&&uy(a)){k++;ek({id:a,hb:c.k,tip:'yaris',ad:a},`${c.bs} · ${c.ad} hobisi`,g({s:'etiket',h:c.k,t:'yaris',e:a}))}
-  k=0;for(const c of KOL.values())for(const a of c.ao)if(k<3&&uy(a)){k++;ek({id:a,hb:c.k,tip:'esya',ad:a},`${c.ad} koleksiyonu`,g({s:'etiket',h:c.k,t:'esya',e:a}))}
-  k=0;for(const x of AKT)if(k<3&&W.every(w=>x.n.includes(w)||bit(x.a).includes(bit(q)))){k++;ek({id:x.a,tip:'aktivite',ad:x.a},'Aktivite',`data-ga="${esc(x.a)}" data-gt="aktivite"`)}
-  k=0;for(const x of ATL)if(k<2&&W.every(w=>x.n.includes(w))){k++;ek({id:x.a,tip:'atolye',ad:x.a},'Workshop',`data-ga="${esc(x.a)}"`)}
-  d.innerHTML=(R.length?`<h3>${hits.length?'Yer, lezzet ve hobi':'Bulunanlar'}</h3>${R.join('')}`:'')+`<div class="lab" style="margin:16px 0 4px">“${esc(q)}” başka bir şey mi?<div class="chips" style="margin:0"><button type="button" class="art" data-eka="tat">Mekân veya yemek</button><button type="button" class="art" data-eka="gez">Yer</button><button type="button" class="art" data-eka="akt">Aktivite</button></div></div>`;
+  if(ya)for(const x of oynAra(q,'',3))ek({id:x.a+x.t,tip:'aktivite',ad:x.a,sh:x.t},`${x.t} · ${x.y}`,`data-ga="${esc(x.a)}" data-gt="aktivite" data-gtr="${esc(x.t)}" data-yz="${esc(x.y)}"`);
+  let k=0;if(ya)for(const c of [...HOB.values(),...KOL.values()])if(k<3&&c.k!=='koleksiyon'&&uy(c.ad)){k++;ek({id:c.k,hb:c.k,tip:'esya',ad:c.ad},c.kol?'Koleksiyon':'Hobi',`data-hk="${esc(c.k)}"`)}
+  k=0;if(ya)for(const h in MODEL)for(const x of MODEL[h])if(k<4&&uy(x.ad)){k++;ek({id:x.ad,hb:h,tip:'esya',ad:x.ad},hobi(h).as,g({s:'etiket',h,t:'esya',e:x.ad}))}
+  k=0;if(ya)for(const c of HOB.values())for(const a of c.bo)if(k<3&&uy(a)){k++;ek({id:a,hb:c.k,tip:'yaris',ad:a},`${c.bs} · ${c.ad} hobisi`,g({s:'etiket',h:c.k,t:'yaris',e:a}))}
+  k=0;if(ya)for(const c of KOL.values())for(const a of c.ao)if(k<3&&uy(a)){k++;ek({id:a,hb:c.k,tip:'esya',ad:a},`${c.ad} koleksiyonu`,g({s:'etiket',h:c.k,t:'esya',e:a}))}
+  k=0;if(ya)for(const x of AKT)if(k<3&&W.every(w=>x.n.includes(w)||bit(x.a).includes(bit(q)))){k++;ek({id:x.a,tip:'aktivite',ad:x.a},'Aktivite',`data-ga="${esc(x.a)}" data-gt="aktivite"`)}
+  k=0;if(ya)for(const x of ATL)if(k<2&&W.every(w=>x.n.includes(w))){k++;ek({id:x.a,tip:'atolye',ad:x.a},'Workshop',`data-ga="${esc(x.a)}"`)}
+  d.innerHTML=(R.length?`<h3>${hits.length?'Yer, lezzet ve hobi':'Bulunanlar'}</h3>${R.join('')}`:'')+`<div class="lab" style="margin:16px 0 4px">“${esc(q)}” başka bir şey mi?<div class="chips" style="margin:0">${acik('ta')?'<button type="button" class="art" data-eka="tat">Mekân veya yemek</button>':''}${acik('ge')?'<button type="button" class="art" data-eka="gez">Yer</button>':''}${acik('ya')?'<button type="button" class="art" data-eka="akt">Aktivite</button>':''}</div></div>`;
   if(P.some(p=>p.n===' '+nq)&&!(hits[0]&&norm(hits[0].t)===nq))d.style.order=-1;
 }
 $('dig').addEventListener('click',e=>{
@@ -2086,7 +2105,7 @@ function rozProfil(){
 }
 function rozCiz(o,l){
   $('gyt').textContent='Rozetlerim';const R=puanlar().roz,K=R.filter(x=>x.ok),Y_=rzYakin(R).slice(0,3),c=t=>K.filter(x=>x.b!=='g'&&x.t===t).length;
-  l.innerHTML=`<div class="rzu"><b>${K.length}<small> / ${R.length}</small></b><span class="meta">${[3,2,1].map(t=>`${c(t)} ${low(KDM[t])}`).join(', ')}, ${K.filter(x=>x.b==='g').length} gizli</span></div>${Y_.length?`<h3>Kazanmaya yakınsın</h3><div class="rzg">${Y_.map(rzKart).join('')}</div>`:''}${Object.entries(RB).map(([b,[ad]])=>{const L=R.filter(x=>x.b===b);return `<h3>${ad} <small class="meta">${L.filter(x=>x.ok).length} / ${L.length}</small></h3><div class="rzg">${L.map(rzKart).join('')}</div>`}).join('')}`;
+  l.innerHTML=`<div class="rzu"><b>${K.length}<small> / ${R.length}</small></b><span class="meta">${[3,2,1].map(t=>`${c(t)} ${low(KDM[t])}`).join(', ')}, ${K.filter(x=>x.b==='g').length} gizli</span></div>${Y_.length?`<h3>Kazanmaya yakınsın</h3><div class="rzg">${Y_.map(rzKart).join('')}</div>`:''}${Object.entries(RB).map(([b,[ad]])=>{const L=R.filter(x=>x.b===b);return !L.length?'':`<h3>${ad} <small class="meta">${L.filter(x=>x.ok).length} / ${L.length}</small></h3><div class="rzg">${L.map(rzKart).join('')}</div>`}).join('')}`;
 }
 function roz1Ciz(o,l){
   const x=puanlar().roz.find(x=>x.id===o.r);if(!x)return;const g=x.b==='g',pr=rzSec(puanlar().roz).some(y=>y.id===x.id)&&(prof.roz||[]).includes(x.id);$('gyt').textContent=rzAd(x);if(x.ok)rozHaz(x).catch(()=>{});
@@ -2115,12 +2134,15 @@ async function rozPay(id){
 /* yeni kazanılanı kutlar; ilk çalıştığında eski kayıtlarla kazanılanları sessizce işler */
 let rozT;
 const rozSor=(ms=900)=>{clearTimeout(rozT);rozT=setTimeout(rozKutla,ms)};
+let rozSes=0; /* yedekten gelen rozetler yeni sayılmaz */
 function rozKutla(){
   const D=$('kut');if(!loaded||$('dlg').open||D.open||document.hidden)return;const P=puanlar();if(!P.hazir){if(!Y&&yerDurum!=='hata'){yerYukle();rozSor(1500)}return}
   const G=LS.get('raf-rozet',null),yaz=()=>{const o={...G};for(const x of P.roz)if(x.t>(o[x.id]||0))o[x.id]=x.t;try{LS.set('raf-rozet',o)}catch(e){}};if(!G)return yaz();
-  const N=P.roz.filter(x=>x.t>(G[x.id]||0));if(!N.length)return;yaz();const x=N[0],tek=N.length===1;
+  if(rozSes){rozSes=0;return rozYut()}const N=P.roz.filter(x=>x.t>(G[x.id]||0));if(!N.length)return;yaz();const x=N[0],tek=N.length===1;
   D.innerHTML=`<div class="kon" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*53)%100}%;--d:${(i*7%10)/10}s;--r:${i*47}deg;background:${['#f3b531','#ff8d6e','#8fb4ff','#7fd6a4'][i%4]}"></i>`).join('')}</div><p class="meta">${tek?'Yeni rozet':`${N.length} yeni rozet`}</p>${tek?`<div class="rz1 ok">${madalyon(x)}<h3>${x.ad}</h3><p>${x.b==='g'?esc(x.ac)+'.':`${KDM[x.t]} · ${esc(rzGec(x))}: ${say(x.v)}`}</p></div>`:`<div class="rzg">${N.slice(0,6).map(x=>`<div class="rzk ok">${madalyon(x)}<b>${x.ad}</b></div>`).join('')}</div>`}<button type="button" class="main" data-kt="${tek?'pay':'vit'}" data-r="${x.id}">${tek?'Paylaş':'Rozetlerimi aç'}</button><button type="button" class="next" data-kt="kapa">Tamam</button>`;D.showModal();if(tek)rozHaz(x).catch(()=>{});
 }
+/* bölüm açılınca eskiden kazanılanlar yeniden kutlanmaz */
+const rozYut=()=>{const P=puanlar(),G=LS.get('raf-rozet',{});for(const x of P.tum)if(x.t>(G[x.id]||0))G[x.id]=x.t;try{LS.set('raf-rozet',G)}catch(e){}};
 $('kut').onclick=e=>{const b=e.target.closest('[data-kt]');if(!b)return;const k=b.dataset.kt;if(k==='pay')return rozPay(b.dataset.r);$('kut').close();if(k==='vit')ekAc({s:'rozet'})};
 $('dlg').addEventListener('close',()=>rozSor(500));document.addEventListener('visibilitychange',()=>document.hidden||rozSor(600));
 /* yer değerlendirmesi: puan, yorum, fotoğraf */
@@ -2136,7 +2158,7 @@ function puanlar(){
   n.yil=yi.size;for(const id in gezi)if(S.has(id)){if(isKol(gezi[id].hb)&&!prof.kol.includes(gezi[id].hb))continue;const [a,b,c]=degD(gezi[id]);if(a)oy++;if(b)nt++;if(c)n.foto++;if(a&&b&&c)n.tam++;r.yorum+=degP(gezi[id])}
   const roz=rozHes({...n,oy,nt},S);r.rozet=roz.reduce((a,x)=>a+x.puan,0);
   const top=Object.values(r).reduce((a,b)=>a+b,0);let s=SEV.length-1;while(SEV[s][0]>top)s--;
-  return {r,n,roz,top,s,sf,oy,nt,hazir:!!Y||!Object.keys(gezi).length};
+  return {r,n,roz:roz.filter(rozA),tum:roz,top,s,sf,oy,nt,hazir:!!Y||!Object.keys(gezi).length};
 }
 const sevBar=P=>{const a=SEV[P.s][0],b=SEV[P.s+1];return `<div class="bar"><i style="width:${b?Math.max(2,(P.top-a)/(b[0]-a)*100):100}%"></i></div><span class="meta">${b?`${b[1]} için ${say(b[0]-P.top)} puan kaldı`:'En yüksek seviyedesin'}</span>`};
 function puanKart(){
@@ -2144,7 +2166,7 @@ function puanKart(){
   return `<button id="puan" data-gy="${gyV({s:'puan'})}"><span class="us"><span>${SEV[P.s][1]}</span><span>${P.roz.filter(x=>x.ok).length} rozet</span></span><b>${P.hazir?say(P.top):'…'} puan</b>${P.hazir?sevBar(P):''}</button>`;
 }
 function puanCiz(l){
-  const P=puanlar(),{r,n}=P,sat=(b,p,m)=>`<div class="pt"><span>${b}</span><b>${say(p)}</b><span class="meta">${m}</span></div>`;
+  const P=puanlar(),{r,n}=P,sat=(b,p,m)=>!p?'':`<div class="pt"><span>${b}</span><b>${say(p)}</b><span class="meta">${m}</span></div>`;
   l.innerHTML=`<div style="margin-top:16px"><strong>${SEV[P.s][1]}</strong><div style="font:800 40px/1.1 var(--f);margin:2px 0 10px">${say(P.top)} puan</div>${sevBar(P)}</div>
   ${(L=>L.length?`<h3>Kazanmaya yakınsın</h3><div class="rzg">${L.map(rzKart).join('')}</div>`:'')(rzYakin(P.roz).slice(0,3))}<div style="margin-top:14px">${sat_('Bütün rozetlerim',`${P.roz.filter(x=>x.ok).length} / ${P.roz.length}`,`data-gy="${gyV({s:'rozet'})}"`)}</div>
   <details style="margin-top:20px"><summary>Puanım nereden geliyor?</summary><div style="display:block">${sat('İzleme',r.izle,`${say(n.film)} film, ${say(n.dizi)} dizi`)}${sat('Okuma',r.oku,`${say(n.kitap)} kitap, ${say(P.sf)} sayfa`)}${sat('Gezi',r.gez,`${say(n.ulke)} ülke, ${say(n.il)} il, ${say(n.ilce)} ilçe`)}${sat('Lezzet',r.tat,`${say(n.yemek)} lezzet, ${say(n.mekan)} mekân`)}${sat('Workshop',r.atl,`${say(n.atolye)} workshop`)}${sat('Aktivite',r.akt,`${say(n.aktivite)} aktivite`)}${sat('Hobi ve koleksiyon',r.hob,`${prof.hobi.length} hobi, ${prof.kol.length} koleksiyon, ${say(n.parca)} parça, ${say(n.yaris)} yarış ve etkinlik, ${say(n.madalya)} madalya`)}${sat('Yorum',r.yorum,`${say(P.oy)} puanlama, ${say(P.nt)} yorum, ${say(n.foto)} fotoğraflı yer`)}${sat('Rozet',r.rozet,`${P.roz.filter(x=>x.ok).length} / ${P.roz.length} rozet`)}</div></details>
@@ -2186,6 +2208,10 @@ $('title').oninput=()=>{ed.yr='';ed.img='';re()};$('by').oninput=re;
 on('fk',b=>{fk=b.dataset.v;render()});
 $('q').oninput=$('sort').onchange=render;
 on('view',async b=>{
+  {const D=b.dataset;if(D.bl){hosS.has(D.bl)?hosS.delete(D.bl):hosS.add(D.bl);return hosTaze()}
+   if(D.blh){hosS=new Set(hosS.size===5?[]:Object.keys(BLM));return hosTaze()}
+   if(D.bly)return $('yf').click();
+   if(D.blb&&hosS.size){prof.bol=bolT([...hosS]);profKaydet();return git('ana')}}
   if('raf' in b.dataset)return git('raf','',b.dataset.raf);
   if(b.dataset.yap){bol=yapS=b.dataset.yap;render();return scrollTo(0,0)}
   if('bol' in b.dataset)return git(tab,b.dataset.bol==='yap'?yapS||Object.keys(YAP).find(k=>yapN()[k])||'hob':b.dataset.bol);
@@ -2245,7 +2271,7 @@ async function ftYukle(L){
   if(n&&!$('dlg').open)render();
 }
 function load(t){
-  const d=JSON.parse(t),L=(Array.isArray(d)?d:d.kayitlar).filter(valid),M=new Map(items.map(x=>[x.id,x])),sirasi={liste:0,devam:1,bitti:2};
+  rozSes=1;const d=JSON.parse(t),L=(Array.isArray(d)?d:d.kayitlar).filter(valid),M=new Map(items.map(x=>[x.id,x])),sirasi={liste:0,devam:1,bitti:2};
   const K=new Map(),anah=x=>[x.kind+'|'+norm(x.title),...(x.w?[x.kind+'|w|'+norm(x.w)]:[])],ekle=x=>{for(const k of anah(x))K.has(k)?K.get(k).push(x.id):K.set(k,[x.id])};
   items.forEach(ekle);
   for(const x of L){
@@ -2259,7 +2285,7 @@ function load(t){
     M.set(e.id,z);
   }
   const once=items.length;change([...M.values()]);load.yeni=items.length-once;setTimeout(eksik,300);
-  if(d.profil&&typeof d.profil==='object'){for(const t in P0)if(Array.isArray(d.profil[t]))prof[t]=[...new Set([...prof[t],...d.profil[t].filter(v=>typeof v==='string'&&v.length<100)])];prof.anlE=prof.anlE||d.profil.anlE?1:0;prof.ad=prof.ad||metin(d.profil.ad).slice(0,40);prof.soz=prof.soz||metin(d.profil.soz).slice(0,140);profKaydet();render()}
+  if(d.profil&&typeof d.profil==='object'){for(const t in P0)if(Array.isArray(d.profil[t]))prof[t]=[...new Set([...prof[t],...d.profil[t].filter(v=>typeof v==='string'&&v.length<100)])];prof.anlE=prof.anlE||d.profil.anlE?1:0;{const b=bolT(d.profil.bol);prof.bol=!prof.bol?b:b&&bolT([...prof.bol,...b])}prof.ad=prof.ad||metin(d.profil.ad).slice(0,40);prof.soz=prof.soz||metin(d.profil.soz).slice(0,140);profKaydet();render()}
   if(d.gezi&&typeof d.gezi==='object'){for(const id in d.gezi){const y=temizGezi(id,d.gezi[id]);if(y)gezi[id]={...y,...gezi[id]}}gezKaydet();yerYukle();render()}
   if(Array.isArray(d.ucus)){const V=new Set(ucus.map(u=>u.id)),K=new Set(ucus.filter(u=>u.d.length>4).map(u=>u.a+u.b+u.d));ucus=[...ucus,...d.ucus.slice(0,5000).map(temizUcus).filter(u=>u&&!V.has(u.id)&&!(u.d.length>4&&K.has(u.a+u.b+u.d)))];ucKaydet();hvYukle();render()}
   if(Array.isArray(d.foto))ftYukle(d.foto);

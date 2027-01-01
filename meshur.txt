@@ -1231,6 +1231,7 @@ h:k:antika||Flea market~Antique shop
 h:k:tas||Amethyst~Mineral collecting~Quartz
 h:k:sapka||Fedora~Panama hat~Hat
 b:raf||Library~Bookcase
+b:izle||Movie theater~Movie projector~Cinema
 b:gez||Ölüdeniz
 b:tat||Meze~Turkish cuisine
 b:yap||Hot air balloon
